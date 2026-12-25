@@ -1,5 +1,7 @@
 # TRACE
 
+Live preview: <https://sar-trace.vercel.app> (read-only snapshot while the corpus and review flow are being finished)
+
 TRACE is a community-built repository of Indian public documents — laws, scheme guidelines, notifications, budget papers and reports. Documents are read with Sarvam AI so you can search them across languages and see exactly which page and passage a result comes from.
 
 ## What it does
