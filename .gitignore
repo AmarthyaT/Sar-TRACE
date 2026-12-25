@@ -24,6 +24,7 @@ next-env.d.ts
 
 # Data & artifacts
 data/
+!frontend/src/data/
 *.db
 *.sqlite3
 uploads/

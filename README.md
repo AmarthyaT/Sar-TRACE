@@ -50,7 +50,7 @@ backend/
     knowledge.py     claim / entity / relationship extraction and passage support scores
     main.py          FastAPI routes
   requirements.txt
-scripts/             smoke_sarvam.py, verify_pipeline.py
+scripts/             smoke_sarvam.py, verify_pipeline.py, export_preview_snapshot.py
 samples/             sample public documents
 ```
 
@@ -77,6 +77,23 @@ npm run dev          # http://127.0.0.1:3000
 ```
 
 Requests to `/api/*` are rewritten to `BACKEND_URL` (default `http://127.0.0.1:8000`).
+
+### Preview build
+
+Setting `NEXT_PUBLIC_PREVIEW_MODE=1` builds the frontend as a read-only preview. The home page shows the idea, the pipeline and a captured snapshot of one processed document (`frontend/src/data/preview-snapshot.json`); the app routes redirect to the home page and `/api/*` is not proxied.
+
+```bash
+# frontend/
+NEXT_PUBLIC_PREVIEW_MODE=1 npm run build
+```
+
+Refresh the snapshot from a running backend:
+
+```bash
+python scripts/export_preview_snapshot.py --document <document-id>
+```
+
+To deploy the preview on Vercel, import the repository with **Root Directory** set to `frontend` and add `NEXT_PUBLIC_PREVIEW_MODE=1` to the project's environment variables. No backend or Sarvam key is needed for the preview. Remove the variable to deploy the full app.
 
 ### Checks
 

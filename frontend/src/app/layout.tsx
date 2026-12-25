@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/Nav";
+import { REPO_URL } from "@/lib/preview";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,9 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "TRACE — Evidence-first research for India's public knowledge",
+  title: "TRACE — India's public documents, with receipts",
   description:
-    "TRACE reads India's public documents in Indian languages with Sarvam AI and lets you search them with page-level citations.",
+    "TRACE reads India's public documents in Indian languages with Sarvam AI, links every claim to its page and passage, and makes them searchable with page-level citations.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -30,7 +31,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <p>
               <strong className="text-[var(--foreground)]">TRACE</strong> — Indian public documents, readable and searchable.
             </p>
-            <p>Built with Sarvam AI</p>
+            <p>
+              Built with Sarvam AI ·{" "}
+              <a
+                href={REPO_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="font-medium text-[var(--foreground)] hover:underline"
+              >
+                GitHub
+              </a>
+            </p>
           </div>
         </footer>
       </body>
