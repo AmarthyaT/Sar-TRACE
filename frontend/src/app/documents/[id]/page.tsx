@@ -1,0 +1,382 @@
+"use client";
+
+import Link from "next/link";
+import { useParams, useSearchParams } from "next/navigation";
+import { Suspense, useCallback, useEffect, useState } from "react";
+import {
+  apiGet,
+  apiPost,
+  DocumentDetail,
+  DocumentPage as ExtractedPage,
+  formatBytes,
+  formatDate,
+  formatNumber,
+  languageLabel,
+} from "@/lib/api";
+import { StatusBadge } from "@/components/StatusBadge";
+
+type TranslateResponse = {
+  page_num: number;
+  original_language: string | null;
+  translation_language: string | null;
+  original_text: string;
+  translation_text: string | null;
+  translated_at: string | null;
+  note: string;
+};
+
+const STEP_LABELS: Record<string, string> = {
+  contribution: "Contribution",
+  extract: "Document AI Parse / OCR",
+  language_identification: "Language identification",
+  chunk: "Chunking",
+  embed: "EmbeddingGemma 2 embeddings",
+  index: "Indexing",
+  pipeline: "Pipeline",
+};
+
+function isBusy(status: string) {
+  return status === "submitted" || status === "processing";
+}
+
+function DocumentClient() {
+  const params = useParams<{ id: string }>();
+  const search = useSearchParams();
+  const id = params.id;
+
+  const [doc, setDoc] = useState<DocumentDetail | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [activePage, setActivePage] = useState<number>(() => {
+    const p = Number(search.get("page"));
+    return Number.isFinite(p) && p > 0 ? p : 1;
+  });
+  const [view, setView] = useState<"text" | "file">("text");
+  const [translations, setTranslations] = useState<Record<number, TranslateResponse>>({});
+  const [translating, setTranslating] = useState<number | null>(null);
+  const [translateError, setTranslateError] = useState<string | null>(null);
+  const [showEvents, setShowEvents] = useState(true);
+
+  const load = useCallback(async () => {
+    try {
+      const data = await apiGet<DocumentDetail>(`/api/documents/${id}`);
+      setDoc(data);
+      setError(null);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not load document");
+    }
+  }, [id]);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  // Poll while the pipeline is running.
+  useEffect(() => {
+    if (!doc || !isBusy(doc.status)) return;
+    const timer = window.setInterval(load, 2500);
+    return () => window.clearInterval(timer);
+  }, [doc, load]);
+
+  // Keep the selected page valid once pages arrive.
+  useEffect(() => {
+    if (!doc || doc.pages.length === 0) return;
+    if (!doc.pages.some((p) => p.page_num === activePage)) {
+      setActivePage(doc.pages[0].page_num);
+    }
+  }, [doc, activePage]);
+
+  async function translate(page: ExtractedPage) {
+    if (!doc) return;
+    setTranslating(page.page_num);
+    setTranslateError(null);
+    try {
+      const data = await apiPost<TranslateResponse>(
+        `/api/documents/${doc.id}/pages/${page.page_num}/translate`,
+      );
+      setTranslations((prev) => ({ ...prev, [page.page_num]: data }));
+    } catch (err) {
+      setTranslateError(err instanceof Error ? err.message : "Translation failed");
+    } finally {
+      setTranslating(null);
+    }
+  }
+
+  if (error && !doc) {
+    return (
+      <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+        <div className="card border-rose-200 bg-rose-50 p-6 text-sm text-rose-900">{error}</div>
+        <Link href="/documents" className="btn mt-4">
+          ← All documents
+        </Link>
+      </div>
+    );
+  }
+
+  if (!doc) {
+    return (
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+        <div className="card h-48 animate-pulse bg-white/60" />
+      </div>
+    );
+  }
+
+  const page = doc.pages.find((p) => p.page_num === activePage) ?? doc.pages[0] ?? null;
+  const translation = page ? translations[page.page_num] : undefined;
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <Link href="/documents" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)]">
+        ← All documents
+      </Link>
+
+      {/* Header */}
+      <header className="card mt-4 p-6">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <StatusBadge status={doc.status} />
+              <span className="text-xs text-[var(--muted)]">{languageLabel(doc.language_code)}</span>
+              {doc.script_code && <span className="text-xs text-[var(--muted)]">· {doc.script_code} script</span>}
+              <span className="text-xs text-[var(--muted)]">· added {formatDate(doc.created_at)}</span>
+            </div>
+            <h1 className="mt-3 text-2xl font-bold leading-tight tracking-tight sm:text-3xl">{doc.title}</h1>
+            {doc.description && <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[var(--muted)]">{doc.description}</p>}
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-2">
+            <a href={doc.file_url} target="_blank" rel="noreferrer" className="btn text-xs">
+              Original file ↗
+            </a>
+            {doc.source_url && (
+              <a href={doc.source_url} target="_blank" rel="noreferrer" className="btn text-xs">
+                Official source ↗
+              </a>
+            )}
+          </div>
+        </div>
+
+        <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-[var(--line)] pt-4 text-sm sm:grid-cols-4">
+          <div>
+            <dt className="text-xs text-[var(--muted)]">Pages read</dt>
+            <dd className="font-semibold">{formatNumber(doc.page_count ?? 0)}</dd>
+          </div>
+          <div>
+            <dt className="text-xs text-[var(--muted)]">Extracted characters</dt>
+            <dd className="font-semibold">{formatNumber(doc.extracted_chars ?? 0)}</dd>
+          </div>
+          <div>
+            <dt className="text-xs text-[var(--muted)]">Evidence chunks</dt>
+            <dd className="font-semibold">{formatNumber(doc.chunk_count ?? 0)}</dd>
+          </div>
+          <div>
+            <dt className="text-xs text-[var(--muted)]">File</dt>
+            <dd className="truncate font-semibold" title={doc.original_filename}>
+              {doc.original_filename} · {formatBytes(doc.byte_size)}
+            </dd>
+          </div>
+        </dl>
+
+        <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-xs text-[var(--muted)]">
+          <span>Contributed by <strong className="text-[var(--foreground)]">{doc.contributor_name ?? "Anonymous"}</strong></span>
+          <span>Licence: <strong className="text-[var(--foreground)]">{doc.license ?? "not supplied"}</strong></span>
+          {doc.source_url ? (
+            <span className="truncate">Source: <span className="text-[var(--teal)]">{doc.source_url}</span></span>
+          ) : (
+            <span>Source: not supplied</span>
+          )}
+        </div>
+
+        {isBusy(doc.status) && (
+          <div className="mt-4 rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-900">
+            <span className="pulse-soft mr-2 inline-block h-2 w-2 rounded-full bg-sky-600" />
+            Processing — OCR, language identification, chunking and embeddings. This page refreshes automatically.
+          </div>
+        )}
+        {doc.status === "failed" && (
+          <div className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900">
+            Processing failed: {doc.error ?? "unknown error"}
+          </div>
+        )}
+        {error && (
+          <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">{error}</div>
+        )}
+      </header>
+
+      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+        {/* Reader */}
+        <section className="min-w-0">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap gap-1.5">
+              {doc.pages.map((p) => (
+                <button
+                  key={p.page_num}
+                  type="button"
+                  onClick={() => setActivePage(p.page_num)}
+                  className={`mono rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
+                    page?.page_num === p.page_num
+                      ? "border-[var(--foreground)] bg-[var(--foreground)] text-[#fffdf8]"
+                      : "border-[var(--line)] bg-white/70 text-[var(--muted)] hover:text-[var(--foreground)]"
+                  }`}
+                >
+                  p.{p.page_num}
+                </button>
+              ))}
+            </div>
+            <div className="flex gap-1.5">
+              <button type="button" className={`tab ${view === "text" ? "tab-active" : ""}`} onClick={() => setView("text")}>
+                Extracted text
+              </button>
+              <button type="button" className={`tab ${view === "file" ? "tab-active" : ""}`} onClick={() => setView("file")}>
+                Original file
+              </button>
+            </div>
+          </div>
+
+          {doc.pages.length === 0 ? (
+            <div className="card p-8 text-center text-sm text-[var(--muted)]">
+              No pages extracted yet.{isBusy(doc.status) ? " Waiting for Document AI…" : ""}
+            </div>
+          ) : view === "file" ? (
+            <div className="card overflow-hidden">
+              {doc.mime_type === "text/plain" ? (
+                <p className="p-5 text-sm text-[var(--muted)]">
+                  Plain text file — switch to <strong>Extracted text</strong> to read it.
+                </p>
+              ) : (
+                <iframe
+                  title="Original document"
+                  src={`${doc.file_url}#page=${page?.page_num ?? 1}`}
+                  className="h-[78vh] w-full bg-white"
+                />
+              )}
+            </div>
+          ) : (
+            page && (
+              <article className="card p-6">
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] pb-3">
+                  <div>
+                    <h2 className="text-sm font-bold">
+                      Page {page.page_num} <span className="font-normal text-[var(--muted)]">of {doc.pages.length}</span>
+                    </h2>
+                    <p className="mt-0.5 text-xs text-[var(--muted)]">
+                      {languageLabel(page.language_code ?? doc.language_code)} · {formatNumber(page.chars)} characters ·{" "}
+                      {page.block_count} layout block{page.block_count === 1 ? "" : "s"}
+                      {page.confidence !== null && ` · OCR confidence ${(page.confidence * 100).toFixed(0)}%`}
+                    </p>
+                  </div>
+                  {(page.language_code ?? doc.language_code) && (page.language_code ?? doc.language_code) !== "en-IN" && (
+                    <button
+                      type="button"
+                      onClick={() => translate(page)}
+                      disabled={translating === page.page_num || Boolean(page.translation_text || translation?.translation_text)}
+                      className="btn btn-accent px-3 py-1.5 text-xs"
+                    >
+                      {translating === page.page_num
+                        ? "Translating with Mayura…"
+                        : page.translation_text || translation?.translation_text
+                          ? "Translated ✓"
+                          : "Translate to English (Mayura)"}
+                    </button>
+                  )}
+                </div>
+
+                {translateError && (
+                  <div className="mb-4 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-900">{translateError}</div>
+                )}
+
+                <div className="grid gap-5 xl:grid-cols-2">
+                  <div className="min-w-0">
+                    <div className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">
+                      Extracted original{page.language_code ? ` (${languageLabel(page.language_code)})` : ""}
+                    </div>
+                    <div className="doc-text" lang={(page.language_code ?? "en-IN").split("-")[0]}>
+                      {page.text || <span className="text-[var(--muted)]">No text on this page.</span>}
+                    </div>
+                  </div>
+
+                  {(page.translation_text || translation?.translation_text) && (
+                    <div className="min-w-0 rounded-xl border border-teal-200 bg-[var(--teal-soft)]/50 p-4">
+                      <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-wide text-[var(--teal)]">
+                        <span>English translation · Mayura</span>
+                        {page.translation_text && (
+                          <button
+                            type="button"
+                            className="normal-case underline decoration-dotted"
+                            onClick={() => translate(page)}
+                            disabled={translating === page.page_num}
+                          >
+                            reload
+                          </button>
+                        )}
+                      </div>
+                      <div className="doc-text" lang="en">
+                        {page.translation_text ?? translation?.translation_text}
+                      </div>
+                      <p className="mt-3 text-[11px] leading-relaxed text-[var(--muted)]">
+                        Machine translation by Mayura. The extracted original stays unchanged.
+                      </p>
+                    </div>
+                  )}
+                </div>
+              </article>
+            )
+          )}
+        </section>
+
+        {/* Provenance sidebar */}
+        <aside className="min-w-0 space-y-4">
+          <div className="card p-5">
+            <h2 className="text-sm font-bold">Processing trace</h2>
+            <p className="mt-1 text-xs leading-relaxed text-[var(--muted)]">
+              Steps recorded while processing this document.
+            </p>
+            <ol className="mt-4 space-y-3">
+              {doc.events.filter((ev) => ev.step !== "contribution").map((ev, i) => (
+                <li key={`${ev.step}-${i}`} className="relative border-l border-[var(--line)] pl-4">
+                  <span
+                    className={`absolute -left-[5px] top-1 h-2.5 w-2.5 rounded-full border-2 border-[var(--card)] ${
+                      ev.status === "ok" ? "bg-emerald-600" : ev.status === "failed" ? "bg-rose-600" : "bg-stone-400"
+                    }`}
+                  />
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="text-xs font-semibold">{STEP_LABELS[ev.step] ?? ev.step}</span>
+                    <span className="mono text-[10px] text-[var(--muted)]">
+                      {ev.duration_ms !== null ? `${ev.duration_ms} ms` : ev.status}
+                    </span>
+                  </div>
+                  {ev.detail && <p className="mt-1 break-words text-[11px] leading-relaxed text-[var(--muted)]">{ev.detail}</p>}
+                </li>
+              ))}
+            </ol>
+            <button type="button" className="mt-4 text-xs font-semibold text-[var(--accent)] hover:underline" onClick={() => setShowEvents((v) => !v)}>
+              {showEvents ? "Hide full audit log" : "Show full audit log"}
+            </button>
+            {showEvents && (
+              <div className="mt-3 space-y-1.5 border-t border-[var(--line)] pt-3">
+                {doc.events.map((ev, i) => (
+                  <div key={i} className="mono text-[10px] leading-relaxed text-[var(--muted)]">
+                    <span className="text-[var(--foreground)]">{formatDate(ev.created_at)}</span> · {ev.step} · {ev.status}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="card p-5">
+            <h2 className="text-sm font-bold">About</h2>
+            <p className="mt-2 text-xs leading-relaxed text-[var(--muted)]">
+              Status is <strong className="text-[var(--foreground)]">needs review</strong> until someone checks the extracted text against the original file. OCR and translation output are stored separately from the original document.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  );
+}
+
+export default function DocumentPage() {
+  return (
+    <Suspense fallback={<div className="mx-auto max-w-6xl px-4 py-10 text-sm text-[var(--muted)]">Loading document…</div>}>
+      <DocumentClient />
+    </Suspense>
+  );
+}

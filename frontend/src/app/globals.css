@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+:root {
+  --background: #f6f3ec;
+  --foreground: #181a20;
+  --card: #fffdf8;
+  --line: #e3ddd0;
+  --muted: #69675f;
+  --accent: #bf4718;
+  --accent-soft: #fbe9dc;
+  --teal: #0f5f5a;
+  --teal-soft: #dff0ed;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  background-image:
+    radial-gradient(1100px 500px at 85% -10%, rgba(191, 71, 24, 0.08), transparent 60%),
+    radial-gradient(900px 420px at -10% 0%, rgba(15, 95, 90, 0.07), transparent 55%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: #f7cf9f;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 1px 0 rgba(24, 26, 32, 0.03), 0 10px 30px -22px rgba(24, 26, 32, 0.35);
+}
+
+.input {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 0.62rem 0.8rem;
+  font-size: 0.925rem;
+  color: var(--foreground);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(191, 71, 24, 0.14);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 10px;
+  padding: 0.62rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  color: var(--foreground);
+  cursor: pointer;
+  transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:hover {
+  border-color: #c9c1b1;
+  background: #fbf9f3;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--foreground);
+  border-color: var(--foreground);
+  color: #fffdf8;
+}
+
+.btn-primary:hover {
+  background: #2a2d37;
+  border-color: #2a2d37;
+}
+
+.btn-accent {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn-accent:hover {
+  background: #a83c12;
+  border-color: #a83c12;
+}
+
+.doc-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.72;
+  font-size: 0.95rem;
+}
+
+.mono {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+.search-input {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  font-size: 1.02rem;
+  outline: none;
+  box-shadow: 0 18px 40px -30px rgba(24, 26, 32, 0.45);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(191, 71, 24, 0.13), 0 18px 40px -30px rgba(24, 26, 32, 0.45);
+}
+
+.tab {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0.38rem 0.85rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: var(--foreground);
+}
+
+.tab-active {
+  background: var(--foreground);
+  color: #fffdf8;
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.pulse-soft {
+  animation: pulse-soft 1.6s ease-in-out infinite;
+}
