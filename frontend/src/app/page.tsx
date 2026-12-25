@@ -40,9 +40,9 @@ const STEPS = [
   },
   {
     n: "05",
-    title: "Next",
-    body: "Claims and relationships linked to their source passage, a research agent with a visible tool trace, and community corrections.",
-    tag: "In progress",
+    title: "Connect",
+    body: "Sarvam 105B pulls claims, entities and relationships from each page, and Prism scores how well the quoted passage supports each claim.",
+    tag: "Sarvam 105B · Prism",
   },
 ];
 
@@ -125,11 +125,12 @@ export default function HomePage() {
       </section>
 
       {/* Stats */}
-      <section className="mt-12 grid grid-cols-3 gap-3 sm:gap-4">
+      <section className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
         {[
           { label: "Documents", value: stats?.documents, hint: "contributed so far" },
           { label: "Pages processed", value: stats?.pages, hint: "read with Document AI" },
           { label: "Searchable chunks", value: stats?.chunks, hint: "768-dim embeddings" },
+          { label: "Claims extracted", value: stats?.claims, hint: "linked to passages" },
         ].map((item) => (
           <div key={item.label} className="card px-4 py-5 text-center sm:px-6">
             <div className="text-3xl font-bold tracking-tight sm:text-4xl">

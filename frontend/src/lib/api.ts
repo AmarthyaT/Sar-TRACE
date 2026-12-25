@@ -73,7 +73,101 @@ export type Stats = {
   documents: number;
   pages: number;
   chunks: number;
+  claims?: number;
   by_status: Record<string, number>;
+};
+
+export type Claim = {
+  id: number;
+  page_num: number;
+  text: string;
+  claim_type: string;
+  passage: string;
+  passage_verified: boolean;
+  confidence: number | null;
+  uncertainty: string | null;
+  support_probability: number | null;
+  extraction_method: string;
+  status: string;
+};
+
+export type KnowledgeEntity = {
+  id: number;
+  page_num: number;
+  name: string;
+  entity_type: string;
+  passage: string;
+  passage_verified: boolean;
+  confidence: number | null;
+  extraction_method: string;
+  status: string;
+};
+
+export type KnowledgeRelationship = {
+  id: number;
+  page_num: number;
+  source_name: string;
+  source_type: string;
+  relation: string;
+  target_name: string;
+  target_type: string;
+  passage: string;
+  passage_verified: boolean;
+  confidence: number | null;
+  uncertainty: string | null;
+  extraction_method: string;
+  status: string;
+};
+
+export type DocumentKnowledge = {
+  document_id: string;
+  claims: Claim[];
+  entities: KnowledgeEntity[];
+  relationships: KnowledgeRelationship[];
+  extracted: boolean;
+  latest_event: {
+    status: string;
+    detail: string | null;
+    duration_ms: number | null;
+    created_at: string;
+  } | null;
+};
+
+export type GraphCitation = {
+  document_id: string;
+  document_title: string;
+  page_num: number;
+  passage: string;
+  passage_verified: boolean;
+};
+
+export type GraphNode = {
+  id: string;
+  label: string;
+  type: string;
+  mentions: number;
+  documents: { id: string; title: string }[];
+  citations: GraphCitation[];
+};
+
+export type GraphEdge = {
+  id: string;
+  source: string;
+  target: string;
+  relation: string;
+  document_id: string;
+  document_title: string;
+  page_num: number;
+  passage: string;
+  passage_verified: boolean;
+  confidence: number | null;
+  uncertainty: string | null;
+};
+
+export type GraphResponse = {
+  nodes: GraphNode[];
+  edges: GraphEdge[];
+  documents: number;
 };
 
 export class ApiError extends Error {

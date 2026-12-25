@@ -7,6 +7,7 @@ import {
   apiGet,
   apiPost,
   DocumentDetail,
+  DocumentKnowledge,
   DocumentPage as ExtractedPage,
   formatBytes,
   formatDate,
@@ -39,6 +40,15 @@ function isBusy(status: string) {
   return status === "submitted" || status === "processing";
 }
 
+const CLAIM_TYPE_CLASSES: Record<string, string> = {
+  figure: "border-sky-200 bg-sky-50 text-sky-800",
+  definition: "border-violet-200 bg-violet-50 text-violet-800",
+  rule: "border-amber-200 bg-amber-50 text-amber-900",
+  obligation: "border-rose-200 bg-rose-50 text-rose-800",
+  fact: "border-stone-200 bg-stone-50 text-stone-700",
+  other: "border-stone-200 bg-stone-50 text-stone-700",
+};
+
 function DocumentClient() {
   const params = useParams<{ id: string }>();
   const search = useSearchParams();
@@ -55,6 +65,11 @@ function DocumentClient() {
   const [translating, setTranslating] = useState<number | null>(null);
   const [translateError, setTranslateError] = useState<string | null>(null);
   const [showEvents, setShowEvents] = useState(true);
+  const [knowledge, setKnowledge] = useState<DocumentKnowledge | null>(null);
+  const [knowledgeTab, setKnowledgeTab] = useState<"claims" | "entities" | "relationships">("claims");
+  const [extracting, setExtracting] = useState(false);
+  const [extractSince, setExtractSince] = useState<number | null>(null);
+  const [extractError, setExtractError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -66,9 +81,71 @@ function DocumentClient() {
     }
   }, [id]);
 
+  const loadKnowledge = useCallback(async () => {
+    try {
+      const data = await apiGet<DocumentKnowledge>(`/api/documents/${id}/knowledge`);
+      setKnowledge(data);
+    } catch {
+      // leave the previous state in place
+    }
+  }, [id]);
+
   useEffect(() => {
     load();
-  }, [load]);
+    loadKnowledge();
+  }, [load, loadKnowledge]);
+
+  // Poll for the extraction result while the background task is running.
+  useEffect(() => {
+    if (!extracting || extractSince === null) return;
+    let active = true;
+    const tick = async () => {
+      try {
+        const data = await apiGet<DocumentKnowledge>(`/api/documents/${id}/knowledge`);
+        if (!active) return;
+        setKnowledge(data);
+        const event = data.latest_event;
+        if (event && Date.parse(event.created_at) >= extractSince) {
+          setExtracting(false);
+          void load();
+        }
+      } catch {
+        // keep polling
+      }
+    };
+    const timer = window.setInterval(tick, 2500);
+    void tick();
+    return () => {
+      active = false;
+      window.clearInterval(timer);
+    };
+  }, [extracting, extractSince, id, load]);
+
+  async function startExtraction(force: boolean) {
+    if (!doc) return;
+    setExtractError(null);
+    setExtracting(true);
+    setExtractSince(Date.now());
+    setKnowledgeTab("claims");
+    try {
+      const res = await apiPost<{ queued: boolean; message: string }>(
+        `/api/documents/${doc.id}/extract${force ? "?force=true" : ""}`,
+      );
+      if (!res.queued) {
+        setExtracting(false);
+        await loadKnowledge();
+      }
+    } catch (err) {
+      setExtracting(false);
+      setExtractError(err instanceof Error ? err.message : "Extraction could not be started");
+    }
+  }
+
+  function goToPage(pageNum: number) {
+    setActivePage(pageNum);
+    setView("text");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 
   // Poll while the pipeline is running.
   useEffect(() => {
@@ -369,6 +446,192 @@ function DocumentClient() {
           </div>
         </aside>
       </div>
+
+      {/* Extracted knowledge */}
+      <section className="mt-10">
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 className="text-2xl font-bold tracking-tight">Extracted knowledge</h2>
+            <p className="mt-1 max-w-2xl text-sm text-[var(--muted)]">
+              Claims, entities and relationships taken from each page by Sarvam 105B, each with the passage it came from. Sarvam Prism scores how well the passage supports the claim.
+            </p>
+          </div>
+          <div className="flex shrink-0 items-center gap-2">
+            {knowledge?.extracted && (
+              <Link href="/graph" className="btn text-xs">
+                Open graph →
+              </Link>
+            )}
+            <button
+              type="button"
+              onClick={() => startExtraction(Boolean(knowledge?.extracted))}
+              disabled={extracting || isBusy(doc.status) || doc.pages.length === 0}
+              className="btn btn-accent text-xs"
+            >
+              {extracting
+                ? "Extracting with 105B…"
+                : knowledge?.extracted
+                  ? "Re-run extraction"
+                  : "Extract claims & entities"}
+            </button>
+          </div>
+        </div>
+
+        {extractError && (
+          <div className="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900">{extractError}</div>
+        )}
+
+        {extracting && (
+          <div className="card flex items-center gap-3 p-5 text-sm text-[var(--muted)]">
+            <span className="pulse-soft h-2 w-2 rounded-full bg-[var(--accent)]" />
+            Reading the pages with Sarvam 105B and scoring claims with Sarvam Prism. This usually takes 20–60 seconds.
+          </div>
+        )}
+
+        {!extracting && knowledge?.latest_event?.status === "failed" && (
+          <div className="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900">
+            Extraction failed: {knowledge.latest_event.detail ?? "unknown error"}
+          </div>
+        )}
+
+        {!extracting && knowledge && !knowledge.extracted && knowledge?.latest_event?.status !== "failed" && (
+          <div className="card p-6 text-sm text-[var(--muted)]">
+            Nothing extracted yet. Run extraction to pull claims, entities and relationships from the {doc.pages.length} extracted page{doc.pages.length === 1 ? "" : "s"}.
+          </div>
+        )}
+
+        {!extracting && knowledge?.extracted && (
+          <>
+            <div className="flex flex-wrap items-center gap-2">
+              {(
+                [
+                  ["claims", `Claims (${knowledge.claims.length})`],
+                  ["entities", `Entities (${knowledge.entities.length})`],
+                  ["relationships", `Relationships (${knowledge.relationships.length})`],
+                ] as const
+              ).map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => setKnowledgeTab(key)}
+                  className={`tab ${knowledgeTab === key ? "tab-active" : "border-[var(--line)] bg-white/60"}`}
+                >
+                  {label}
+                </button>
+              ))}
+              {knowledge.latest_event && (
+                <span className="ml-auto text-xs text-[var(--muted)]">
+                  {knowledge.latest_event.detail}
+                </span>
+              )}
+            </div>
+
+            {knowledgeTab === "claims" && (
+              <ol className="mt-4 space-y-3">
+                {knowledge.claims.map((claim) => (
+                  <li key={claim.id} className="card p-4">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px]">
+                      <span
+                        className={`rounded-full border px-2 py-0.5 font-semibold uppercase tracking-wide ${
+                          CLAIM_TYPE_CLASSES[claim.claim_type] ?? CLAIM_TYPE_CLASSES.other
+                        }`}
+                      >
+                        {claim.claim_type}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => goToPage(claim.page_num)}
+                        className="mono rounded-md bg-[var(--background)] px-2 py-0.5 font-semibold text-[var(--muted)] hover:text-[var(--accent)]"
+                      >
+                        page {claim.page_num}
+                      </button>
+                      <span className="text-[var(--muted)]">
+                        passage support{" "}
+                        <strong className="text-[var(--foreground)]">
+                          {claim.support_probability !== null
+                            ? `${Math.round(claim.support_probability * 100)}%`
+                            : "n/a"}
+                        </strong>{" "}
+                        · Prism
+                      </span>
+                      {claim.passage_verified ? (
+                        <span className="text-emerald-700">passage found on page</span>
+                      ) : (
+                        <span className="text-amber-700">passage not matched verbatim</span>
+                      )}
+                    </div>
+                    <p className="mt-2 text-sm font-medium leading-snug">{claim.text}</p>
+                    <blockquote className="mt-2 border-l-2 border-[var(--line)] pl-3 text-xs leading-relaxed text-[var(--muted)]">
+                      “{claim.passage}”
+                    </blockquote>
+                    {(claim.uncertainty || claim.passage_verified === false) && (
+                      <p className="mt-1.5 text-[11px] text-[var(--muted)]">
+                        {claim.uncertainty ? `Uncertainty: ${claim.uncertainty}` : "Check the quoted passage against the page before relying on this claim."}
+                      </p>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            )}
+
+            {knowledgeTab === "entities" && (
+              <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {knowledge.entities.map((entity) => (
+                  <button
+                    key={entity.id}
+                    type="button"
+                    onClick={() => goToPage(entity.page_num)}
+                    className="card block p-4 text-left transition hover:border-[#cfc6b3]"
+                  >
+                    <div className="text-sm font-semibold leading-snug">{entity.name}</div>
+                    <div className="mt-1 text-[11px] uppercase tracking-wide text-[var(--muted)]">
+                      {entity.entity_type} · page {entity.page_num}
+                      {!entity.passage_verified ? " · passage not matched verbatim" : ""}
+                    </div>
+                    <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-[var(--muted)]">“{entity.passage}”</p>
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {knowledgeTab === "relationships" && (
+              <div className="mt-4 space-y-3">
+                {knowledge.relationships.map((rel) => (
+                  <div key={rel.id} className="card p-4">
+                    <div className="flex flex-wrap items-center gap-2 text-sm font-semibold">
+                      <span>{rel.source_name}</span>
+                      <span className="mono rounded-md bg-[var(--background)] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-[var(--accent)]">
+                        {rel.relation.replace(/_/g, " ")}
+                      </span>
+                      <span>{rel.target_name}</span>
+                    </div>
+                    <div className="mt-1.5 flex flex-wrap items-center gap-3 text-[11px] text-[var(--muted)]">
+                      <button
+                        type="button"
+                        onClick={() => goToPage(rel.page_num)}
+                        className="mono rounded-md bg-[var(--background)] px-2 py-0.5 font-semibold hover:text-[var(--accent)]"
+                      >
+                        page {rel.page_num}
+                      </button>
+                      <span>
+                        {rel.source_type} → {rel.target_type}
+                      </span>
+                      {rel.passage_verified ? (
+                        <span className="text-emerald-700">passage found on page</span>
+                      ) : (
+                        <span className="text-amber-700">passage not matched verbatim</span>
+                      )}
+                    </div>
+                    <blockquote className="mt-2 border-l-2 border-[var(--line)] pl-3 text-xs leading-relaxed text-[var(--muted)]">
+                      “{rel.passage}”
+                    </blockquote>
+                  </div>
+                ))}
+              </div>
+            )}
+          </>
+        )}
+      </section>
     </div>
   );
 }

@@ -8,23 +8,25 @@ TRACE is a community-built repository of Indian public documents — laws, schem
 - The pipeline reads the file with Sarvam Document AI (OCR + layout blocks), detects the language of each page, splits the text into chunks and indexes them with embeddings.
 - Read any page next to an on-demand English translation. The extracted original is kept as-is.
 - Search the corpus by meaning and open the exact document, page and passage.
+- Extract claims, entities and relationships from each page with `sarvam-105b`. Every item keeps the page it came from and the quoted passage it was taken from. `sarvam-prism` scores how well that passage supports the claim.
+- Browse everything extracted so far as a graph of entities and relationships, with each edge linked back to its document and page.
 - Each processing step — and any failure — is recorded on the document's page.
 
 ## Status
 
-Implemented: document ingestion, the Sarvam processing pipeline, document explorer, page translation, and semantic search.
+Implemented: document ingestion, the Sarvam processing pipeline, document explorer, page translation, semantic search, knowledge extraction and the graph explorer.
 
-In progress: claim and entity extraction, knowledge graph, research agent with citations, and community corrections.
+In progress: the research agent with citations, and community corrections.
 
 ## Sarvam APIs
 
 | API | Used for |
 |---|---|
 | Document AI Parse (`/doc-ai/v1`) | OCR and layout-aware text extraction from PDFs and images |
-| `sarvam-105b` | Extraction and research agent (in progress) |
+| `sarvam-105b` | Claim, entity and relationship extraction (research agent in progress) |
 | `mayura:v1` + `/text-lid` | Per-page language identification and English translation |
 | `embeddinggemma-2` (`/v2/embeddings`) | Chunk and query embeddings |
-| `sarvam-prism` (`/v2/systemone`) | Claim classification checks (in progress) |
+| `sarvam-prism` (`/v2/systemone`) | Scoring whether a quoted passage supports an extracted claim |
 
 Responses from paid calls are stored in the database by content hash, so re-processing a document or re-opening a translation does not call the API again.
 
@@ -42,9 +44,10 @@ backend/
   app/
     config.py        settings from environment
     db.py            engine and session helpers
-    models.py        documents, pages, chunks, Sarvam cache, processing events
+    models.py        documents, pages, chunks, claims, entities, relationships, cache, events
     sarvam.py        Sarvam API client
     pipeline.py      extract -> language ID -> chunk -> embed -> index
+    knowledge.py     claim / entity / relationship extraction and passage support scores
     main.py          FastAPI routes
   requirements.txt
 scripts/             smoke_sarvam.py, verify_pipeline.py
@@ -87,3 +90,6 @@ Requests to `/api/*` are rewritten to `BACKEND_URL` (default `http://127.0.0.1:8
 - `POST /api/documents` accepts PDF, PNG, JPG and TXT up to 25 MB. Duplicate files are rejected by SHA-256.
 - Original files, extracted page text and translations are stored separately; translations never overwrite the original.
 - A document stays in `needs_review` until a person reviews it.
+- Knowledge extraction runs on demand from a document's page (`POST /api/documents/{id}/extract`). Results are cached per page by content hash.
+- A quoted passage is marked as verified only when it appears verbatim in the page text; Prism's support score is shown alongside it rather than treated as a verdict.
+- Entities with the same name and type are grouped in the graph view for display only. Mentions are never merged in the database.
