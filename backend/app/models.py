@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Any
 
-from sqlalchemy import JSON, DateTime, Float, ForeignKey, Integer, String, Text, UniqueConstraint
+from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .db import Base
@@ -130,3 +130,63 @@ class ProcessingEvent(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
     document: Mapped[Document] = relationship(back_populates="events")
+
+
+class Claim(Base):
+    """A statement extracted from one page, with the passage it came from."""
+
+    __tablename__ = "claims"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    document_id: Mapped[str] = mapped_column(ForeignKey("documents.id", ondelete="CASCADE"), index=True)
+    page_num: Mapped[int] = mapped_column(Integer)
+    text: Mapped[str] = mapped_column(Text)
+    claim_type: Mapped[str] = mapped_column(String(30), default="other")
+    passage: Mapped[str] = mapped_column(Text)
+    passage_verified: Mapped[bool] = mapped_column(Boolean, default=False)
+    confidence: Mapped[float | None] = mapped_column(Float, nullable=True)
+    uncertainty: Mapped[str | None] = mapped_column(Text, nullable=True)
+    support_probability: Mapped[float | None] = mapped_column(Float, nullable=True)
+    extraction_method: Mapped[str] = mapped_column(String(60), default="sarvam-105b")
+    status: Mapped[str] = mapped_column(String(20), default="proposed")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class Entity(Base):
+    """An entity mention on a page. Mentions are not merged across documents."""
+
+    __tablename__ = "entities"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    document_id: Mapped[str] = mapped_column(ForeignKey("documents.id", ondelete="CASCADE"), index=True)
+    page_num: Mapped[int] = mapped_column(Integer)
+    name: Mapped[str] = mapped_column(String(300))
+    entity_type: Mapped[str] = mapped_column(String(40), default="other")
+    passage: Mapped[str] = mapped_column(Text)
+    passage_verified: Mapped[bool] = mapped_column(Boolean, default=False)
+    confidence: Mapped[float | None] = mapped_column(Float, nullable=True)
+    extraction_method: Mapped[str] = mapped_column(String(60), default="sarvam-105b")
+    status: Mapped[str] = mapped_column(String(20), default="proposed")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class Relationship(Base):
+    """A relationship between two named entities, tied to a page and passage."""
+
+    __tablename__ = "relationships"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    document_id: Mapped[str] = mapped_column(ForeignKey("documents.id", ondelete="CASCADE"), index=True)
+    page_num: Mapped[int] = mapped_column(Integer)
+    source_name: Mapped[str] = mapped_column(String(300))
+    source_type: Mapped[str] = mapped_column(String(40), default="other")
+    relation: Mapped[str] = mapped_column(String(80))
+    target_name: Mapped[str] = mapped_column(String(300))
+    target_type: Mapped[str] = mapped_column(String(40), default="other")
+    passage: Mapped[str] = mapped_column(Text)
+    passage_verified: Mapped[bool] = mapped_column(Boolean, default=False)
+    confidence: Mapped[float | None] = mapped_column(Float, nullable=True)
+    uncertainty: Mapped[str | None] = mapped_column(Text, nullable=True)
+    extraction_method: Mapped[str] = mapped_column(String(60), default="sarvam-105b")
+    status: Mapped[str] = mapped_column(String(20), default="proposed")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)

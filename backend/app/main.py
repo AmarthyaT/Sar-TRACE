@@ -28,7 +28,8 @@ from .config import (
     UPLOAD_DIR,
 )
 from .db import get_db, init_db
-from .models import Chunk, Document, ProcessingEvent
+from .knowledge import extract_knowledge
+from .models import Chunk, Claim, Document, Entity, ProcessingEvent, Relationship
 from .pipeline import cache_get, cache_put, process_document, sha256_text, translate_page
 from .sarvam import SarvamClient, SarvamError
 
@@ -154,6 +155,7 @@ def stats(db: Session = Depends(get_db)) -> dict[str, Any]:
         "documents": db.scalar(select(func.count()).select_from(Document)) or 0,
         "pages": db.scalar(select(func.sum(Document.page_count))) or 0,
         "chunks": db.scalar(select(func.count()).select_from(Chunk)) or 0,
+        "claims": db.scalar(select(func.count()).select_from(Claim)) or 0,
         "by_status": by_status,
     }
 
@@ -329,6 +331,236 @@ def translate_document_page(
         "translation_text": page.translation_text,
         "translated_at": iso(page.translated_at),
         "note": "Machine translation by Mayura. Original extracted text is kept unchanged.",
+    }
+
+
+# ---------------------------------------------------------------------------
+# Knowledge extraction: claims, entities, relationships
+# ---------------------------------------------------------------------------
+
+
+def _claim_view(claim: Claim) -> dict[str, Any]:
+    return {
+        "id": claim.id,
+        "page_num": claim.page_num,
+        "text": claim.text,
+        "claim_type": claim.claim_type,
+        "passage": claim.passage,
+        "passage_verified": claim.passage_verified,
+        "confidence": claim.confidence,
+        "uncertainty": claim.uncertainty,
+        "support_probability": claim.support_probability,
+        "extraction_method": claim.extraction_method,
+        "status": claim.status,
+    }
+
+
+def _entity_view(entity: Entity) -> dict[str, Any]:
+    return {
+        "id": entity.id,
+        "page_num": entity.page_num,
+        "name": entity.name,
+        "entity_type": entity.entity_type,
+        "passage": entity.passage,
+        "passage_verified": entity.passage_verified,
+        "confidence": entity.confidence,
+        "extraction_method": entity.extraction_method,
+        "status": entity.status,
+    }
+
+
+def _relationship_view(rel: Relationship) -> dict[str, Any]:
+    return {
+        "id": rel.id,
+        "page_num": rel.page_num,
+        "source_name": rel.source_name,
+        "source_type": rel.source_type,
+        "relation": rel.relation,
+        "target_name": rel.target_name,
+        "target_type": rel.target_type,
+        "passage": rel.passage,
+        "passage_verified": rel.passage_verified,
+        "confidence": rel.confidence,
+        "uncertainty": rel.uncertainty,
+        "extraction_method": rel.extraction_method,
+        "status": rel.status,
+    }
+
+
+def _latest_extraction_event(db: Session, document_id: str) -> ProcessingEvent | None:
+    return db.scalar(
+        select(ProcessingEvent)
+        .where(
+            ProcessingEvent.document_id == document_id,
+            ProcessingEvent.step == "knowledge_extraction",
+        )
+        .order_by(ProcessingEvent.id.desc())
+        .limit(1)
+    )
+
+
+@app.post("/api/documents/{document_id}/extract", status_code=202)
+def extract_document_knowledge(
+    document_id: str,
+    background: BackgroundTasks,
+    force: bool = Query(False),
+    db: Session = Depends(get_db),
+) -> dict[str, Any]:
+    """Queue claim / entity / relationship extraction with Sarvam 105B."""
+    doc = db.get(Document, document_id)
+    if doc is None:
+        raise HTTPException(status_code=404, detail="Document not found.")
+    if doc.status in ("submitted", "processing"):
+        raise HTTPException(status_code=409, detail="The document is still being processed.")
+    if not doc.pages:
+        raise HTTPException(status_code=400, detail="No extracted pages to work with.")
+    existing = db.scalar(
+        select(func.count()).select_from(Claim).where(Claim.document_id == document_id)
+    ) or 0
+    if existing and not force:
+        return {
+            "queued": False,
+            "message": "Knowledge is already extracted. Pass force=true to run it again.",
+        }
+    background.add_task(extract_knowledge, document_id)
+    return {"queued": True, "message": "Extraction started with Sarvam 105B."}
+
+
+@app.get("/api/documents/{document_id}/knowledge")
+def get_document_knowledge(document_id: str, db: Session = Depends(get_db)) -> dict[str, Any]:
+    doc = db.get(Document, document_id)
+    if doc is None:
+        raise HTTPException(status_code=404, detail="Document not found.")
+    claims = list(
+        db.scalars(
+            select(Claim).where(Claim.document_id == document_id).order_by(Claim.page_num, Claim.id)
+        ).all()
+    )
+    entities = list(
+        db.scalars(
+            select(Entity).where(Entity.document_id == document_id).order_by(Entity.page_num, Entity.id)
+        ).all()
+    )
+    relationships = list(
+        db.scalars(
+            select(Relationship)
+            .where(Relationship.document_id == document_id)
+            .order_by(Relationship.page_num, Relationship.id)
+        ).all()
+    )
+    latest = _latest_extraction_event(db, document_id)
+    return {
+        "document_id": document_id,
+        "claims": [_claim_view(item) for item in claims],
+        "entities": [_entity_view(item) for item in entities],
+        "relationships": [_relationship_view(item) for item in relationships],
+        "extracted": bool(claims or entities or relationships),
+        "latest_event": (
+            {
+                "status": latest.status,
+                "detail": latest.detail,
+                "duration_ms": latest.duration_ms,
+                "created_at": iso(latest.created_at),
+            }
+            if latest
+            else None
+        ),
+    }
+
+
+def _graph_key(name: str, entity_type: str) -> str:
+    clean = re.sub(r"\s+", " ", name or "").strip().lower()
+    return f"{entity_type}:{clean}"
+
+
+@app.get("/api/knowledge/graph")
+def get_knowledge_graph(db: Session = Depends(get_db)) -> dict[str, Any]:
+    """Aggregate entities and relationships across documents.
+
+    Entities with the same name and type are grouped for display only. Nothing is
+    merged in the database, and every edge keeps its citation.
+    """
+    entities = list(db.scalars(select(Entity)).all())
+    relationships = list(db.scalars(select(Relationship)).all())
+    doc_ids = {item.document_id for item in entities} | {item.document_id for item in relationships}
+    docs = (
+        {doc.id: doc for doc in db.scalars(select(Document).where(Document.id.in_(doc_ids))).all()}
+        if doc_ids
+        else {}
+    )
+
+    nodes: dict[str, dict[str, Any]] = {}
+
+    def add_node(
+        name: str, entity_type: str, document_id: str, page_num: int, passage: str, verified: bool
+    ) -> None:
+        key = _graph_key(name, entity_type)
+        doc = docs.get(document_id)
+        title = doc.title if doc else "Unknown document"
+        node = nodes.setdefault(
+            key,
+            {
+                "id": key,
+                "label": name,
+                "type": entity_type,
+                "mentions": 0,
+                "documents": [],
+                "citations": [],
+            },
+        )
+        node["mentions"] += 1
+        if all(item["id"] != document_id for item in node["documents"]):
+            node["documents"].append({"id": document_id, "title": title})
+        if len(node["citations"]) < 6:
+            node["citations"].append(
+                {
+                    "document_id": document_id,
+                    "document_title": title,
+                    "page_num": page_num,
+                    "passage": passage,
+                    "passage_verified": verified,
+                }
+            )
+
+    for entity in entities:
+        add_node(
+            entity.name,
+            entity.entity_type,
+            entity.document_id,
+            entity.page_num,
+            entity.passage,
+            entity.passage_verified,
+        )
+
+    edges: list[dict[str, Any]] = []
+    for rel in relationships:
+        add_node(
+            rel.source_name, rel.source_type, rel.document_id, rel.page_num, rel.passage, rel.passage_verified
+        )
+        add_node(
+            rel.target_name, rel.target_type, rel.document_id, rel.page_num, rel.passage, rel.passage_verified
+        )
+        doc = docs.get(rel.document_id)
+        edges.append(
+            {
+                "id": f"r{rel.id}",
+                "source": _graph_key(rel.source_name, rel.source_type),
+                "target": _graph_key(rel.target_name, rel.target_type),
+                "relation": rel.relation,
+                "document_id": rel.document_id,
+                "document_title": doc.title if doc else "Unknown document",
+                "page_num": rel.page_num,
+                "passage": rel.passage,
+                "passage_verified": rel.passage_verified,
+                "confidence": rel.confidence,
+                "uncertainty": rel.uncertainty,
+            }
+        )
+
+    return {
+        "nodes": sorted(nodes.values(), key=lambda item: (-item["mentions"], item["label"])),
+        "edges": edges,
+        "documents": len(docs),
     }
 
 
