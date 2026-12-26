@@ -44,6 +44,10 @@ class Document(Base):
     contributor_name: Mapped[str | None] = mapped_column(String(200), nullable=True)
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
     language_hint: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    # True when the issuing authority publishes an official English edition.
+    # Such documents are read in their official text and are never machine-translated.
+    has_official_en: Mapped[bool] = mapped_column(Boolean, default=False)
+    official_en_url: Mapped[str | None] = mapped_column(String(1000), nullable=True)
 
     status: Mapped[str] = mapped_column(String(30), default="submitted", index=True)
     language_code: Mapped[str | None] = mapped_column(String(20), nullable=True)

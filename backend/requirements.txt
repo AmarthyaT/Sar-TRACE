@@ -6,3 +6,4 @@ uvicorn[standard]>=0.30
 sqlalchemy>=2.0
 python-multipart>=0.0.9
 numpy>=1.26
+pypdf>=5.0

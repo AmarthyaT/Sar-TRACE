@@ -27,11 +27,42 @@ def fetch_json(client: httpx.Client, path: str, params: dict | None = None):
     return response.json()
 
 
+def prune_graph(graph: dict, max_nodes: int = 48, max_edges: int = 60) -> dict:
+    """Keep the most-connected nodes and the edges between them for the preview.
+
+    The full graph stays available from /api/knowledge/graph; the preview only
+    needs a readable sample of the cross-document graph.
+    """
+    degree: dict[str, int] = {}
+    for edge in graph["edges"]:
+        degree[edge["source"]] = degree.get(edge["source"], 0) + 1
+        degree[edge["target"]] = degree.get(edge["target"], 0) + 1
+    ranked = sorted(
+        graph["nodes"],
+        key=lambda node: (-(degree.get(node["id"], 0) * 2 + node["mentions"]), node["label"]),
+    )
+    kept_nodes = ranked[:max_nodes]
+    kept_ids = {node["id"] for node in kept_nodes}
+    kept_edges = [
+        edge for edge in graph["edges"] if edge["source"] in kept_ids and edge["target"] in kept_ids
+    ]
+    kept_edges.sort(key=lambda edge: (-(edge.get("confidence") or 0), edge["id"]))
+    kept_edges = kept_edges[:max_edges]
+    return {
+        "nodes": kept_nodes,
+        "edges": kept_edges,
+        "documents": graph.get("documents", 0),
+        "total_nodes": len(graph["nodes"]),
+        "total_edges": len(graph["edges"]),
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--api", default="http://127.0.0.1:8000")
     parser.add_argument("--document", help="Document id to export (defaults to the most recent)")
     parser.add_argument("--query", action="append", dest="queries", help="Search query to include")
+    parser.add_argument("--graph-nodes", type=int, default=48, help="Most-connected graph nodes to include")
     args = parser.parse_args()
 
     with httpx.Client(base_url=args.api, timeout=60.0) as client:
@@ -58,6 +89,7 @@ def main() -> int:
                     "query": query,
                     "hits": [
                         {
+                            "title": hit.get("title"),
                             "page_num": hit["page_num"],
                             "chunk_index": hit["chunk_index"],
                             "score": hit["score"],
@@ -80,6 +112,8 @@ def main() -> int:
                 "license",
                 "contributor_name",
                 "description",
+                "has_official_en",
+                "official_en_url",
                 "status",
                 "language_code",
                 "script_code",
@@ -95,14 +129,18 @@ def main() -> int:
                 "script_code": page["script_code"],
                 "chars": page["chars"],
                 "text": page["text"],
-                "translation_text": page["translation_text"],
+                # Machine translations are only exported for documents that have
+                # no official English edition.
+                "translation_text": (
+                    None if detail.get("has_official_en") else page["translation_text"]
+                ),
             }
             for page in detail["pages"]
         ],
         "claims": knowledge["claims"],
         "entities": knowledge["entities"],
         "relationships": knowledge["relationships"],
-        "graph": graph,
+        "graph": prune_graph(graph, max_nodes=args.graph_nodes),
         "search_examples": search_examples,
     }
 

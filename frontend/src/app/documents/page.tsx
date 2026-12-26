@@ -78,6 +78,11 @@ export default function DocumentsPage() {
                     <div className="flex flex-wrap items-center gap-2">
                       <StatusBadge status={doc.status} />
                       <span className="text-xs text-[var(--muted)]">{languageLabel(doc.language_code)}</span>
+                      {doc.has_official_en && (
+                        <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-800">
+                          official bilingual
+                        </span>
+                      )}
                       <span className="text-xs text-[var(--muted)]">· {formatDate(doc.created_at)}</span>
                     </div>
                     <h2 className="mt-2 text-lg font-semibold leading-snug group-hover:text-[var(--accent)]">{doc.title}</h2>

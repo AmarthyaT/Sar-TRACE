@@ -6,11 +6,12 @@ Run locally from backend/:  uvicorn app.main:app --reload --port 8000
 from __future__ import annotations
 
 import hashlib
+import io
 import math
 import re
 import uuid
 from contextlib import asynccontextmanager
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -18,17 +19,22 @@ import numpy as np
 from fastapi import BackgroundTasks, Depends, FastAPI, File, Form, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
+from pypdf import PdfReader
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from .config import (
     ALLOWED_UPLOAD_SUFFIXES,
     CORS_ORIGINS,
+    MAX_PAGES_PER_PARSE_JOB,
     MAX_UPLOAD_BYTES,
+    RATE_LIMITS_ENABLED,
+    STALE_PROCESSING_SECONDS,
     UPLOAD_DIR,
 )
 from .db import get_db, init_db
 from .knowledge import extract_knowledge
+from .limits import rate_limit
 from .models import Chunk, Claim, Document, Entity, ProcessingEvent, Relationship
 from .pipeline import cache_get, cache_put, process_document, sha256_text, translate_page
 from .sarvam import SarvamClient, SarvamError
@@ -85,6 +91,8 @@ def document_summary(doc: Document) -> dict[str, Any]:
         "license": doc.license,
         "contributor_name": doc.contributor_name,
         "description": doc.description,
+        "has_official_en": bool(doc.has_official_en),
+        "official_en_url": doc.official_en_url,
         "status": doc.status,
         "error": doc.error,
         "language_code": doc.language_code,
@@ -97,7 +105,10 @@ def document_summary(doc: Document) -> dict[str, Any]:
     }
 
 
-def page_view(page) -> dict[str, Any]:
+def page_view(page, *, machine_translation_allowed: bool = True) -> dict[str, Any]:
+    # Machine translations are never surfaced for documents that already have an
+    # official English edition, even if an older translation row exists.
+    translation_text = page.translation_text if machine_translation_allowed else None
     return {
         "page_num": page.page_num,
         "text": page.text,
@@ -106,15 +117,18 @@ def page_view(page) -> dict[str, Any]:
         "block_count": len(page.blocks or []),
         "language_code": page.language_code,
         "script_code": page.script_code,
-        "translation_text": page.translation_text,
-        "translation_language": page.translation_language,
-        "translated_at": iso(page.translated_at),
+        "translation_text": translation_text,
+        "translation_language": page.translation_language if machine_translation_allowed else None,
+        "translated_at": iso(page.translated_at) if machine_translation_allowed else None,
     }
 
 
 def document_detail(db: Session, doc: Document) -> dict[str, Any]:
     payload = document_summary(doc)
-    payload["pages"] = [page_view(page) for page in doc.pages]
+    allow_machine_translation = not bool(doc.has_official_en)
+    payload["pages"] = [
+        page_view(page, machine_translation_allowed=allow_machine_translation) for page in doc.pages
+    ]
     payload["events"] = [
         {
             "step": event.step,
@@ -143,6 +157,7 @@ def health(db: Session = Depends(get_db)) -> dict[str, Any]:
         "version": SCHEMA_VERSION,
         "documents": docs,
         "sarvam_key_configured": bool(__import__("os").environ.get("SARVAM_API_KEY")),
+        "rate_limits": "on" if RATE_LIMITS_ENABLED else "off",
     }
 
 
@@ -165,7 +180,44 @@ def stats(db: Session = Depends(get_db)) -> dict[str, Any]:
 # ---------------------------------------------------------------------------
 
 
-@app.post("/api/documents", status_code=202)
+def _validate_upload_content(suffix: str, data: bytes) -> None:
+    """Cheap local checks before spending a Sarvam Document AI call."""
+    if suffix == ".pdf":
+        if not data.startswith(b"%PDF-"):
+            raise HTTPException(
+                status_code=415, detail="The file does not look like a PDF (missing %PDF- header)."
+            )
+        try:
+            reader = PdfReader(io.BytesIO(data))
+            if reader.is_encrypted:
+                raise HTTPException(
+                    status_code=422, detail="Encrypted PDFs are not supported. Upload an unlocked copy."
+                )
+            pages = len(reader.pages)
+        except HTTPException:
+            raise
+        except Exception as exc:  # noqa: BLE001 - malformed PDFs can fail in many ways
+            raise HTTPException(
+                status_code=422, detail=f"Could not read the PDF ({type(exc).__name__})."
+            ) from exc
+        if pages == 0:
+            raise HTTPException(status_code=422, detail="The PDF has no pages.")
+        if pages > MAX_PAGES_PER_PARSE_JOB:
+            raise HTTPException(
+                status_code=422,
+                detail=(
+                    f"This PDF has {pages} pages. Document AI Parse accepts at most "
+                    f"{MAX_PAGES_PER_PARSE_JOB} pages per request — split it into parts of at most "
+                    f"{MAX_PAGES_PER_PARSE_JOB} pages and upload each part."
+                ),
+            )
+    elif suffix == ".png" and not data.startswith(b"\x89PNG\r\n\x1a\n"):
+        raise HTTPException(status_code=415, detail="The file does not look like a PNG image.")
+    elif suffix in {".jpg", ".jpeg"} and not data.startswith(b"\xff\xd8\xff"):
+        raise HTTPException(status_code=415, detail="The file does not look like a JPEG image.")
+
+
+@app.post("/api/documents", status_code=202, dependencies=[Depends(rate_limit("upload"))])
 async def contribute_document(
     background: BackgroundTasks,
     file: UploadFile = File(...),
@@ -175,6 +227,8 @@ async def contribute_document(
     contributor_name: str | None = Form(None),
     description: str | None = Form(None),
     language_hint: str | None = Form(None),
+    has_official_en: bool = Form(False),
+    official_en_url: str | None = Form(None),
     db: Session = Depends(get_db),
 ) -> dict[str, Any]:
     """Accept a document and queue it for processing in the background."""
@@ -197,10 +251,16 @@ async def contribute_document(
             status_code=413,
             detail=f"File is larger than the {MAX_UPLOAD_BYTES // (1024 * 1024)} MB limit.",
         )
+    _validate_upload_content(suffix, data)
 
     source = (source_url or "").strip() or None
     if source and not re.match(r"^https?://", source, flags=re.IGNORECASE):
         raise HTTPException(status_code=422, detail="Source URL must start with http:// or https://.")
+    official_english_url = (official_en_url or "").strip() or None
+    if official_english_url and not re.match(r"^https?://", official_english_url, flags=re.IGNORECASE):
+        raise HTTPException(
+            status_code=422, detail="Official English URL must start with http:// or https://."
+        )
 
     digest = hashlib.sha256(data).hexdigest()
     existing = db.scalar(select(Document).where(Document.sha256 == digest))
@@ -239,6 +299,8 @@ async def contribute_document(
         contributor_name=(contributor_name or "").strip()[:200] or None,
         description=(description or "").strip() or None,
         language_hint=clean_hint,
+        has_official_en=bool(has_official_en),
+        official_en_url=official_english_url,
         status="submitted",
     )
     db.add(doc)
@@ -251,6 +313,7 @@ async def contribute_document(
                 f"Submitted by {doc.contributor_name or 'anonymous contributor'}"
                 + (f" · source {doc.original_url}" if doc.original_url else " · no source URL supplied")
                 + (f" · licence {doc.license}" if doc.license else " · licence not supplied")
+                + (" · official English edition exists (machine translation off)" if doc.has_official_en else "")
             ),
         )
     )
@@ -299,7 +362,55 @@ def get_document_file(document_id: str, db: Session = Depends(get_db)) -> FileRe
     )
 
 
-@app.post("/api/documents/{document_id}/pages/{page_num}/translate")
+@app.post("/api/documents/{document_id}/retry", status_code=202, dependencies=[Depends(rate_limit("retry"))])
+def retry_document(
+    document_id: str,
+    background: BackgroundTasks,
+    db: Session = Depends(get_db),
+) -> dict[str, Any]:
+    """Re-run the processing pipeline for a failed or stuck document."""
+    doc = db.get(Document, document_id)
+    if doc is None:
+        raise HTTPException(status_code=404, detail="Document not found.")
+    if doc.status not in ("failed", "submitted", "processing"):
+        raise HTTPException(
+            status_code=409,
+            detail=f"This document is already '{doc.status}' and does not need a retry.",
+        )
+    if doc.status == "processing":
+        updated = doc.updated_at
+        if updated is not None:
+            if updated.tzinfo is None:
+                updated = updated.replace(tzinfo=timezone.utc)
+            age = datetime.now(timezone.utc) - updated
+            if age < timedelta(seconds=STALE_PROCESSING_SECONDS):
+                raise HTTPException(
+                    status_code=409,
+                    detail=(
+                        "This document is still being processed. A retry is allowed after "
+                        f"{STALE_PROCESSING_SECONDS // 60} minutes without progress."
+                    ),
+                )
+
+    doc.status = "submitted"
+    doc.error = None
+    db.add(
+        ProcessingEvent(
+            document_id=document_id,
+            step="retry",
+            status="ok",
+            detail="Processing re-queued by a visitor; cached Sarvam pages are reused.",
+        )
+    )
+    db.commit()
+    background.add_task(process_document, document_id)
+    return {"queued": True, "message": "Document re-queued for processing."}
+
+
+@app.post(
+    "/api/documents/{document_id}/pages/{page_num}/translate",
+    dependencies=[Depends(rate_limit("translate"))],
+)
 def translate_document_page(
     document_id: str, page_num: int, db: Session = Depends(get_db)
 ) -> dict[str, Any]:
@@ -307,6 +418,14 @@ def translate_document_page(
     doc = db.get(Document, document_id)
     if doc is None:
         raise HTTPException(status_code=404, detail="Document not found.")
+    if doc.has_official_en:
+        raise HTTPException(
+            status_code=409,
+            detail=(
+                "This document is published officially in English and Hindi. "
+                "Use the official English edition instead of machine translation."
+            ),
+        )
     page = next((p for p in doc.pages if p.page_num == page_num), None)
     if page is None:
         raise HTTPException(status_code=404, detail="Page not found.")
@@ -330,7 +449,10 @@ def translate_document_page(
         "original_text": page.text,
         "translation_text": page.translation_text,
         "translated_at": iso(page.translated_at),
-        "note": "Machine translation by Mayura. Original extracted text is kept unchanged.",
+        "note": (
+            "Machine translation by Mayura (for pages with no official English edition). "
+            "Review figures and names against the original page; the extracted original is kept unchanged."
+        ),
     }
 
 
@@ -399,7 +521,11 @@ def _latest_extraction_event(db: Session, document_id: str) -> ProcessingEvent |
     )
 
 
-@app.post("/api/documents/{document_id}/extract", status_code=202)
+@app.post(
+    "/api/documents/{document_id}/extract",
+    status_code=202,
+    dependencies=[Depends(rate_limit("extract"))],
+)
 def extract_document_knowledge(
     document_id: str,
     background: BackgroundTasks,
@@ -582,7 +708,7 @@ def embed_query(db: Session, query: str) -> list[float]:
     return vector
 
 
-@app.get("/api/search")
+@app.get("/api/search", dependencies=[Depends(rate_limit("search"))])
 def search(
     q: str = Query(..., min_length=2, max_length=500),
     limit: int = Query(8, ge=1, le=30),

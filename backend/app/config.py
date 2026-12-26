@@ -39,3 +39,37 @@ MAX_PAGES_PER_PARSE_JOB = 20
 CHUNK_TARGET_CHARS = 1200
 CHUNK_MAX_CHARS = 1600
 EMBED_BATCH_SIZE = 24
+
+# Guardrails for paid endpoints: bucket -> (window_seconds, per-IP cap, global cap).
+# Tune with env vars on a shared deployment; set TRACE_RATE_LIMITS=0 to disable.
+RATE_LIMITS_ENABLED = os.environ.get("TRACE_RATE_LIMITS", "1").strip().lower() not in {"0", "false", "no"}
+RATE_LIMIT_RULES: dict[str, tuple[int, int, int]] = {
+    "upload": (
+        24 * 60 * 60,
+        int(os.environ.get("TRACE_IP_DAILY_UPLOADS", "5")),
+        int(os.environ.get("TRACE_DAILY_UPLOADS", "40")),
+    ),
+    "retry": (
+        24 * 60 * 60,
+        int(os.environ.get("TRACE_IP_DAILY_RETRIES", "10")),
+        int(os.environ.get("TRACE_DAILY_RETRIES", "30")),
+    ),
+    "extract": (
+        24 * 60 * 60,
+        int(os.environ.get("TRACE_IP_DAILY_EXTRACTIONS", "15")),
+        int(os.environ.get("TRACE_DAILY_EXTRACTIONS", "60")),
+    ),
+    "translate": (
+        24 * 60 * 60,
+        int(os.environ.get("TRACE_IP_DAILY_TRANSLATIONS", "30")),
+        int(os.environ.get("TRACE_DAILY_TRANSLATIONS", "150")),
+    ),
+    "search": (
+        60 * 60,
+        int(os.environ.get("TRACE_IP_HOURLY_SEARCHES", "120")),
+        int(os.environ.get("TRACE_HOURLY_SEARCHES", "600")),
+    ),
+}
+
+# A document stuck in "processing" for longer than this may be retried.
+STALE_PROCESSING_SECONDS = int(os.environ.get("TRACE_STALE_PROCESSING_SECONDS", "600"))

@@ -8,6 +8,8 @@ export type DocumentSummary = {
   license: string | null;
   contributor_name: string | null;
   description: string | null;
+  has_official_en: boolean;
+  official_en_url: string | null;
   status: string;
   error: string | null;
   language_code: string | null;

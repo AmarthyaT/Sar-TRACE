@@ -151,11 +151,12 @@ body {
   cursor: pointer;
 }
 
-.tab:hover {
+.tab:not(.tab-active):hover {
   color: var(--foreground);
 }
 
-.tab-active {
+.tab-active,
+.tab-active:hover {
   background: var(--foreground);
   color: #fffdf8;
 }

@@ -13,15 +13,78 @@ import time
 from datetime import datetime, timezone
 from typing import Any, Callable
 
+from sqlalchemy import delete
 from sqlalchemy.orm import Session
 
 from .config import CHUNK_MAX_CHARS, CHUNK_TARGET_CHARS, EMBED_BATCH_SIZE
 from .db import SessionLocal
-from .models import Chunk, Document, DocumentPage, ProcessingEvent, SarvamCache
+from .models import (
+    Chunk,
+    Claim,
+    Document,
+    DocumentPage,
+    Entity,
+    ProcessingEvent,
+    Relationship,
+    SarvamCache,
+)
 from .sarvam import EMBEDDING_MODEL, SarvamClient, SarvamError
 
 _TAG_RE = re.compile(r"<[^>]+>")
 _SENTENCE_SPLIT_RE = re.compile(r"(?<=[।॥.!?])\s+|\n+")
+
+# Unicode blocks for the scripts TRACE expects, used as a local sanity check on
+# the LID model's output (it can mislabel mixed-script administrative pages).
+_SCRIPT_RANGES = (
+    ("Deva", 0x0900, 0x097F),
+    ("Beng", 0x0980, 0x09FF),
+    ("Guru", 0x0A00, 0x0A7F),
+    ("Gujr", 0x0A80, 0x0AFF),
+    ("Orya", 0x0B00, 0x0B7F),
+    ("Taml", 0x0B80, 0x0BFF),
+    ("Telu", 0x0C00, 0x0C7F),
+    ("Knda", 0x0C80, 0x0CFF),
+    ("Mlym", 0x0D00, 0x0D7F),
+)
+_SCRIPT_LANGUAGE = {
+    "Deva": "hi-IN",
+    "Beng": "bn-IN",
+    "Guru": "pa-IN",
+    "Gujr": "gu-IN",
+    "Orya": "od-IN",
+    "Taml": "ta-IN",
+    "Telu": "te-IN",
+    "Knda": "kn-IN",
+    "Mlym": "ml-IN",
+}
+
+
+def unicode_script(text: str) -> str | None:
+    """Dominant script of a page by counting letters in Unicode blocks.
+
+    Returns an Indic script code, "Latn" when Latin letters dominate, or None
+    when the page has no letters. An Indic script wins when it makes up at
+    least a quarter of the letters and has at least 20 characters, so a short
+    Hindi header on an English page does not flip the page to Devanagari.
+    """
+    counts = {name: 0 for name, _, _ in _SCRIPT_RANGES}
+    latin = 0
+    for ch in text:
+        if ("A" <= ch <= "Z") or ("a" <= ch <= "z"):
+            latin += 1
+            continue
+        cp = ord(ch)
+        for name, low, high in _SCRIPT_RANGES:
+            if low <= cp <= high:
+                counts[name] += 1
+                break
+    indic_total = sum(counts.values())
+    if indic_total == 0:
+        return "Latn" if latin else None
+    top_name, top_count = max(counts.items(), key=lambda item: item[1])
+    if top_count >= 20 and top_count >= 0.25 * (indic_total + latin):
+        return top_name
+    return "Latn" if latin else None
 
 
 # ---------------------------------------------------------------------------
@@ -265,30 +328,85 @@ def detect_language(
 def detect_document_language(
     db: Session, client: SarvamClient, pages: list[DocumentPage]
 ) -> dict[str, Any]:
-    """Identify language per page, store it on each page, and return the dominant one."""
-    counts: dict[str, int] = {}
-    scripts: dict[str, str] = {}
+    """Identify language per page, store it on each page, and return the dominant one.
+
+    The LID model is checked against the page's own Unicode script because it
+    mislabels some pages: short English pages as another Indian language, and
+    Tamil or Marathi administrative pages with many English terms as English or
+    Hindi. Pages whose script and LID result disagree are resolved from the
+    other pages of the same document.
+    """
     cached_any = False
     for page in pages:
-        if not (page.text or "").strip():
+        text = page.text or ""
+        if not text.strip():
             continue
-        result = detect_language(db, client, page.text[:950])
-        page.language_code = result.get("language_code")
-        page.script_code = result.get("script_code")
+        result = detect_language(db, client, text[:950])
+        code = result.get("language_code")
+        script = result.get("script_code")
+        local = unicode_script(text)
+        if local == "Latn":
+            # Latin-script pages in Indian official documents are English.
+            if script != "Latn" or (code and code != "en-IN"):
+                code, script = "en-IN", "Latn"
+        elif local in _SCRIPT_LANGUAGE:
+            if script != local or code == "en-IN" or code is None:
+                # Defer the language to the document-level pass below.
+                script, code = local, None
+        page.language_code = code
+        page.script_code = script
         cached_any = cached_any or bool(result.get("cached"))
-        code = page.language_code
-        if code:
-            counts[code] = counts.get(code, 0) + 1
-            scripts[code] = page.script_code or ""
-    db.commit()
+
+    # Resolve deferred pages from pages of the same script in this document,
+    # falling back to the script's default language.
+    script_languages: dict[str, dict[str, int]] = {}
+    for page in pages:
+        if page.language_code and page.script_code:
+            bucket = script_languages.setdefault(page.script_code, {})
+            bucket[page.language_code] = bucket.get(page.language_code, 0) + 1
+    for page in pages:
+        if page.language_code is None and page.script_code:
+            candidates = script_languages.get(page.script_code, {})
+            if candidates:
+                page.language_code = max(candidates, key=candidates.get)
+            else:
+                page.language_code = _SCRIPT_LANGUAGE.get(page.script_code)
+
+    counts: dict[str, int] = {}
+    scripts: dict[str, str] = {}
+    for page in pages:
+        if page.language_code:
+            counts[page.language_code] = counts.get(page.language_code, 0) + 1
+            scripts[page.language_code] = page.script_code or ""
     if not counts:
+        db.commit()
         return {"language_code": None, "script_code": None, "detail": "No text to identify"}
     dominant = max(counts, key=counts.get)
-    breakdown = ", ".join(f"{code}×{n}" for code, n in sorted(counts.items(), key=lambda kv: -kv[1]))
+    dominant_script = scripts.get(dominant)
+    # Pages that share the document's dominant script but were labelled as a
+    # different language (e.g. a Marathi page detected as Hindi) follow the
+    # document language. Pages in another script (English in a Hindi document)
+    # keep their own label.
+    for page in pages:
+        if (
+            page.language_code
+            and page.language_code != dominant
+            and dominant_script
+            and page.script_code == dominant_script
+        ):
+            page.language_code = dominant
+    db.commit()
+    final_counts: dict[str, int] = {}
+    for page in pages:
+        if page.language_code:
+            final_counts[page.language_code] = final_counts.get(page.language_code, 0) + 1
+    breakdown = ", ".join(
+        f"{code}×{n}" for code, n in sorted(final_counts.items(), key=lambda kv: -kv[1])
+    )
     return {
         "language_code": dominant,
-        "script_code": scripts.get(dominant),
-        "detail": f"{dominant} ({scripts.get(dominant)}) on most pages: {breakdown}"
+        "script_code": dominant_script,
+        "detail": f"{dominant} ({dominant_script}) on most pages: {breakdown}"
         + (" (cached)" if cached_any else ""),
     }
 
@@ -319,6 +437,13 @@ def process_document(document_id: str) -> None:
     try:
         document.status = "processing"
         document.error = None
+        # A retry starts clean: drop partial rows from an interrupted run before
+        # writing pages again. Paid Sarvam responses stay in the cache.
+        for model in (Chunk, DocumentPage, Claim, Entity, Relationship):
+            db.execute(delete(model).where(model.document_id == document.id))
+        document.page_count = None
+        document.extracted_chars = None
+        document.chunk_count = None
         db.commit()
 
         with SarvamClient() as client:

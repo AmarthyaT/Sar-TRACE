@@ -32,6 +32,8 @@ type PreviewSnapshot = {
     license: string | null;
     contributor_name: string | null;
     description: string | null;
+    has_official_en: boolean;
+    official_en_url: string | null;
     status: string;
     language_code: string | null;
     script_code: string | null;
@@ -43,10 +45,16 @@ type PreviewSnapshot = {
   claims: Claim[];
   entities: KnowledgeEntity[];
   relationships: KnowledgeRelationship[];
-  graph: { nodes: GraphNode[]; edges: GraphEdge[]; documents: number };
+  graph: {
+    nodes: GraphNode[];
+    edges: GraphEdge[];
+    documents: number;
+    total_nodes?: number;
+    total_edges?: number;
+  };
   search_examples: {
     query: string;
-    hits: { page_num: number; chunk_index: number; score: number; text: string }[];
+    hits: { title?: string; page_num: number; chunk_index: number; score: number; text: string }[];
   }[];
 };
 
@@ -72,8 +80,8 @@ const STEPS = [
   {
     n: "03",
     title: "Read",
-    body: "Open any page next to the original file. Translate a page to English when you need it; the original stays untouched.",
-    tag: "Mayura",
+    body: "Open any page next to the original file. Official bilingual documents stay in their official text; regional-language pages with no official English edition can be translated with Mayura on demand.",
+    tag: "Mayura · only where needed",
     status: "Working in the build",
   },
   {
@@ -100,19 +108,21 @@ const STEPS = [
 ];
 
 const LIVE_NOW = [
-  "Upload PDF, image or text files with source URL and licence; duplicates rejected by SHA-256",
+  "Seed corpus of real public documents across Hindi, Marathi, Odia, Tamil and English — including two image-only scans that need OCR",
+  "Upload PDF, image or text files with source URL and licence; duplicates rejected by SHA-256, PDFs over 20 pages refused before any paid call",
   "Document AI OCR with layout blocks, bounding boxes and per-page confidence",
   "Per-page language and script identification",
-  "On-demand English translation with Mayura; the extracted original is kept",
+  "Official bilingual documents keep their official text; Mayura translation runs on demand only for regional-language pages with no official English edition, and the original is kept",
   "Semantic search over 768-dim EmbeddingGemma 2 chunk embeddings",
   "Claims, entities and relationships from Sarvam 105B, each with a verbatim passage check",
   "Sarvam Prism passage-support score for every claim",
-  "Graph explorer, translation cache and a full processing trace per document",
+  "Cross-document graph explorer, translation cache, retry for failed processing and a full processing trace per document",
+  "Per-visitor and global daily caps on every paid endpoint",
 ];
 
 const AT_LAUNCH = [
-  "Public contributions and accounts, with upload limits and a review flow",
-  "Search and reading across the full corpus — starting with 10–20 public documents in Indian languages",
+  "Public contributions and accounts, with a community review flow",
+  "The full app open to everyone: search, reading, translation and extraction across the whole corpus",
   "Research agent: cited answers, visible tool trace, uncertainty, and “insufficient evidence” when passages do not support the question",
   "Community corrections, revision history and human verification states",
   "Cross-document graph with human-approved entity resolution",
@@ -158,9 +168,22 @@ function LockIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
   );
 }
 
-type Positioned = GraphNode & { x: number; y: number; degree: number };
+type Positioned = GraphNode & {
+  x: number;
+  y: number;
+  radius: number;
+  degree: number;
+  labelX: number;
+  labelY: number;
+  labelAnchor: "start" | "middle" | "end";
+  showLabel: boolean;
+};
 
-/** Places the best-connected nodes on an inner ring and the rest on an outer ring. */
+/**
+ * Places the best-connected nodes on an inner ring and the rest on an outer
+ * ring. Labels are pushed radially: outward on the outer ring, toward the
+ * centre on the inner ring, so neighbouring labels do not collide.
+ */
 function ringLayout(nodes: GraphNode[], edges: GraphEdge[]): Positioned[] {
   const degree = new Map<string, number>();
   for (const edge of edges) {
@@ -168,25 +191,74 @@ function ringLayout(nodes: GraphNode[], edges: GraphEdge[]): Positioned[] {
     degree.set(edge.source, (degree.get(edge.source) ?? 0) + 1);
     degree.set(edge.target, (degree.get(edge.target) ?? 0) + 1);
   }
-  const sorted = [...nodes].sort(
-    (a, b) => (degree.get(b.id) ?? 0) + b.mentions - ((degree.get(a.id) ?? 0) + a.mentions),
-  );
-  const inner = sorted.slice(0, Math.min(10, sorted.length));
+  const weight = (node: GraphNode) => (degree.get(node.id) ?? 0) * 2 + node.mentions;
+  const sorted = [...nodes].sort((a, b) => weight(b) - weight(a));
+  const inner = sorted.slice(0, Math.min(6, sorted.length));
   const outer = sorted.slice(inner.length);
-  const place = (items: GraphNode[], radius: number) =>
+  const cx = 480;
+  const cy = 300;
+
+  const place = (items: GraphNode[], ring: "inner" | "outer"): Positioned[] =>
     items.map((node, i) => {
       const angle = (i / Math.max(1, items.length)) * Math.PI * 2 - Math.PI / 2;
+      const cos = Math.cos(angle);
+      const sin = Math.sin(angle);
+      const rx = ring === "inner" ? 142 : 330;
+      const ry = ring === "inner" ? 112 : 218;
+      const x = cx + cos * rx;
+      const y = cy + sin * ry;
+      const deg = degree.get(node.id) ?? 0;
+      const radius = Math.min(20, 7.5 + Math.sqrt(node.mentions + deg) * 2.2);
+      const gap = radius + 6;
+      let labelX: number;
+      let labelY: number;
+      let labelAnchor: "start" | "middle" | "end";
+      if (ring === "outer") {
+        if (cos > 0.2) {
+          labelX = x + gap;
+          labelY = y + 3;
+          labelAnchor = "start";
+        } else if (cos < -0.2) {
+          labelX = x - gap;
+          labelY = y + 3;
+          labelAnchor = "end";
+        } else {
+          labelX = x;
+          labelY = sin > 0 ? y + radius + 11 : y - radius - 4;
+          labelAnchor = "middle";
+        }
+      } else if (cos > 0.2) {
+        labelX = x - gap;
+        labelY = y + 3;
+        labelAnchor = "end";
+      } else if (cos < -0.2) {
+        labelX = x + gap;
+        labelY = y + 3;
+        labelAnchor = "start";
+      } else {
+        labelX = x;
+        labelY = sin > 0 ? y - radius - 4 : y + radius + 11;
+        labelAnchor = "middle";
+      }
       return {
         ...node,
-        degree: degree.get(node.id) ?? 0,
-        x: 480 + Math.cos(angle) * radius,
-        y: 280 + Math.sin(angle) * radius * 0.86,
+        x,
+        y,
+        radius,
+        degree: deg,
+        labelX,
+        labelY,
+        labelAnchor,
+        // Keep the graph readable: label connected or repeated nodes, leave
+        // single isolated mentions as dots with a hover title.
+        showLabel: ring === "inner" || deg > 0 || node.mentions > 1,
       };
     });
-  return [...place(inner, 106), ...place(outer, 232)];
+
+  return [...place(inner, "inner"), ...place(outer, "outer")];
 }
 
-function shortLabel(label: string, max = 18) {
+function shortLabel(label: string, max = 21) {
   return label.length > max ? `${label.slice(0, max - 1)}…` : label;
 }
 
@@ -324,14 +396,16 @@ export default function PreviewHome() {
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">Sample output</p>
         <h2 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">What TRACE already produces</h2>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[var(--muted)]">
-          Not mocked data. One real document — the Union Budget 2026-27 &ldquo;Budget at a Glance&rdquo; published by the
-          Ministry of Finance — processed end to end with Sarvam Document AI, Mayura, EmbeddingGemma 2, Sarvam 105B and
-          Sarvam Prism. Snapshot captured {capturedOn}.
+          Not mocked data. {stats.documents} real public documents — Union Budget papers, a central Act, a scheme guideline,
+          state government orders in Marathi, Odia and Tamil, and a G20 declaration — processed end to end with Sarvam
+          Document AI, EmbeddingGemma 2, Sarvam 105B and Sarvam Prism. The viewer below shows the Hindi Budget at a Glance;
+          it is published officially in English too, so its official text is used and no machine translation is needed.
+          Snapshot captured {capturedOn}.
         </p>
 
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {[
-            { label: "Documents", value: stats.documents, hint: "real public document" },
+            { label: "Documents", value: stats.documents, hint: "real public documents" },
             { label: "Pages processed", value: stats.pages, hint: "OCR’d with layout blocks" },
             { label: "Searchable chunks", value: stats.chunks, hint: "768-dim embeddings" },
             { label: "Claims extracted", value: stats.claims, hint: `${verifiedClaims} passages matched verbatim` },
@@ -357,6 +431,14 @@ export default function PreviewHome() {
                 <span>{languageLabel(doc.language_code)}</span>
                 <span>·</span>
                 <span className="rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 font-semibold text-amber-900">needs review</span>
+                {doc.has_official_en && (
+                  <>
+                    <span>·</span>
+                    <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-semibold text-emerald-800">
+                      official bilingual
+                    </span>
+                  </>
+                )}
                 <span>·</span>
                 <span>contributed by {doc.contributor_name ?? "anonymous"}</span>
               </div>
@@ -414,26 +496,66 @@ export default function PreviewHome() {
                     </div>
                     <div className="doc-text mt-2 max-h-[380px] overflow-y-auto pr-2 text-sm">{activePage.text}</div>
                   </div>
-                  <div className="rounded-xl border border-[var(--line)] bg-white/70 p-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">
-                        English translation · Mayura (formal)
+                  {doc.has_official_en ? (
+                    <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">
+                          Official text · English + Hindi
+                        </div>
+                        <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-emerald-800">
+                          No machine translation needed
+                        </span>
                       </div>
-                      <span className="rounded-full border border-violet-200 bg-violet-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-violet-800">
-                        Machine translation
-                      </span>
-                    </div>
-                    {activePage.translation_text ? (
-                      <div className="doc-text mt-2 max-h-[380px] overflow-y-auto pr-2 text-sm">{activePage.translation_text}</div>
-                    ) : (
-                      <p className="mt-2 text-sm text-[var(--muted)]">
-                        Not translated yet — the working build translates a page on demand and caches it.
+                      <p className="mt-3 text-sm leading-relaxed">
+                        The Ministry of Finance publishes this document in both Hindi and English. TRACE keeps the Hindi page
+                        text exactly as extracted by Document AI and uses the official English edition for English — it does
+                        not spend a machine-translation call on a document that already has an official translation.
                       </p>
-                    )}
-                    <p className="mt-3 text-[11px] text-[var(--muted)]">
-                      Translation is stored separately. The extracted original is never overwritten.
-                    </p>
-                  </div>
+                      <p className="mt-3 text-[13px] leading-relaxed text-[var(--muted)]">
+                        Machine translation (Mayura) is kept for the documents that actually need it: state-language orders
+                        and circulars with no official English edition. Those pages get a clear{" "}
+                        <span className="font-semibold text-violet-800">Machine translation — review against original</span>{" "}
+                        label, and the extracted original is never overwritten.
+                      </p>
+                      <p className="mt-3 rounded-lg border border-[var(--line)] bg-white/70 p-3 text-xs leading-relaxed text-[var(--muted)]">
+                        Why it matters: machine translation can quietly change figures and names. On this very page, an early
+                        Mayura pass rendered a budget figure differently from the original and slipped a stray character from
+                        another script into the sentence. The official bilingual text avoids that risk entirely.
+                      </p>
+                      {doc.official_en_url && (
+                        <a
+                          href={doc.official_en_url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="mt-3 inline-flex text-xs font-semibold text-[var(--accent)] hover:underline"
+                        >
+                          Official English edition ↗
+                        </a>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="rounded-xl border border-[var(--line)] bg-white/70 p-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">
+                          English translation · Mayura (machine)
+                        </div>
+                        <span className="rounded-full border border-violet-200 bg-violet-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-violet-800">
+                          Machine translation — review against original
+                        </span>
+                      </div>
+                      {activePage.translation_text ? (
+                        <div className="doc-text mt-2 max-h-[380px] overflow-y-auto pr-2 text-sm">{activePage.translation_text}</div>
+                      ) : (
+                        <p className="mt-2 text-sm text-[var(--muted)]">
+                          Not translated yet — the working build translates a regional-language page on demand and caches it.
+                        </p>
+                      )}
+                      <p className="mt-3 text-[11px] text-[var(--muted)]">
+                        Used only when no official English edition exists. Translation is stored separately; the extracted
+                        original is never overwritten.
+                      </p>
+                    </div>
+                  )}
                 </div>
               </div>
             )}
@@ -550,11 +672,16 @@ export default function PreviewHome() {
             {tab === "graph" && (
               <div>
                 <p className="text-xs text-[var(--muted)]">
-                  {data.graph.nodes.length} entities and {data.graph.edges.length} relationships from this document. In the full
-                  app the graph is interactive: click a node to read its passages and every edge linked to its page.
+                  {data.graph.nodes.length} most-connected graph nodes and {data.graph.edges.length} relationships across the
+                  corpus
+                  {data.graph.total_nodes && data.graph.total_nodes > data.graph.nodes.length
+                    ? ` (of ${data.graph.total_nodes} nodes and ${data.graph.total_edges ?? 0} relationships in total)`
+                    : ""}
+                  . Nodes with the same name and type are grouped for display only — nothing is merged in the database. In
+                  the full app the graph is interactive: click a node to read its passages and every edge linked to its page.
                 </p>
                 <div className="mt-3 overflow-hidden rounded-xl border border-[var(--line)] bg-[#fffdf8]">
-                  <svg viewBox="0 0 960 560" className="block h-auto w-full" role="img" aria-label="Entity relationship graph">
+                  <svg viewBox="0 0 960 610" className="block h-auto w-full" role="img" aria-label="Entity relationship graph">
                     {data.graph.edges.map((edge) => {
                       const a = graphPointMap.get(edge.source);
                       const b = graphPointMap.get(edge.target);
@@ -576,27 +703,36 @@ export default function PreviewHome() {
                         </line>
                       );
                     })}
-                    {graphPoints.map((point) => {
-                      const r = Math.min(20, 7.5 + Math.sqrt(point.mentions + point.degree) * 2.3);
-                      return (
-                        <g key={point.id} transform={`translate(${point.x}, ${point.y})`}>
-                          <title>
-                            {point.label} · {point.type} · {point.mentions} mention{point.mentions === 1 ? "" : "s"}
-                          </title>
-                          <circle r={r} fill={TYPE_COLORS[point.type] ?? TYPE_COLORS.other} fillOpacity="0.88" stroke="#fffdf8" strokeWidth="1.6" />
-                          <text
-                            y={r + 11}
-                            textAnchor="middle"
-                            fontSize="9.5"
-                            fontWeight="500"
-                            fill="#181a20"
-                            style={{ paintOrder: "stroke", stroke: "#fffdf8", strokeWidth: 2.6 }}
-                          >
-                            {shortLabel(point.label)}
-                          </text>
-                        </g>
-                      );
-                    })}
+                    {graphPoints.map((point) => (
+                      <g key={point.id} transform={`translate(${point.x}, ${point.y})`}>
+                        <title>
+                          {point.label} · {point.type} · {point.mentions} mention{point.mentions === 1 ? "" : "s"}
+                        </title>
+                        <circle
+                          r={point.radius}
+                          fill={TYPE_COLORS[point.type] ?? TYPE_COLORS.other}
+                          fillOpacity="0.88"
+                          stroke="#fffdf8"
+                          strokeWidth="1.6"
+                        />
+                      </g>
+                    ))}
+                    {graphPoints
+                      .filter((point) => point.showLabel)
+                      .map((point) => (
+                        <text
+                          key={`label-${point.id}`}
+                          x={point.labelX}
+                          y={point.labelY}
+                          textAnchor={point.labelAnchor}
+                          fontSize="9.2"
+                          fontWeight="500"
+                          fill="#181a20"
+                          style={{ paintOrder: "stroke", stroke: "#fffdf8", strokeWidth: 2.8 }}
+                        >
+                          {shortLabel(point.label)}
+                        </text>
+                      ))}
                   </svg>
                 </div>
                 <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-[var(--muted)]">
@@ -607,6 +743,10 @@ export default function PreviewHome() {
                     </span>
                   ))}
                 </div>
+                <p className="mt-2 text-[11px] text-[var(--muted)]">
+                  Labels mark nodes linked by a relationship or mentioned more than once; isolated mentions stay as dots (hover
+                  for the name).
+                </p>
               </div>
             )}
 
@@ -628,9 +768,12 @@ export default function PreviewHome() {
                       </div>
                       <div className="mt-2 space-y-2">
                         {example.hits.map((hit) => (
-                          <div key={`${example.query}-${hit.chunk_index}`} className="rounded-xl border border-[var(--line)] bg-white/70 p-3">
+                          <div
+                            key={`${example.query}-${hit.title ?? doc.title}-${hit.page_num}-${hit.chunk_index}`}
+                            className="rounded-xl border border-[var(--line)] bg-white/70 p-3"
+                          >
                             <div className="flex flex-wrap items-center gap-2 text-[11px] text-[var(--muted)]">
-                              <span className="font-semibold text-[var(--foreground)]">{doc.title}</span>
+                              <span className="font-semibold text-[var(--foreground)]">{hit.title ?? doc.title}</span>
                               <span className="mono rounded-md bg-[var(--background)] px-2 py-0.5 font-semibold">page {hit.page_num}</span>
                               <span>chunk {hit.chunk_index}</span>
                               <span>score {hit.score.toFixed(3)}</span>

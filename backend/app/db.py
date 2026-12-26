@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Iterator
 
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 from .config import DATABASE_URL, DATA_DIR, UPLOAD_DIR
@@ -24,6 +24,27 @@ def init_db() -> None:
     from . import models  # noqa: F401  (register tables)
 
     Base.metadata.create_all(bind=engine)
+    _ensure_added_columns()
+
+
+def _ensure_added_columns() -> None:
+    """Add small columns introduced after a database was first created.
+
+    `create_all` only creates missing tables, so existing SQLite/Postgres
+    databases need their new nullable/defaulted columns added in place.
+    """
+    inspector = inspect(engine)
+    if "documents" not in inspector.get_table_names():
+        return
+    existing = {column["name"] for column in inspector.get_columns("documents")}
+    additions = {
+        "has_official_en": "BOOLEAN DEFAULT FALSE",
+        "official_en_url": "VARCHAR(1000)",
+    }
+    with engine.begin() as connection:
+        for name, ddl in additions.items():
+            if name not in existing:
+                connection.execute(text(f"ALTER TABLE documents ADD COLUMN {name} {ddl}"))
 
 
 def get_db() -> Iterator[Session]:

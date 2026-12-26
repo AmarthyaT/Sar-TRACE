@@ -14,9 +14,29 @@ TRACE is a community-built repository of Indian public documents — laws, schem
 - Browse everything extracted so far as a graph of entities and relationships, with each edge linked back to its document and page.
 - Each processing step — and any failure — is recorded on the document's page.
 
+## Translation policy
+
+Machine translation is used only where an official English text does not exist.
+
+- **Official bilingual documents** (for example the Union Budget papers, published in Hindi and English by the Ministry of Finance) are read in their official text. TRACE does not machine-translate them; the document page links to the official English edition instead.
+- **Regional-language documents with no official English edition** (state government orders and circulars in Marathi, Odia, Tamil, …) can be translated to English on demand with Mayura. The translation is stored next to the extracted original, never overwrites it, and is labelled **Machine translation — review against original**.
+- Machine translation can change figures and names. The label stays on every translated page so a reader knows to check the original.
+
+## Seed corpus
+
+`corpus/manifest.json` lists the seed corpus: real, official public documents with their source URL, issuing body, licence note, language, SHA-256 and page range. It covers Union Budget papers, the Digital Personal Data Protection Act 2023, PM-KISAN operational guidelines, state government orders in Marathi, Odia and Tamil (including image-only scans), a PIB explainer and the G20 New Delhi Leaders' Declaration.
+
+```bash
+python scripts/ingest_corpus.py --download-only          # fetch, verify SHA-256, trim page ranges
+python scripts/ingest_corpus.py --only pmkisan-guidelines-2020-en --translate-pages 1
+python scripts/ingest_corpus.py --cluster state --extract
+```
+
+The script downloads each document from its official portal, checks the `%PDF-` header and SHA-256, trims it to `page_range` when the source is longer than the 20-page Document AI limit, uploads it to a running API, waits for processing, and optionally runs knowledge extraction and on-demand translation. Downloaded files and ingest state stay under `storage/` (git-ignored).
+
 ## Status
 
-Implemented: document ingestion, the Sarvam processing pipeline, document explorer, page translation, semantic search, knowledge extraction and the graph explorer.
+Implemented: document ingestion, the Sarvam processing pipeline, document explorer, page translation with the official-text policy, semantic search, knowledge extraction, the graph explorer, the seed corpus and paid-endpoint guardrails.
 
 In progress: the research agent with citations, and community corrections.
 
@@ -50,9 +70,12 @@ backend/
     sarvam.py        Sarvam API client
     pipeline.py      extract -> language ID -> chunk -> embed -> index
     knowledge.py     claim / entity / relationship extraction and passage support scores
+    limits.py        per-visitor and global caps on paid endpoints
     main.py          FastAPI routes
   requirements.txt
-scripts/             smoke_sarvam.py, verify_pipeline.py, export_preview_snapshot.py
+corpus/
+  manifest.json      seed corpus: official URLs, SHA-256, language, page ranges
+scripts/             smoke_sarvam.py, verify_pipeline.py, ingest_corpus.py, export_preview_snapshot.py
 samples/             sample public documents
 ```
 
@@ -106,9 +129,12 @@ To deploy the preview on Vercel, import the repository with **Root Directory** s
 
 ## Notes
 
-- `POST /api/documents` accepts PDF, PNG, JPG and TXT up to 25 MB. Duplicate files are rejected by SHA-256.
+- `POST /api/documents` accepts PDF, PNG, JPG and TXT up to 25 MB. Duplicate files are rejected by SHA-256. PDFs are checked for a `%PDF-` header and refused if they have more than 20 pages (the Document AI Parse limit) before any paid call is made.
 - Original files, extracted page text and translations are stored separately; translations never overwrite the original.
 - A document stays in `needs_review` until a person reviews it.
 - Knowledge extraction runs on demand from a document's page (`POST /api/documents/{id}/extract`). Results are cached per page by content hash.
 - A quoted passage is marked as verified only when it appears verbatim in the page text; Prism's support score is shown alongside it rather than treated as a verdict.
 - Entities with the same name and type are grouped in the graph view for display only. Mentions are never merged in the database.
+- Paid endpoints (upload, retry, extraction, translation, search) have per-visitor and global fixed-window caps, configurable through `TRACE_*` environment variables (see `.env.example`). Direct loopback calls without proxy headers are treated as local admin work and are not capped.
+- `POST /api/documents/{id}/retry` re-queues a failed or stuck document. Partial rows from the interrupted run are removed first; cached Sarvam responses are reused.
+- Language identification is corrected for two common cases: Latin-script pages are treated as English, and pages that share the document's dominant script follow the document language.

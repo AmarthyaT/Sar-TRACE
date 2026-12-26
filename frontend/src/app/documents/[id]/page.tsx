@@ -70,6 +70,8 @@ function DocumentClient() {
   const [extracting, setExtracting] = useState(false);
   const [extractSince, setExtractSince] = useState<number | null>(null);
   const [extractError, setExtractError] = useState<string | null>(null);
+  const [retrying, setRetrying] = useState(false);
+  const [retryError, setRetryError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -138,6 +140,20 @@ function DocumentClient() {
     } catch (err) {
       setExtracting(false);
       setExtractError(err instanceof Error ? err.message : "Extraction could not be started");
+    }
+  }
+
+  async function retryProcessing() {
+    if (!doc) return;
+    setRetrying(true);
+    setRetryError(null);
+    try {
+      await apiPost<{ queued: boolean; message: string }>(`/api/documents/${doc.id}/retry`);
+      await load();
+    } catch (err) {
+      setRetryError(err instanceof Error ? err.message : "Retry could not be started");
+    } finally {
+      setRetrying(false);
     }
   }
 
@@ -270,7 +286,18 @@ function DocumentClient() {
         )}
         {doc.status === "failed" && (
           <div className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900">
-            Processing failed: {doc.error ?? "unknown error"}
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <span>Processing failed: {doc.error ?? "unknown error"}</span>
+              <button
+                type="button"
+                onClick={retryProcessing}
+                disabled={retrying}
+                className="btn border-rose-300 bg-white px-3 py-1.5 text-xs text-rose-900 hover:bg-rose-100"
+              >
+                {retrying ? "Re-queuing…" : "Retry processing"}
+              </button>
+            </div>
+            {retryError && <p className="mt-2 text-xs">{retryError}</p>}
           </div>
         )}
         {error && (
@@ -340,21 +367,49 @@ function DocumentClient() {
                       {page.confidence !== null && ` · OCR confidence ${(page.confidence * 100).toFixed(0)}%`}
                     </p>
                   </div>
-                  {(page.language_code ?? doc.language_code) && (page.language_code ?? doc.language_code) !== "en-IN" && (
-                    <button
-                      type="button"
-                      onClick={() => translate(page)}
-                      disabled={translating === page.page_num || Boolean(page.translation_text || translation?.translation_text)}
-                      className="btn btn-accent px-3 py-1.5 text-xs"
-                    >
-                      {translating === page.page_num
-                        ? "Translating with Mayura…"
-                        : page.translation_text || translation?.translation_text
-                          ? "Translated ✓"
-                          : "Translate to English (Mayura)"}
-                    </button>
+                  {doc.has_official_en ? (
+                    <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-800">
+                      Official bilingual document · machine translation off
+                    </span>
+                  ) : (
+                    (page.language_code ?? doc.language_code) &&
+                    (page.language_code ?? doc.language_code) !== "en-IN" && (
+                      <button
+                        type="button"
+                        onClick={() => translate(page)}
+                        disabled={translating === page.page_num || Boolean(page.translation_text || translation?.translation_text)}
+                        className="btn btn-accent px-3 py-1.5 text-xs"
+                      >
+                        {translating === page.page_num
+                          ? "Translating with Mayura…"
+                          : page.translation_text || translation?.translation_text
+                            ? "Translated ✓"
+                            : "Translate with Mayura (machine)"}
+                      </button>
+                    )
                   )}
                 </div>
+
+                {doc.has_official_en && (
+                  <div className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-3 text-xs leading-relaxed text-emerald-950">
+                    This document is published officially in English and Hindi, so TRACE reads the official text and does not
+                    machine-translate it. Machine translation (Mayura) is reserved for regional-language pages that have no
+                    official English edition.
+                    {doc.official_en_url && (
+                      <>
+                        {" "}
+                        <a
+                          href={doc.official_en_url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="font-semibold underline decoration-dotted"
+                        >
+                          Open the official English edition ↗
+                        </a>
+                      </>
+                    )}
+                  </div>
+                )}
 
                 {translateError && (
                   <div className="mb-4 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-900">{translateError}</div>
@@ -370,26 +425,21 @@ function DocumentClient() {
                     </div>
                   </div>
 
-                  {(page.translation_text || translation?.translation_text) && (
+                  {!doc.has_official_en && (page.translation_text || translation?.translation_text) && (
                     <div className="min-w-0 rounded-xl border border-teal-200 bg-[var(--teal-soft)]/50 p-4">
                       <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-wide text-[var(--teal)]">
                         <span>English translation · Mayura</span>
-                        {page.translation_text && (
-                          <button
-                            type="button"
-                            className="normal-case underline decoration-dotted"
-                            onClick={() => translate(page)}
-                            disabled={translating === page.page_num}
-                          >
-                            reload
-                          </button>
-                        )}
+                        <span className="rounded-full border border-violet-200 bg-violet-50 px-2 py-0.5 text-[10px] font-semibold normal-case tracking-normal text-violet-800">
+                          Machine translation — review against original
+                        </span>
                       </div>
                       <div className="doc-text" lang="en">
                         {page.translation_text ?? translation?.translation_text}
                       </div>
                       <p className="mt-3 text-[11px] leading-relaxed text-[var(--muted)]">
-                        Machine translation by Mayura. The extracted original stays unchanged.
+                        Mayura machine translation, used only because this page has no official English edition. Figures and
+                        names can change in translation — check them against the original on the left. The extracted original
+                        stays unchanged.
                       </p>
                     </div>
                   )}
