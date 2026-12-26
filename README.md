@@ -24,7 +24,7 @@ Machine translation is used only where an official English text does not exist.
 
 ## Seed corpus
 
-`corpus/manifest.json` lists the seed corpus: real, official public documents with their source URL, issuing body, licence note, language, SHA-256 and page range. It covers Union Budget papers, the Digital Personal Data Protection Act 2023, PM-KISAN operational guidelines, state government orders in Marathi, Odia and Tamil (including image-only scans), a PIB explainer and the G20 New Delhi Leaders' Declaration.
+`corpus/manifest.json` lists the seed corpus: real, official public documents with their source URL, issuing body, licence note, language, SHA-256 and page range. It covers Union Budget papers, the Digital Personal Data Protection Act 2023, PM-KISAN operational guidelines, state government orders in Marathi and Tamil (including image-only scans), a PIB explainer and the G20 New Delhi Leaders' Declaration.
 
 ```bash
 python scripts/ingest_corpus.py --download-only          # fetch, verify SHA-256, trim page ranges

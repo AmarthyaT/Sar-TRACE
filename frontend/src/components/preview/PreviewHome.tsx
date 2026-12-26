@@ -108,7 +108,7 @@ const STEPS = [
 ];
 
 const LIVE_NOW = [
-  "Seed corpus of real public documents across Hindi, Marathi, Odia, Tamil and English — including two image-only scans that need OCR",
+  "Seed corpus of real public documents across Hindi, Marathi, Tamil and English — including three image-only scans that need OCR",
   "Upload PDF, image or text files with source URL and licence; duplicates rejected by SHA-256, PDFs over 20 pages refused before any paid call",
   "Document AI OCR with layout blocks, bounding boxes and per-page confidence",
   "Per-page language and script identification",
@@ -397,10 +397,10 @@ export default function PreviewHome() {
         <h2 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">What TRACE already produces</h2>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[var(--muted)]">
           Not mocked data. {stats.documents} real public documents — Union Budget papers, a central Act, a scheme guideline,
-          state government orders in Marathi, Odia and Tamil, and a G20 declaration — processed end to end with Sarvam
-          Document AI, EmbeddingGemma 2, Sarvam 105B and Sarvam Prism. The viewer below shows the Hindi Budget at a Glance;
-          it is published officially in English too, so its official text is used and no machine translation is needed.
-          Snapshot captured {capturedOn}.
+          state government orders in Marathi and Tamil (including image-only scans), and a G20 declaration — processed end
+          to end with Sarvam Document AI, EmbeddingGemma 2, Sarvam 105B and Sarvam Prism. The viewer below shows the Hindi
+          Budget at a Glance; it is published officially in English too, so its official text is used and no machine
+          translation is needed. Snapshot captured {capturedOn}.
         </p>
 
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
