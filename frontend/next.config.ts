@@ -18,6 +18,7 @@ const nextConfig: NextConfig = {
     // Preview builds only publish the showcase page; the app routes stay closed.
     if (!PREVIEW_MODE) return [];
     return [
+      { source: "/ask", destination: "/#output", permanent: false },
       { source: "/search", destination: "/#output", permanent: false },
       { source: "/documents", destination: "/#output", permanent: false },
       { source: "/documents/:id*", destination: "/#output", permanent: false },

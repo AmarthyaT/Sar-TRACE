@@ -69,6 +69,12 @@ RATE_LIMIT_RULES: dict[str, tuple[int, int, int]] = {
         int(os.environ.get("TRACE_IP_HOURLY_SEARCHES", "120")),
         int(os.environ.get("TRACE_HOURLY_SEARCHES", "600")),
     ),
+    # The research agent makes several model calls per question, so it gets a tighter cap.
+    "ask": (
+        60 * 60,
+        int(os.environ.get("TRACE_IP_HOURLY_ASKS", "10")),
+        int(os.environ.get("TRACE_HOURLY_ASKS", "60")),
+    ),
 }
 
 # A document stuck in "processing" for longer than this may be retried.

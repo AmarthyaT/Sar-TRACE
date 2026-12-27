@@ -23,6 +23,16 @@ function colorFor(type: string) {
 const WIDTH = 960;
 const HEIGHT = 640;
 
+type Mode = "connections" | "cross" | "all";
+
+const MODES: { id: Mode; label: string; hint: string }[] = [
+  { id: "connections", label: "Connections", hint: "Entities that have at least one relationship" },
+  { id: "cross", label: "Cross-document", hint: "Same name mentioned in more than one document" },
+  { id: "all", label: "All", hint: "Top entities, connected or not" },
+];
+
+const MODE_LIMIT: Record<Mode, number> = { connections: 60, cross: 90, all: 90 };
+
 type Positioned = GraphNode & { x: number; y: number; degree: number };
 
 /** Small deterministic force layout: repulsion between nodes, springs along edges. */
@@ -120,6 +130,8 @@ export default function GraphPage() {
   const [query, setQuery] = useState("");
   const [typeFilter, setTypeFilter] = useState("all");
   const [selected, setSelected] = useState<string | null>(null);
+  const [mode, setMode] = useState<Mode>("connections");
+  const [docFilter, setDocFilter] = useState("all");
   const [showAll, setShowAll] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
 
@@ -141,14 +153,59 @@ export default function GraphPage() {
     return Array.from(counts.entries()).sort((a, b) => b[1] - a[1]);
   }, [graph]);
 
+  const degree = useMemo(() => {
+    const counts = new Map<string, number>();
+    if (!graph) return counts;
+    for (const edge of graph.edges) {
+      counts.set(edge.source, (counts.get(edge.source) ?? 0) + 1);
+      counts.set(edge.target, (counts.get(edge.target) ?? 0) + 1);
+    }
+    return counts;
+  }, [graph]);
+
+  const bridges = useMemo(() => {
+    if (!graph) return [] as GraphNode[];
+    return graph.nodes
+      .filter((node) => node.documents.length > 1)
+      .sort(
+        (a, b) =>
+          b.documents.length - a.documents.length ||
+          (degree.get(b.id) ?? 0) - (degree.get(a.id) ?? 0) ||
+          b.mentions - a.mentions,
+      );
+  }, [graph, degree]);
+
   const visibleNodes = useMemo(() => {
     if (!graph) return [];
     const q = query.trim().toLowerCase();
+    const connected = mode !== "connections";
     return graph.nodes
+      .filter((node) => connected || (degree.get(node.id) ?? 0) > 0)
+      .filter((node) => mode !== "cross" || node.documents.length > 1)
+      .filter((node) => docFilter === "all" || node.documents.some((doc) => doc.id === docFilter))
       .filter((node) => typeFilter === "all" || node.type === typeFilter)
       .filter((node) => !q || node.label.toLowerCase().includes(q))
-      .slice(0, 90);
-  }, [graph, query, typeFilter]);
+      .slice(0, MODE_LIMIT[mode]);
+  }, [graph, query, typeFilter, mode, docFilter, degree]);
+
+  const pickMode = (next: Mode) => {
+    setMode(next);
+    setShowAll(false);
+    setSelected(null);
+  };
+
+  const pickDocument = (next: string) => {
+    setDocFilter(next);
+    setSelected(null);
+  };
+
+  const selectBridge = (id: string) => {
+    setMode("cross");
+    setTypeFilter("all");
+    setDocFilter("all");
+    setQuery("");
+    setSelected(id);
+  };
 
   const visibleIds = useMemo(() => new Set(visibleNodes.map((node) => node.id)), [visibleNodes]);
 
@@ -159,6 +216,7 @@ export default function GraphPage() {
 
   const points = useMemo(() => layout(visibleNodes, visibleEdges), [visibleNodes, visibleEdges]);
   const pointMap = useMemo(() => new Map(points.map((point) => [point.id, point])), [points]);
+  const labelById = useMemo(() => new Map((graph?.nodes ?? []).map((node) => [node.id, node.label])), [graph]);
 
   const selectedNode = selected ? graph?.nodes.find((node) => node.id === selected) ?? null : null;
   const focusId = hovered ?? selected;
@@ -206,6 +264,12 @@ export default function GraphPage() {
               <div className="text-2xl font-bold tracking-tight text-[var(--foreground)]">{formatNumber(graph.documents)}</div>
               documents
             </div>
+            <div title="Entities with the same name mentioned in more than one document">
+              <div className="text-2xl font-bold tracking-tight text-[var(--accent)]">
+                {formatNumber(graph.cross_document_nodes ?? bridges.length)}
+              </div>
+              shared across docs
+            </div>
           </div>
         )}
       </div>
@@ -227,6 +291,47 @@ export default function GraphPage() {
       {!loading && !error && graph && graph.nodes.length > 0 && (
         <>
           <div className="mt-6 flex flex-wrap items-center gap-2">
+            <div className="inline-flex rounded-full border border-[var(--line)] bg-white/70 p-1" role="tablist" aria-label="Graph view">
+              {MODES.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={mode === item.id}
+                  title={item.hint}
+                  onClick={() => pickMode(item.id)}
+                  className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+                    mode === item.id ? "bg-[var(--foreground)] text-[#fffdf8]" : "text-[var(--muted)] hover:text-[var(--foreground)]"
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+            <select
+              value={docFilter}
+              onChange={(e) => pickDocument(e.target.value)}
+              className="input w-full sm:w-64"
+              aria-label="Filter entities by document"
+            >
+              <option value="all">All documents</option>
+              {(graph.document_list ?? []).map((doc) => (
+                <option key={doc.id} value={doc.id}>
+                  {doc.title.length > 52 ? `${doc.title.slice(0, 50)}…` : doc.title}
+                </option>
+              ))}
+            </select>
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Filter entities…"
+              className="input ml-auto w-full sm:w-52"
+              aria-label="Filter entities"
+            />
+          </div>
+
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <span className="text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">Type</span>
             <button
               type="button"
               className={`tab ${typeFilter === "all" ? "tab-active" : "border-[var(--line)] bg-white/60"}`}
@@ -245,13 +350,6 @@ export default function GraphPage() {
                 {type} ({count})
               </button>
             ))}
-            <input
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Filter entities…"
-              className="input ml-auto w-full sm:w-56"
-              aria-label="Filter entities"
-            />
           </div>
 
           <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_320px]">
@@ -312,8 +410,11 @@ export default function GraphPage() {
                         onMouseEnter={() => setHovered(point.id)}
                         onMouseLeave={() => setHovered(null)}
                       >
+                        {point.documents.length > 1 && (
+                          <circle r={r + 3.5} fill="none" stroke="#bf4718" strokeWidth="1.4" strokeOpacity={active ? 1 : 0.75} />
+                        )}
                         {selected === point.id && (
-                          <circle r={r + 6} fill="none" stroke={colorFor(point.type)} strokeWidth="1.5" strokeDasharray="3 3" />
+                          <circle r={r + 7.5} fill="none" stroke={colorFor(point.type)} strokeWidth="1.5" strokeDasharray="3 3" />
                         )}
                         <circle r={r} fill={colorFor(point.type)} fillOpacity={active ? 1 : 0.86} stroke="#fffdf8" strokeWidth="2" />
                         <text
@@ -331,9 +432,18 @@ export default function GraphPage() {
                   })}
                 </svg>
               )}
-              <div className="border-t border-[var(--line)] px-4 py-2 text-[11px] text-[var(--muted)]">
-                Showing {points.length} of {graph.nodes.length} entities and {visibleEdges.length} edges
-                {graph.nodes.length > 90 && typeFilter === "all" && !query ? " (top 90 — filter to see more)" : ""}. Click a node to see its sources.
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[var(--line)] px-4 py-2 text-[11px] text-[var(--muted)]">
+                <span>
+                  Showing {points.length} of {graph.nodes.length} entities and {visibleEdges.length} edges
+                  {visibleNodes.length === MODE_LIMIT[mode] && graph.nodes.length > MODE_LIMIT[mode] ? ` (${MODES.find((m) => m.id === mode)?.label} view, top ${MODE_LIMIT[mode]} — filter to see more)` : ""}.
+                  Click a node to see its sources.
+                </span>
+                {bridges.length > 0 && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="inline-block h-2.5 w-2.5 rounded-full border-[1.5px] border-[#bf4718]" />
+                    ring = mentioned in more than one document
+                  </span>
+                )}
               </div>
             </div>
 
@@ -367,7 +477,7 @@ export default function GraphPage() {
                     {selectedNode.citations.map((citation, i) => (
                       <li key={i} className="rounded-lg border border-[var(--line)] bg-white/70 p-3">
                         <Link
-                          href={`/documents/${citation.document_id}`}
+                          href={`/documents/${citation.document_id}?page=${citation.page_num}`}
                           className="text-xs font-semibold text-[var(--accent)] hover:underline"
                         >
                           {citation.document_title} · page {citation.page_num}
@@ -389,13 +499,55 @@ export default function GraphPage() {
                   <p className="mt-2 text-[13px] leading-relaxed">
                     Click a node to see its passages and relationships. Same-name mentions from different documents are grouped here for display, not merged in the database.
                   </p>
+                  <p className="mt-2 text-[13px] leading-relaxed">
+                    A ring around a node means the same name appears in more than one document. Use <span className="font-semibold text-[var(--foreground)]">Cross-document</span> to see only those entities.
+                  </p>
                 </div>
               )}
 
-              <div className="card p-5">
-                <h3 className="text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">
-                  {selectedNode ? "Relationships" : `All relationships (${graph.edges.length})`}
-                </h3>
+              {bridges.length > 0 && (
+                <div className="card p-5">
+                  <h3 className="text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">
+                    Shared across documents ({bridges.length})
+                  </h3>
+                  <p className="mt-1.5 text-[12px] leading-relaxed text-[var(--muted)]">
+                    Same name mentioned in more than one document. Click one to see every passage it appears in.
+                  </p>
+                  <ul className="mt-3 space-y-2">
+                    {bridges.map((node) => (
+                      <li key={node.id}>
+                        <button
+                          type="button"
+                          onClick={() => selectBridge(node.id)}
+                          className={`w-full rounded-lg border p-2.5 text-left transition hover:border-[var(--accent)] ${
+                            selected === node.id ? "border-[var(--accent)] bg-[var(--accent-soft)]/40" : "border-[var(--line)] bg-white/70"
+                          }`}
+                        >
+                          <div className="flex items-center gap-1.5">
+                            <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: colorFor(node.type) }} />
+                            <span className="text-xs font-semibold leading-snug">{node.label}</span>
+                            <span className="mono ml-auto shrink-0 rounded-full bg-[var(--accent-soft)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--accent)]">
+                              {node.documents.length} docs
+                            </span>
+                          </div>
+                          <ul className="mt-1.5 space-y-0.5 pl-3.5">
+                            {node.documents.map((doc) => (
+                              <li key={doc.id} className="truncate text-[11px] text-[var(--muted)]" title={doc.title}>
+                                · {doc.title}
+                              </li>
+                            ))}
+                          </ul>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              <details className="card p-5" open={selectedNode ? true : undefined}>
+                <summary className="cursor-pointer text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">
+                  {selectedNode ? `Relationships (${focusEdges.length})` : `All relationships (${graph.edges.length})`}
+                </summary>
                 {listedEdges.length === 0 ? (
                   <p className="mt-2 text-xs text-[var(--muted)]">No relationships for this entity.</p>
                 ) : (
@@ -403,11 +555,11 @@ export default function GraphPage() {
                     {listedEdges.map((edge) => (
                       <li key={edge.id} className="text-xs leading-relaxed">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="font-semibold">{pointMap.get(edge.source)?.label ?? edge.source}</span>
+                          <span className="font-semibold">{labelById.get(edge.source) ?? edge.source}</span>
                           <span className="mono rounded bg-[var(--background)] px-1.5 py-0.5 text-[10px] font-semibold uppercase text-[var(--accent)]">
                             {edge.relation.replace(/_/g, " ")}
                           </span>
-                          <span className="font-semibold">{pointMap.get(edge.target)?.label ?? edge.target}</span>
+                          <span className="font-semibold">{labelById.get(edge.target) ?? edge.target}</span>
                         </div>
                         <div className="mt-0.5 text-[11px] text-[var(--muted)]">
                           {edge.document_title} · page {edge.page_num}
@@ -423,7 +575,7 @@ export default function GraphPage() {
                     Show all {selectedNode ? focusEdges.length : graph.edges.length} →
                   </button>
                 )}
-              </div>
+              </details>
             </aside>
           </div>
         </>

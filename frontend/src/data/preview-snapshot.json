@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T12:15:38.083722+00:00",
+  "generated_at": "2026-12-27T13:19:25.114457+00:00",
   "stats": {
     "documents": 12,
     "pages": 96,
@@ -1016,6 +1016,333 @@
         ]
       },
       {
+        "id": "institution:central government",
+        "label": "Central Government",
+        "type": "institution",
+        "mentions": 9,
+        "documents": [
+          {
+            "id": "efab5d81-443a-4099-9b63-69f03f69e69b",
+            "title": "PM-KISAN Scheme — Operational Guidelines (revised 29.03.2020)"
+          },
+          {
+            "id": "29bb8538-6887-4954-b2da-62d89ae3e2b5",
+            "title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)"
+          },
+          {
+            "id": "5282332f-85de-4d19-a39a-eb9419189fd2",
+            "title": "Tamil Nadu School Education Department — G.O. (Ms) No. 165, dated 09-10-2026 (Tamil scan)"
+          },
+          {
+            "id": "fee51baf-218b-4e80-8072-8325b18e6956",
+            "title": "Key Features of Budget 2026-2027"
+          }
+        ],
+        "citations": [
+          {
+            "document_id": "efab5d81-443a-4099-9b63-69f03f69e69b",
+            "document_title": "PM-KISAN Scheme — Operational Guidelines (revised 29.03.2020)",
+            "page_num": 2,
+            "passage": "the Central Government has implemented a Central Sector Scheme, namely, \"Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)\".",
+            "passage_verified": true
+          },
+          {
+            "document_id": "29bb8538-6887-4954-b2da-62d89ae3e2b5",
+            "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+            "page_num": 1,
+            "passage": "It shall come into force on such date as the Central Government may, by notification in the Official Gazette, appoint and different dates may be appointed for different provisions of this Act",
+            "passage_verified": true
+          },
+          {
+            "document_id": "29bb8538-6887-4954-b2da-62d89ae3e2b5",
+            "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+            "page_num": 2,
+            "passage": "(c) “Board” means the Data Protection Board of India established by the Central Government under section 18;",
+            "passage_verified": true
+          },
+          {
+            "document_id": "5282332f-85de-4d19-a39a-eb9419189fd2",
+            "document_title": "Tamil Nadu School Education Department — G.O. (Ms) No. 165, dated 09-10-2026 (Tamil scan)",
+            "page_num": 2,
+            "passage": "மத்திய அரசின் 02.09.2026-ஆம் நாளிட்ட கடித எண்.",
+            "passage_verified": true
+          },
+          {
+            "document_id": "efab5d81-443a-4099-9b63-69f03f69e69b",
+            "document_title": "PM-KISAN Scheme — Operational Guidelines (revised 29.03.2020)",
+            "page_num": 2,
+            "passage": "the Central Government has implemented a Central Sector Scheme, namely, \"Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)\".",
+            "passage_verified": true
+          },
+          {
+            "document_id": "fee51baf-218b-4e80-8072-8325b18e6956",
+            "document_title": "Key Features of Budget 2026-2027",
+            "page_num": 4,
+            "passage": "Central Government is working with the State Governments on deregulation and reducing compliance requirements.",
+            "passage_verified": true
+          }
+        ]
+      },
+      {
+        "id": "law:digital personal data protection act, 2023",
+        "label": "Digital Personal Data Protection Act, 2023",
+        "type": "law",
+        "mentions": 6,
+        "documents": [
+          {
+            "id": "29bb8538-6887-4954-b2da-62d89ae3e2b5",
+            "title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)"
+          },
+          {
+            "id": "ac45072c-dc8a-40a9-825a-d0ae7871d740",
+            "title": "PIB explainer: draft Digital Personal Data Protection Rules (Hindi, 5 January 2025)"
+          }
+        ],
+        "citations": [
+          {
+            "document_id": "29bb8538-6887-4954-b2da-62d89ae3e2b5",
+            "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+            "page_num": 1,
+            "passage": "THE DIGITAL PERSONAL DATA PROTECTION ACT, 2023 (No. 22 OF 2023)",
+            "passage_verified": true
+          },
+          {
+            "document_id": "ac45072c-dc8a-40a9-825a-d0ae7871d740",
+            "document_title": "PIB explainer: draft Digital Personal Data Protection Rules (Hindi, 5 January 2025)",
+            "page_num": 1,
+            "passage": "डिजिटल व्यक्तिगत डेटा संरक्षण अधिनियम, 2023 (डीपीडीपी अधिनियम)",
+            "passage_verified": true
+          },
+          {
+            "document_id": "ac45072c-dc8a-40a9-825a-d0ae7871d740",
+            "document_title": "PIB explainer: draft Digital Personal Data Protection Rules (Hindi, 5 January 2025)",
+            "page_num": 3,
+            "passage": "Digital Personal Data Protection Act, 2023",
+            "passage_verified": true
+          },
+          {
+            "document_id": "29bb8538-6887-4954-b2da-62d89ae3e2b5",
+            "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+            "page_num": 1,
+            "passage": "It shall come into force on such date as the Central Government may, by notification in the Official Gazette, appoint and different dates may be appointed for different provisions of this Act",
+            "passage_verified": true
+          },
+          {
+            "document_id": "ac45072c-dc8a-40a9-825a-d0ae7871d740",
+            "document_title": "PIB explainer: draft Digital Personal Data Protection Rules (Hindi, 5 January 2025)",
+            "page_num": 1,
+            "passage": "ये नियम डिजिटल व्यक्तिगत डेटा संरक्षण अधिनियम, 2023 (डीपीडीपी अधिनियम) को क्रियान्वित करने का प्रयास करते हैं।",
+            "passage_verified": false
+          },
+          {
+            "document_id": "ac45072c-dc8a-40a9-825a-d0ae7871d740",
+            "document_title": "PIB explainer: draft Digital Personal Data Protection Rules (Hindi, 5 January 2025)",
+            "page_num": 3,
+            "passage": "वे डीपीडीपी अधिनियम में निहित सिद्धांतों पर आधारित हैं।",
+            "passage_verified": true
+          }
+        ]
+      },
+      {
+        "id": "institution:state government",
+        "label": "State Government",
+        "type": "institution",
+        "mentions": 4,
+        "documents": [
+          {
+            "id": "5282332f-85de-4d19-a39a-eb9419189fd2",
+            "title": "Tamil Nadu School Education Department — G.O. (Ms) No. 165, dated 09-10-2026 (Tamil scan)"
+          },
+          {
+            "id": "a52d87a2-2b3a-484d-af50-bb4886f90142",
+            "title": "Odisha Finance Department — Sanction of Dearness Relief (T.I) @ 3% for pensioners, Office Memorandum No. 30049/F (English scan)"
+          },
+          {
+            "id": "5c621655-1885-4afc-8c47-e5e0c11e99e0",
+            "title": "Odisha Finance Department — Revision of House Rent Allowance, Office Memorandum No. 6747 (English)"
+          }
+        ],
+        "citations": [
+          {
+            "document_id": "5282332f-85de-4d19-a39a-eb9419189fd2",
+            "document_title": "Tamil Nadu School Education Department — G.O. (Ms) No. 165, dated 09-10-2026 (Tamil scan)",
+            "page_num": 2,
+            "passage": "மாநில அரசின் 40% பங்குத் தொகையில் 43%",
+            "passage_verified": true
+          },
+          {
+            "document_id": "a52d87a2-2b3a-484d-af50-bb4886f90142",
+            "document_title": "Odisha Finance Department — Sanction of Dearness Relief (T.I) @ 3% for pensioners, Office Memorandum No. 30049/F (English scan)",
+            "page_num": 1,
+            "passage": "State Government have been pleased to decide that Dearness Relief (T.I) shall be paid to the State Government pensioners/ family pensioners",
+            "passage_verified": true
+          },
+          {
+            "document_id": "5c621655-1885-4afc-8c47-e5e0c11e99e0",
+            "document_title": "Odisha Finance Department — Revision of House Rent Allowance, Office Memorandum No. 6747 (English)",
+            "page_num": 1,
+            "passage": "The Government have further decided that House Rent Allowance would be admissible to the employees of the State Government at the above rates subject to the following stipulations.",
+            "passage_verified": true
+          },
+          {
+            "document_id": "5282332f-85de-4d19-a39a-eb9419189fd2",
+            "document_title": "Tamil Nadu School Education Department — G.O. (Ms) No. 165, dated 09-10-2026 (Tamil scan)",
+            "page_num": 2,
+            "passage": "மாநில அரசின் 40% பங்குத் தொகையில் 43% ரூ.1,28,25,662/- (ரூபாய் ஒருகோடியே இருபத்து எட்டு இலட்சத்து இருபத்து ஐந்தாயிரத்து அறுநூற்று அறுபத்து இரண்டு மட்டும்) சேர்த்து மொத்தம் ரூ.3,20,64,662/- (ரூபாய் மூன்று கோடியே இருபது இலட்சத்து அறுபத்து நான்காயிரத்து அறுநூற்று அறுபத்து இரண்டு மட்டும்) ஐ SNA SPARSH ம",
+            "passage_verified": true
+          }
+        ]
+      },
+      {
+        "id": "institution:government of india",
+        "label": "Government of India",
+        "type": "institution",
+        "mentions": 3,
+        "documents": [
+          {
+            "id": "b1923099-05c0-473e-8b7e-9f851008bbff",
+            "title": "Tamil Nadu Agriculture Department — G.O. (2D) No. 165, dated 06-11-2026 (English scan)"
+          },
+          {
+            "id": "a52d87a2-2b3a-484d-af50-bb4886f90142",
+            "title": "Odisha Finance Department — Sanction of Dearness Relief (T.I) @ 3% for pensioners, Office Memorandum No. 30049/F (English scan)"
+          }
+        ],
+        "citations": [
+          {
+            "document_id": "b1923099-05c0-473e-8b7e-9f851008bbff",
+            "document_title": "Tamil Nadu Agriculture Department — G.O. (2D) No. 165, dated 06-11-2026 (English scan)",
+            "page_num": 2,
+            "passage": "Government of India",
+            "passage_verified": true
+          },
+          {
+            "document_id": "b1923099-05c0-473e-8b7e-9f851008bbff",
+            "document_title": "Tamil Nadu Agriculture Department — G.O. (2D) No. 165, dated 06-11-2026 (English scan)",
+            "page_num": 2,
+            "passage": "The Government of India revised the Guidelines in 2025",
+            "passage_verified": true
+          },
+          {
+            "document_id": "a52d87a2-2b3a-484d-af50-bb4886f90142",
+            "document_title": "Odisha Finance Department — Sanction of Dearness Relief (T.I) @ 3% for pensioners, Office Memorandum No. 30049/F (English scan)",
+            "page_num": 1,
+            "passage": "Government of India have released Dearness Relief to the Central Government pensioners/ family pensioners",
+            "passage_verified": true
+          }
+        ]
+      },
+      {
+        "id": "institution:state governments",
+        "label": "State Governments",
+        "type": "institution",
+        "mentions": 3,
+        "documents": [
+          {
+            "id": "fee51baf-218b-4e80-8072-8325b18e6956",
+            "title": "Key Features of Budget 2026-2027"
+          },
+          {
+            "id": "efab5d81-443a-4099-9b63-69f03f69e69b",
+            "title": "PM-KISAN Scheme — Operational Guidelines (revised 29.03.2020)"
+          }
+        ],
+        "citations": [
+          {
+            "document_id": "fee51baf-218b-4e80-8072-8325b18e6956",
+            "document_title": "Key Features of Budget 2026-2027",
+            "page_num": 4,
+            "passage": "Central Government is working with the State Governments on deregulation and reducing compliance requirements.",
+            "passage_verified": true
+          },
+          {
+            "document_id": "efab5d81-443a-4099-9b63-69f03f69e69b",
+            "document_title": "PM-KISAN Scheme — Operational Guidelines (revised 29.03.2020)",
+            "page_num": 4,
+            "passage": "5.3.4 The State Governments have to put in place the administrative mechanism based on their existing land revenue administrative regime to take care of formulations. There should be clear cut responsibility entrusted to the officials responsible for undertaking mutation of land records.",
+            "passage_verified": true
+          },
+          {
+            "document_id": "fee51baf-218b-4e80-8072-8325b18e6956",
+            "document_title": "Key Features of Budget 2026-2027",
+            "page_num": 4,
+            "passage": "Central Government is working with the State Governments on deregulation and reducing compliance requirements.",
+            "passage_verified": true
+          }
+        ]
+      },
+      {
+        "id": "institution:principal secretary to government",
+        "label": "Principal Secretary to Government",
+        "type": "institution",
+        "mentions": 3,
+        "documents": [
+          {
+            "id": "a52d87a2-2b3a-484d-af50-bb4886f90142",
+            "title": "Odisha Finance Department — Sanction of Dearness Relief (T.I) @ 3% for pensioners, Office Memorandum No. 30049/F (English scan)"
+          },
+          {
+            "id": "5c621655-1885-4afc-8c47-e5e0c11e99e0",
+            "title": "Odisha Finance Department — Revision of House Rent Allowance, Office Memorandum No. 6747 (English)"
+          }
+        ],
+        "citations": [
+          {
+            "document_id": "a52d87a2-2b3a-484d-af50-bb4886f90142",
+            "document_title": "Odisha Finance Department — Sanction of Dearness Relief (T.I) @ 3% for pensioners, Office Memorandum No. 30049/F (English scan)",
+            "page_num": 2,
+            "passage": "(Sanjeeb Kumar Mishra) Principal Secretary to Government",
+            "passage_verified": true
+          },
+          {
+            "document_id": "5c621655-1885-4afc-8c47-e5e0c11e99e0",
+            "document_title": "Odisha Finance Department — Revision of House Rent Allowance, Office Memorandum No. 6747 (English)",
+            "page_num": 3,
+            "passage": "Principal Secretary to Government",
+            "passage_verified": true
+          },
+          {
+            "document_id": "a52d87a2-2b3a-484d-af50-bb4886f90142",
+            "document_title": "Odisha Finance Department — Sanction of Dearness Relief (T.I) @ 3% for pensioners, Office Memorandum No. 30049/F (English scan)",
+            "page_num": 2,
+            "passage": "(Sanjeeb Kumar Mishra) Principal Secretary to Government Memo No. 30050 /F., Date: 18.11.2026",
+            "passage_verified": true
+          }
+        ]
+      },
+      {
+        "id": "concept:group d",
+        "label": "Group D",
+        "type": "concept",
+        "mentions": 2,
+        "documents": [
+          {
+            "id": "efab5d81-443a-4099-9b63-69f03f69e69b",
+            "title": "PM-KISAN Scheme — Operational Guidelines (revised 29.03.2020)"
+          },
+          {
+            "id": "b3c3b7cd-302b-4999-b3d8-01e0841b215f",
+            "title": "Maharashtra General Administration Department — Revised policy for allotment of government residential accommodation in Mumbai (Marathi)"
+          }
+        ],
+        "citations": [
+          {
+            "document_id": "efab5d81-443a-4099-9b63-69f03f69e69b",
+            "document_title": "PM-KISAN Scheme — Operational Guidelines (revised 29.03.2020)",
+            "page_num": 3,
+            "passage": "employees of the Local Bodies (Excluding Multi Tasking Staff / Class IV / Group D employees)",
+            "passage_verified": true
+          },
+          {
+            "document_id": "b3c3b7cd-302b-4999-b3d8-01e0841b215f",
+            "document_title": "Maharashtra General Administration Department — Revised policy for allotment of government residential accommodation in Mumbai (Marathi)",
+            "page_num": 4,
+            "passage": "गट -ड एस-१ ते एस-५",
+            "passage_verified": true
+          }
+        ]
+      },
+      {
         "id": "concept:sustaining economic growth",
         "label": "Sustaining Economic Growth",
         "type": "concept",
@@ -1404,74 +1731,6 @@
             "page_num": 2,
             "passage": "Farmer families in which one or more of its members belong to following categories : ii) Former and present Ministers / State Ministers and former / present Members of Lok Sabha / Rajya Sabha / State Legislative Assemblies / State Legislative Councils, former and present Mayors of Municipal Corporat",
             "passage_verified": false
-          }
-        ]
-      },
-      {
-        "id": "institution:central government",
-        "label": "Central Government",
-        "type": "institution",
-        "mentions": 9,
-        "documents": [
-          {
-            "id": "efab5d81-443a-4099-9b63-69f03f69e69b",
-            "title": "PM-KISAN Scheme — Operational Guidelines (revised 29.03.2020)"
-          },
-          {
-            "id": "29bb8538-6887-4954-b2da-62d89ae3e2b5",
-            "title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)"
-          },
-          {
-            "id": "5282332f-85de-4d19-a39a-eb9419189fd2",
-            "title": "Tamil Nadu School Education Department — G.O. (Ms) No. 165, dated 09-10-2026 (Tamil scan)"
-          },
-          {
-            "id": "fee51baf-218b-4e80-8072-8325b18e6956",
-            "title": "Key Features of Budget 2026-2027"
-          }
-        ],
-        "citations": [
-          {
-            "document_id": "efab5d81-443a-4099-9b63-69f03f69e69b",
-            "document_title": "PM-KISAN Scheme — Operational Guidelines (revised 29.03.2020)",
-            "page_num": 2,
-            "passage": "the Central Government has implemented a Central Sector Scheme, namely, \"Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)\".",
-            "passage_verified": true
-          },
-          {
-            "document_id": "29bb8538-6887-4954-b2da-62d89ae3e2b5",
-            "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
-            "page_num": 1,
-            "passage": "It shall come into force on such date as the Central Government may, by notification in the Official Gazette, appoint and different dates may be appointed for different provisions of this Act",
-            "passage_verified": true
-          },
-          {
-            "document_id": "29bb8538-6887-4954-b2da-62d89ae3e2b5",
-            "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
-            "page_num": 2,
-            "passage": "(c) “Board” means the Data Protection Board of India established by the Central Government under section 18;",
-            "passage_verified": true
-          },
-          {
-            "document_id": "5282332f-85de-4d19-a39a-eb9419189fd2",
-            "document_title": "Tamil Nadu School Education Department — G.O. (Ms) No. 165, dated 09-10-2026 (Tamil scan)",
-            "page_num": 2,
-            "passage": "மத்திய அரசின் 02.09.2026-ஆம் நாளிட்ட கடித எண்.",
-            "passage_verified": true
-          },
-          {
-            "document_id": "efab5d81-443a-4099-9b63-69f03f69e69b",
-            "document_title": "PM-KISAN Scheme — Operational Guidelines (revised 29.03.2020)",
-            "page_num": 2,
-            "passage": "the Central Government has implemented a Central Sector Scheme, namely, \"Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)\".",
-            "passage_verified": true
-          },
-          {
-            "document_id": "fee51baf-218b-4e80-8072-8325b18e6956",
-            "document_title": "Key Features of Budget 2026-2027",
-            "page_num": 4,
-            "passage": "Central Government is working with the State Governments on deregulation and reducing compliance requirements.",
-            "passage_verified": true
           }
         ]
       },
@@ -1966,66 +2225,6 @@
         ]
       },
       {
-        "id": "law:digital personal data protection act, 2023",
-        "label": "Digital Personal Data Protection Act, 2023",
-        "type": "law",
-        "mentions": 6,
-        "documents": [
-          {
-            "id": "29bb8538-6887-4954-b2da-62d89ae3e2b5",
-            "title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)"
-          },
-          {
-            "id": "ac45072c-dc8a-40a9-825a-d0ae7871d740",
-            "title": "PIB explainer: draft Digital Personal Data Protection Rules (Hindi, 5 January 2025)"
-          }
-        ],
-        "citations": [
-          {
-            "document_id": "29bb8538-6887-4954-b2da-62d89ae3e2b5",
-            "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
-            "page_num": 1,
-            "passage": "THE DIGITAL PERSONAL DATA PROTECTION ACT, 2023 (No. 22 OF 2023)",
-            "passage_verified": true
-          },
-          {
-            "document_id": "ac45072c-dc8a-40a9-825a-d0ae7871d740",
-            "document_title": "PIB explainer: draft Digital Personal Data Protection Rules (Hindi, 5 January 2025)",
-            "page_num": 1,
-            "passage": "डिजिटल व्यक्तिगत डेटा संरक्षण अधिनियम, 2023 (डीपीडीपी अधिनियम)",
-            "passage_verified": true
-          },
-          {
-            "document_id": "ac45072c-dc8a-40a9-825a-d0ae7871d740",
-            "document_title": "PIB explainer: draft Digital Personal Data Protection Rules (Hindi, 5 January 2025)",
-            "page_num": 3,
-            "passage": "Digital Personal Data Protection Act, 2023",
-            "passage_verified": true
-          },
-          {
-            "document_id": "29bb8538-6887-4954-b2da-62d89ae3e2b5",
-            "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
-            "page_num": 1,
-            "passage": "It shall come into force on such date as the Central Government may, by notification in the Official Gazette, appoint and different dates may be appointed for different provisions of this Act",
-            "passage_verified": true
-          },
-          {
-            "document_id": "ac45072c-dc8a-40a9-825a-d0ae7871d740",
-            "document_title": "PIB explainer: draft Digital Personal Data Protection Rules (Hindi, 5 January 2025)",
-            "page_num": 1,
-            "passage": "ये नियम डिजिटल व्यक्तिगत डेटा संरक्षण अधिनियम, 2023 (डीपीडीपी अधिनियम) को क्रियान्वित करने का प्रयास करते हैं।",
-            "passage_verified": false
-          },
-          {
-            "document_id": "ac45072c-dc8a-40a9-825a-d0ae7871d740",
-            "document_title": "PIB explainer: draft Digital Personal Data Protection Rules (Hindi, 5 January 2025)",
-            "page_num": 3,
-            "passage": "वे डीपीडीपी अधिनियम में निहित सिद्धांतों पर आधारित हैं।",
-            "passage_verified": true
-          }
-        ]
-      },
-      {
         "id": "law:government of india revised guidelines, 2025",
         "label": "Government of India revised guidelines, 2025",
         "type": "law",
@@ -2287,56 +2486,6 @@
             "document_title": "Odisha Finance Department — Revision of House Rent Allowance, Office Memorandum No. 6747 (English)",
             "page_num": 3,
             "passage": "Under Secretary to Government Memo No. 6750 /F, Date 14/03/2024 Copy forwarded to Portal-in-Charge, FID, Finance Department with a request to upload this Office Memorandum in the Website of Finance Department at www.finance.odisha.gov.in for general information.",
-            "passage_verified": true
-          }
-        ]
-      },
-      {
-        "id": "institution:state government",
-        "label": "State Government",
-        "type": "institution",
-        "mentions": 4,
-        "documents": [
-          {
-            "id": "5282332f-85de-4d19-a39a-eb9419189fd2",
-            "title": "Tamil Nadu School Education Department — G.O. (Ms) No. 165, dated 09-10-2026 (Tamil scan)"
-          },
-          {
-            "id": "a52d87a2-2b3a-484d-af50-bb4886f90142",
-            "title": "Odisha Finance Department — Sanction of Dearness Relief (T.I) @ 3% for pensioners, Office Memorandum No. 30049/F (English scan)"
-          },
-          {
-            "id": "5c621655-1885-4afc-8c47-e5e0c11e99e0",
-            "title": "Odisha Finance Department — Revision of House Rent Allowance, Office Memorandum No. 6747 (English)"
-          }
-        ],
-        "citations": [
-          {
-            "document_id": "5282332f-85de-4d19-a39a-eb9419189fd2",
-            "document_title": "Tamil Nadu School Education Department — G.O. (Ms) No. 165, dated 09-10-2026 (Tamil scan)",
-            "page_num": 2,
-            "passage": "மாநில அரசின் 40% பங்குத் தொகையில் 43%",
-            "passage_verified": true
-          },
-          {
-            "document_id": "a52d87a2-2b3a-484d-af50-bb4886f90142",
-            "document_title": "Odisha Finance Department — Sanction of Dearness Relief (T.I) @ 3% for pensioners, Office Memorandum No. 30049/F (English scan)",
-            "page_num": 1,
-            "passage": "State Government have been pleased to decide that Dearness Relief (T.I) shall be paid to the State Government pensioners/ family pensioners",
-            "passage_verified": true
-          },
-          {
-            "document_id": "5c621655-1885-4afc-8c47-e5e0c11e99e0",
-            "document_title": "Odisha Finance Department — Revision of House Rent Allowance, Office Memorandum No. 6747 (English)",
-            "page_num": 1,
-            "passage": "The Government have further decided that House Rent Allowance would be admissible to the employees of the State Government at the above rates subject to the following stipulations.",
-            "passage_verified": true
-          },
-          {
-            "document_id": "5282332f-85de-4d19-a39a-eb9419189fd2",
-            "document_title": "Tamil Nadu School Education Department — G.O. (Ms) No. 165, dated 09-10-2026 (Tamil scan)",
-            "page_num": 2,
-            "passage": "மாநில அரசின் 40% பங்குத் தொகையில் 43% ரூ.1,28,25,662/- (ரூபாய் ஒருகோடியே இருபத்து எட்டு இலட்சத்து இருபத்து ஐந்தாயிரத்து அறுநூற்று அறுபத்து இரண்டு மட்டும்) சேர்த்து மொத்தம் ரூ.3,20,64,662/- (ரூபாய் மூன்று கோடியே இருபது இலட்சத்து அறுபத்து நான்காயிரத்து அறுநூற்று அறுபத்து இரண்டு மட்டும்) ஐ SNA SPARSH ம",
             "passage_verified": true
           }
         ]
@@ -2846,45 +2995,6 @@
         ]
       },
       {
-        "id": "institution:government of india",
-        "label": "Government of India",
-        "type": "institution",
-        "mentions": 3,
-        "documents": [
-          {
-            "id": "b1923099-05c0-473e-8b7e-9f851008bbff",
-            "title": "Tamil Nadu Agriculture Department — G.O. (2D) No. 165, dated 06-11-2026 (English scan)"
-          },
-          {
-            "id": "a52d87a2-2b3a-484d-af50-bb4886f90142",
-            "title": "Odisha Finance Department — Sanction of Dearness Relief (T.I) @ 3% for pensioners, Office Memorandum No. 30049/F (English scan)"
-          }
-        ],
-        "citations": [
-          {
-            "document_id": "b1923099-05c0-473e-8b7e-9f851008bbff",
-            "document_title": "Tamil Nadu Agriculture Department — G.O. (2D) No. 165, dated 06-11-2026 (English scan)",
-            "page_num": 2,
-            "passage": "Government of India",
-            "passage_verified": true
-          },
-          {
-            "document_id": "b1923099-05c0-473e-8b7e-9f851008bbff",
-            "document_title": "Tamil Nadu Agriculture Department — G.O. (2D) No. 165, dated 06-11-2026 (English scan)",
-            "page_num": 2,
-            "passage": "The Government of India revised the Guidelines in 2025",
-            "passage_verified": true
-          },
-          {
-            "document_id": "a52d87a2-2b3a-484d-af50-bb4886f90142",
-            "document_title": "Odisha Finance Department — Sanction of Dearness Relief (T.I) @ 3% for pensioners, Office Memorandum No. 30049/F (English scan)",
-            "page_num": 1,
-            "passage": "Government of India have released Dearness Relief to the Central Government pensioners/ family pensioners",
-            "passage_verified": true
-          }
-        ]
-      },
-      {
         "id": "other:memo no. 30050 /f.",
         "label": "Memo No. 30050 /F.",
         "type": "other",
@@ -2986,115 +3096,6 @@
             "page_num": 3,
             "passage": "(z) “Significant Data Fiduciary” means any Data Fiduciary or class of Data Fiduciaries as may be notified by the Central Government under section 10;",
             "passage_verified": true
-          }
-        ]
-      },
-      {
-        "id": "institution:state governments",
-        "label": "State Governments",
-        "type": "institution",
-        "mentions": 3,
-        "documents": [
-          {
-            "id": "fee51baf-218b-4e80-8072-8325b18e6956",
-            "title": "Key Features of Budget 2026-2027"
-          },
-          {
-            "id": "efab5d81-443a-4099-9b63-69f03f69e69b",
-            "title": "PM-KISAN Scheme — Operational Guidelines (revised 29.03.2020)"
-          }
-        ],
-        "citations": [
-          {
-            "document_id": "fee51baf-218b-4e80-8072-8325b18e6956",
-            "document_title": "Key Features of Budget 2026-2027",
-            "page_num": 4,
-            "passage": "Central Government is working with the State Governments on deregulation and reducing compliance requirements.",
-            "passage_verified": true
-          },
-          {
-            "document_id": "efab5d81-443a-4099-9b63-69f03f69e69b",
-            "document_title": "PM-KISAN Scheme — Operational Guidelines (revised 29.03.2020)",
-            "page_num": 4,
-            "passage": "5.3.4 The State Governments have to put in place the administrative mechanism based on their existing land revenue administrative regime to take care of formulations. There should be clear cut responsibility entrusted to the officials responsible for undertaking mutation of land records.",
-            "passage_verified": true
-          },
-          {
-            "document_id": "fee51baf-218b-4e80-8072-8325b18e6956",
-            "document_title": "Key Features of Budget 2026-2027",
-            "page_num": 4,
-            "passage": "Central Government is working with the State Governments on deregulation and reducing compliance requirements.",
-            "passage_verified": true
-          }
-        ]
-      },
-      {
-        "id": "scheme:support to state extension programmes for extension reforms (ssepers-atma) scheme",
-        "label": "Support to State Extension Programmes for Extension Reforms (SSEPERS-ATMA) scheme",
-        "type": "scheme",
-        "mentions": 3,
-        "documents": [
-          {
-            "id": "b1923099-05c0-473e-8b7e-9f851008bbff",
-            "title": "Tamil Nadu Agriculture Department — G.O. (2D) No. 165, dated 06-11-2026 (English scan)"
-          }
-        ],
-        "citations": [
-          {
-            "document_id": "b1923099-05c0-473e-8b7e-9f851008bbff",
-            "document_title": "Tamil Nadu Agriculture Department — G.O. (2D) No. 165, dated 06-11-2026 (English scan)",
-            "page_num": 2,
-            "passage": "Support to State Extension Programmes for Extension Reforms (SSEPERS-ATMA) scheme",
-            "passage_verified": true
-          },
-          {
-            "document_id": "b1923099-05c0-473e-8b7e-9f851008bbff",
-            "document_title": "Tamil Nadu Agriculture Department — G.O. (2D) No. 165, dated 06-11-2026 (English scan)",
-            "page_num": 2,
-            "passage": "381 Block Technology Managers (BTM), 762 Subject Matter Specialists (SMS) (Now ATM), 29 Accountant cum Clerks, 29 Computer Programmers/ Computer operators were temporarily engaged on contractual basis.",
-            "passage_verified": true
-          },
-          {
-            "document_id": "b1923099-05c0-473e-8b7e-9f851008bbff",
-            "document_title": "Tamil Nadu Agriculture Department — G.O. (2D) No. 165, dated 06-11-2026 (English scan)",
-            "page_num": 2,
-            "passage": "762 Subject Matter Specialists (SMS) (Now ATM)",
-            "passage_verified": true
-          }
-        ]
-      },
-      {
-        "id": "institution:tsjb cooperative bank limited",
-        "label": "TSJB Cooperative Bank Limited",
-        "type": "institution",
-        "mentions": 3,
-        "documents": [
-          {
-            "id": "0334f0aa-03d9-4451-b42d-3c77eb9ce85c",
-            "title": "Maharashtra Finance Department — Government Resolution on salary and allowance disbursement for 2026-27 (Marathi)"
-          }
-        ],
-        "citations": [
-          {
-            "document_id": "0334f0aa-03d9-4451-b42d-3c77eb9ce85c",
-            "document_title": "Maharashtra Finance Department — Government Resolution on salary and allowance disbursement for 2026-27 (Marathi)",
-            "page_num": 2,
-            "passage": "टीजेएसबी सहकारी बँक मर्यादित या बहुराज्यीय कार्यक्षेत्र असलेल्या नागरी सहकारी बँकेला शासकीय कार्यालयांच्या बँकींग व्यवहारासाठी आणि सार्वजनिक उपक्रम / महामंडळे यांचेकडील अतिरिक्त निधी गुंतवणूकीसाठी पात्र ठरविण्याबाबत सदर बँकेकडून शासनास सन २०२४ मध्ये विनंती करण्यात आलेली होती.",
-            "passage_verified": false
-          },
-          {
-            "document_id": "0334f0aa-03d9-4451-b42d-3c77eb9ce85c",
-            "document_title": "Maharashtra Finance Department — Government Resolution on salary and allowance disbursement for 2026-27 (Marathi)",
-            "page_num": 2,
-            "passage": "या पार्श्वभूमीवर जिल्हा मध्यवर्ती सहकारी बँकांच्या धर्तीवर नागरी सहकारी बँकांना देखील शासकीय कर्मचाऱ्यांना वेतन व भत्त्यांचे प्रदान करण्यासाठीचे आहरण व संवितरण अधिकारी यांचे वेतन व भत्ते बँक खाते, तसेच निवृत्तीवेतनधारकांचे वैयक्तिक निवृत्तीवेतन बँक खाते उघडण्यास; तसेच राज्य सार्वजनिक उपक्रम व महामंड",
-            "passage_verified": true
-          },
-          {
-            "document_id": "0334f0aa-03d9-4451-b42d-3c77eb9ce85c",
-            "document_title": "Maharashtra Finance Department — Government Resolution on salary and allowance disbursement for 2026-27 (Marathi)",
-            "page_num": 2,
-            "passage": "टीजेएसबी सहकारी बँक मर्यादित या बहुराज्यीय कार्यक्षेत्र असलेल्या नागरी सहकारी बँकेला शासकीय कार्यालयांच्या बँकींग व्यवहारासाठी आणि सार्वजनिक उपक्रम / महामंडळे यांचेकडील अतिरिक्त निधी गुंतवणूकीसाठी पात्र ठरविण्याबाबत सदर बँकेकडून शासनास सन २०२४ मध्ये विनंती करण्यात आलेली होती.",
-            "passage_verified": false
           }
         ]
       }
@@ -3252,6 +3253,19 @@
         "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
         "page_num": 7,
         "passage": "In the event of a personal data breach, the Data Fiduciary shall give the Board and each affected Data Principal, intimation of such breach in such form and manner as may be prescribed.",
+        "passage_verified": true,
+        "confidence": 0.95,
+        "uncertainty": null
+      },
+      {
+        "id": "r171",
+        "source": "other:memo no. 30050 /f.",
+        "target": "institution:principal secretary to government",
+        "relation": "other",
+        "document_id": "a52d87a2-2b3a-484d-af50-bb4886f90142",
+        "document_title": "Odisha Finance Department — Sanction of Dearness Relief (T.I) @ 3% for pensioners, Office Memorandum No. 30049/F (English scan)",
+        "page_num": 2,
+        "passage": "(Sanjeeb Kumar Mishra) Principal Secretary to Government Memo No. 30050 /F., Date: 18.11.2026",
         "passage_verified": true,
         "confidence": 0.95,
         "uncertainty": null
@@ -3426,58 +3440,6 @@
         "uncertainty": "None"
       },
       {
-        "id": "r51",
-        "source": "institution:cabinet",
-        "target": "institution:tsjb cooperative bank limited",
-        "relation": "sets",
-        "document_id": "0334f0aa-03d9-4451-b42d-3c77eb9ce85c",
-        "document_title": "Maharashtra Finance Department — Government Resolution on salary and allowance disbursement for 2026-27 (Marathi)",
-        "page_num": 2,
-        "passage": "या पार्श्वभूमीवर जिल्हा मध्यवर्ती सहकारी बँकांच्या धर्तीवर नागरी सहकारी बँकांना देखील शासकीय कर्मचाऱ्यांना वेतन व भत्त्यांचे प्रदान करण्यासाठीचे आहरण व संवितरण अधिकारी यांचे वेतन व भत्ते बँक खाते, तसेच निवृत्तीवेतनधारकांचे वैयक्तिक निवृत्तीवेतन बँक खाते उघडण्यास; तसेच राज्य सार्वजनिक उपक्रम व महामंड",
-        "passage_verified": true,
-        "confidence": 0.9,
-        "uncertainty": "None"
-      },
-      {
-        "id": "r52",
-        "source": "institution:tsjb cooperative bank limited",
-        "target": "institution:finance department",
-        "relation": "related_to",
-        "document_id": "0334f0aa-03d9-4451-b42d-3c77eb9ce85c",
-        "document_title": "Maharashtra Finance Department — Government Resolution on salary and allowance disbursement for 2026-27 (Marathi)",
-        "page_num": 2,
-        "passage": "टीजेएसबी सहकारी बँक मर्यादित या बहुराज्यीय कार्यक्षेत्र असलेल्या नागरी सहकारी बँकेला शासकीय कार्यालयांच्या बँकींग व्यवहारासाठी आणि सार्वजनिक उपक्रम / महामंडळे यांचेकडील अतिरिक्त निधी गुंतवणूकीसाठी पात्र ठरविण्याबाबत सदर बँकेकडून शासनास सन २०२४ मध्ये विनंती करण्यात आलेली होती.",
-        "passage_verified": false,
-        "confidence": 0.9,
-        "uncertainty": "None"
-      },
-      {
-        "id": "r67",
-        "source": "scheme:support to state extension programmes for extension reforms (ssepers-atma) scheme",
-        "target": "concept:block technology manager (btm)",
-        "relation": "sets",
-        "document_id": "b1923099-05c0-473e-8b7e-9f851008bbff",
-        "document_title": "Tamil Nadu Agriculture Department — G.O. (2D) No. 165, dated 06-11-2026 (English scan)",
-        "page_num": 2,
-        "passage": "381 Block Technology Managers (BTM), 762 Subject Matter Specialists (SMS) (Now ATM), 29 Accountant cum Clerks, 29 Computer Programmers/ Computer operators were temporarily engaged on contractual basis.",
-        "passage_verified": true,
-        "confidence": 0.9,
-        "uncertainty": null
-      },
-      {
-        "id": "r68",
-        "source": "scheme:support to state extension programmes for extension reforms (ssepers-atma) scheme",
-        "target": "concept:assistant technology manager (atm)",
-        "relation": "sets",
-        "document_id": "b1923099-05c0-473e-8b7e-9f851008bbff",
-        "document_title": "Tamil Nadu Agriculture Department — G.O. (2D) No. 165, dated 06-11-2026 (English scan)",
-        "page_num": 2,
-        "passage": "762 Subject Matter Specialists (SMS) (Now ATM)",
-        "passage_verified": true,
-        "confidence": 0.9,
-        "uncertainty": null
-      },
-      {
         "id": "r71",
         "source": "law:government of india revised guidelines, 2025",
         "target": "concept:block technology manager (btm)",
@@ -3596,6 +3558,82 @@
       }
     ],
     "documents": 12,
+    "document_list": [
+      {
+        "id": "529fcd31-893b-47e2-b1bf-72fd25943f16",
+        "title": "Budget at a Glance 2026-27",
+        "language_code": "hi-IN",
+        "has_official_en": true
+      },
+      {
+        "id": "17792069-a39c-4446-a568-83b535f72bdd",
+        "title": "G20 New Delhi Leaders' Declaration (9-10 September 2023)",
+        "language_code": "en-IN",
+        "has_official_en": false
+      },
+      {
+        "id": "fee51baf-218b-4e80-8072-8325b18e6956",
+        "title": "Key Features of Budget 2026-2027",
+        "language_code": "en-IN",
+        "has_official_en": false
+      },
+      {
+        "id": "0334f0aa-03d9-4451-b42d-3c77eb9ce85c",
+        "title": "Maharashtra Finance Department — Government Resolution on salary and allowance disbursement for 2026-27 (Marathi)",
+        "language_code": "mr-IN",
+        "has_official_en": false
+      },
+      {
+        "id": "b3c3b7cd-302b-4999-b3d8-01e0841b215f",
+        "title": "Maharashtra General Administration Department — Revised policy for allotment of government residential accommodation in Mumbai (Marathi)",
+        "language_code": "mr-IN",
+        "has_official_en": false
+      },
+      {
+        "id": "5c621655-1885-4afc-8c47-e5e0c11e99e0",
+        "title": "Odisha Finance Department — Revision of House Rent Allowance, Office Memorandum No. 6747 (English)",
+        "language_code": "en-IN",
+        "has_official_en": false
+      },
+      {
+        "id": "a52d87a2-2b3a-484d-af50-bb4886f90142",
+        "title": "Odisha Finance Department — Sanction of Dearness Relief (T.I) @ 3% for pensioners, Office Memorandum No. 30049/F (English scan)",
+        "language_code": "en-IN",
+        "has_official_en": false
+      },
+      {
+        "id": "ac45072c-dc8a-40a9-825a-d0ae7871d740",
+        "title": "PIB explainer: draft Digital Personal Data Protection Rules (Hindi, 5 January 2025)",
+        "language_code": "hi-IN",
+        "has_official_en": false
+      },
+      {
+        "id": "efab5d81-443a-4099-9b63-69f03f69e69b",
+        "title": "PM-KISAN Scheme — Operational Guidelines (revised 29.03.2020)",
+        "language_code": "en-IN",
+        "has_official_en": false
+      },
+      {
+        "id": "b1923099-05c0-473e-8b7e-9f851008bbff",
+        "title": "Tamil Nadu Agriculture Department — G.O. (2D) No. 165, dated 06-11-2026 (English scan)",
+        "language_code": "en-IN",
+        "has_official_en": false
+      },
+      {
+        "id": "5282332f-85de-4d19-a39a-eb9419189fd2",
+        "title": "Tamil Nadu School Education Department — G.O. (Ms) No. 165, dated 09-10-2026 (Tamil scan)",
+        "language_code": "ta-IN",
+        "has_official_en": false
+      },
+      {
+        "id": "29bb8538-6887-4954-b2da-62d89ae3e2b5",
+        "title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+        "language_code": "en-IN",
+        "has_official_en": false
+      }
+    ],
+    "cross_document_nodes": 8,
+    "cross_document_in_sample": 8,
     "total_nodes": 534,
     "total_edges": 247
   },
@@ -3698,6 +3736,2115 @@
           "text": "- This could be due to various factors, including increased focus on infrastructure development, economic stimulus measures, and long-term planning for sustainable growth.\n4. **Conclude the implications:**\n- The increase in public capex is likely to have positive implications for the economy, including job creation, improved infrastructure, and enhanced public services.\nIn summary, the bar chart effectively illustrates a marked increase in public capital expenditure from FY15 to FY27, reflecting a significant commitment by the government to invest in capital projects that can drive economic development"
         }
       ]
+    }
+  ],
+  "ask_examples": [
+    {
+      "id": "cad44108-f012-4e4a-b3e2-02fdc973fc72",
+      "question": "What does the DPDP Act 2023 say about data fiduciaries?",
+      "verdict": "supported",
+      "verdict_label": "Supported by the corpus",
+      "answer": "The DPDP Act 2023 defines a Data Fiduciary as any person who determines the purpose and means of processing personal data. It imposes obligations on Data Fiduciaries, including publishing business contact information, establishing grievance redressal mechanisms, ensuring data completeness and accuracy, implementing technical and organisational measures, protecting data with reasonable security safeguards, and intimating the Board and affected Data Principals of personal data breaches.",
+      "statements": [
+        {
+          "text": "A Data Fiduciary means any person who alone or in conjunction with other persons determines the purpose and means of processing of personal data.",
+          "evidence_ids": [
+            "E4"
+          ],
+          "quote": "(i) “Data Fiduciary” means any person who alone or in conjunction with other persons determines the purpose and means of processing of personal data;",
+          "quote_verified": true,
+          "quote_match": "verbatim",
+          "quote_similarity": 1.0,
+          "support_probability": 0.969,
+          "citations": [
+            {
+              "evidence_id": "E4",
+              "document_id": "29bb8538-6887-4954-b2da-62d89ae3e2b5",
+              "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+              "page_num": 2,
+              "language_code": "en-IN"
+            }
+          ]
+        },
+        {
+          "text": "A Data Fiduciary shall publish the business contact information of a Data Protection Officer or a person able to answer questions raised by the Data Principal about personal data processing.",
+          "evidence_ids": [
+            "E1"
+          ],
+          "quote": "(9) A Data Fiduciary shall publish, in such manner as may be prescribed, the business contact information of a Data Protection Officer, if applicable, or a person who is able to answer on behalf of the Data Fiduciary, the questions, if any, raised by the Data Principal about the processing of her pe",
+          "quote_verified": true,
+          "quote_match": "verbatim",
+          "quote_similarity": 1.0,
+          "support_probability": 0.9696,
+          "citations": [
+            {
+              "evidence_id": "E1",
+              "document_id": "29bb8538-6887-4954-b2da-62d89ae3e2b5",
+              "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+              "page_num": 8,
+              "language_code": "en-IN"
+            }
+          ]
+        },
+        {
+          "text": "A Data Fiduciary shall establish an effective mechanism to redress the grievances of Data Principals.",
+          "evidence_ids": [
+            "E1"
+          ],
+          "quote": "(10) A Data Fiduciary shall establish an effective mechanism to redress the grievances of Data Principals.",
+          "quote_verified": true,
+          "quote_match": "verbatim",
+          "quote_similarity": 1.0,
+          "support_probability": 0.9734,
+          "citations": [
+            {
+              "evidence_id": "E1",
+              "document_id": "29bb8538-6887-4954-b2da-62d89ae3e2b5",
+              "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+              "page_num": 8,
+              "language_code": "en-IN"
+            }
+          ]
+        },
+        {
+          "text": "A Data Fiduciary shall ensure the completeness, accuracy and consistency of personal data it processes.",
+          "evidence_ids": [
+            "E2"
+          ],
+          "quote": "the Data Fiduciary processing such personal data shall ensure its completeness, accuracy and consistency.",
+          "quote_verified": true,
+          "quote_match": "verbatim",
+          "quote_similarity": 1.0,
+          "support_probability": 0.9729,
+          "citations": [
+            {
+              "evidence_id": "E2",
+              "document_id": "29bb8538-6887-4954-b2da-62d89ae3e2b5",
+              "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+              "page_num": 7,
+              "language_code": "en-IN"
+            }
+          ]
+        },
+        {
+          "text": "A Data Fiduciary shall implement appropriate technical and organisational measures to ensure effective observance of the provisions of this Act and the rules made thereunder.",
+          "evidence_ids": [
+            "E2"
+          ],
+          "quote": "(4) A Data Fiduciary shall implement appropriate technical and organisational measures to ensure effective observance of the provisions of this Act and the rules made thereunder.",
+          "quote_verified": true,
+          "quote_match": "verbatim",
+          "quote_similarity": 1.0,
+          "support_probability": 0.9752,
+          "citations": [
+            {
+              "evidence_id": "E2",
+              "document_id": "29bb8538-6887-4954-b2da-62d89ae3e2b5",
+              "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+              "page_num": 7,
+              "language_code": "en-IN"
+            }
+          ]
+        },
+        {
+          "text": "A Data Fiduciary shall protect personal data in its possession or under its control by taking reasonable security safeguards to prevent personal data breach.",
+          "evidence_ids": [
+            "E2"
+          ],
+          "quote": "(5) A Data Fiduciary shall protect personal data in its possession or under its control, including in respect of any processing undertaken by it or on its behalf by a Data Processor, by taking reasonable security safeguards to prevent personal data breach.",
+          "quote_verified": true,
+          "quote_match": "verbatim",
+          "quote_similarity": 1.0,
+          "support_probability": 0.9722,
+          "citations": [
+            {
+              "evidence_id": "E2",
+              "document_id": "29bb8538-6887-4954-b2da-62d89ae3e2b5",
+              "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+              "page_num": 7,
+              "language_code": "en-IN"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "number": 1,
+          "kind": "passage",
+          "document_id": "29bb8538-6887-4954-b2da-62d89ae3e2b5",
+          "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+          "page_num": 8,
+          "language_code": "en-IN",
+          "text": "for such time period as may be prescribed, and different time periods may be prescribed for different classes of Data Fiduciaries and for different purposes.\n\n(9) A Data Fiduciary shall publish, in such manner as may be prescribed, the business contact information of a Data Protection Officer, if applicable, or a person who is able to answer on behalf of the Data Fiduciary, the questions, if any, raised by the Data Principal about the processing of her personal data.\n\n(10) A Data Fiduciary shall establish an effective mechanism to redress the grievances of Data Principals.\n\n(II) For the purposes of this section, it is hereby clarified that a Data Principal shall be considered as not having approached the Data Fiduciary for the performance of the specified purpose, in any period during which she has not initiated contact with the Data Fiduciary for such performance, in person or by way of communication in electronic or physical form.\n\n(2) A Data Fiduciary shall not undertake such processing of personal data that is likely to cause any detrimental effect on the well-being of a child.",
+          "score": 0.8423,
+          "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+          "passage_verified": null,
+          "used_by": [
+            2,
+            3
+          ],
+          "chunk_index": 24
+        },
+        {
+          "id": "E2",
+          "number": 2,
+          "kind": "passage",
+          "document_id": "29bb8538-6887-4954-b2da-62d89ae3e2b5",
+          "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+          "page_num": 7,
+          "language_code": "en-IN",
+          "text": "the Data Fiduciary processing such personal data shall ensure its completeness, accuracy and consistency.\n\n(4) A Data Fiduciary shall implement appropriate technical and organisational measures to ensure effective observance of the provisions of this Act and the rules made thereunder.\n\n(5) A Data Fiduciary shall protect personal data in its possession or under its control, including in respect of any processing undertaken by it or on its behalf by a Data Processor, by taking reasonable security safeguards to prevent personal data breach.\n\n(6) In the event of a personal data breach, the Data Fiduciary shall give the Board and each affected Data Principal, intimation of such breach in such form and manner as may be prescribed.\n\n(7) A Data Fiduciary shall, unless retention is necessary for compliance with any law for the time being in force,—\n\n(a) erase personal data, upon the Data Principal withdrawing her consent or as\n\nGeneral\nobligations of\nData\nFiduciary.",
+          "score": 0.8117,
+          "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+          "passage_verified": null,
+          "used_by": [
+            4,
+            5,
+            6
+          ],
+          "chunk_index": 22
+        },
+        {
+          "id": "E3",
+          "number": 3,
+          "kind": "passage",
+          "document_id": "29bb8538-6887-4954-b2da-62d89ae3e2b5",
+          "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+          "page_num": 9,
+          "language_code": "en-IN",
+          "text": "(iii) such other measures, consistent with the provisions of this Act, as may be prescribed.\n\nCHAPTER III\n\nRIGHTS AND DUTIES OF DATA PRINCIPAL\n\n11. (1) The Data Principal shall have the right to obtain from the Data Fiduciary to whom she has previously given consent, including consent as referred to in clause (a) of section 7 (hereinafter referred to as the said Data Fiduciary), for processing of personal data, upon making to it a request in such manner as may be prescribed,—\n\n(a) a summary of personal data which is being processed by such Data Fiduciary and the processing activities undertaken by that Data Fiduciary with respect to such personal data;\n\n(b) the identities of all other Data Fiduciaries and Data Processors with whom the personal data has been shared by such Data Fiduciary, along with a description of the personal data so shared; and\n\n(c) any other information related to the personal data of such Data Principal and its processing, as may be prescribed.\n\n(2) Nothing contained in clause (b) or clause (c) of sub-section (1) shall apply in respect of the sharing of any personal data by the said Data Fiduciary with any other Data Fiduciary authorised by law to obtain such personal data, where such sharing is pursuant\n\nRight to\naccess\ninformation\nabout personal\ndata.",
+          "score": 0.8103,
+          "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+          "passage_verified": null,
+          "used_by": [],
+          "chunk_index": 28
+        },
+        {
+          "id": "E4",
+          "number": 4,
+          "kind": "passage",
+          "document_id": "29bb8538-6887-4954-b2da-62d89ae3e2b5",
+          "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+          "page_num": 2,
+          "language_code": "en-IN",
+          "text": "(i) “Data Fiduciary” means any person who alone or in conjunction with other persons determines the purpose and means of processing of personal data;\n\n(j) “Data Principal” means the individual to whom the personal data relates and where such individual is—\n\n(i) a child, includes the parents or lawful guardian of such a child;\n\n(ii) a person with disability, includes her lawful guardian, acting on her behalf;\n\n(k) “Data Processor” means any person who processes personal data on behalf of a Data Fiduciary;\n\n(l) “Data Protection Officer” means an individual appointed by the Significant Data Fiduciary under clause (a) of sub-section (2) of section 10;\n\n(m) “digital office” means an office that adopts an online mechanism wherein the proceedings, from receipt of intimation or complaint or reference or directions or appeal, as the case may be, to the disposal thereof, are conducted in online or digital mode;\n\n(n) “digital personal data” means personal data in digital form;\n\n(o) “gain” means—\n\n(i) a gain in property or supply of services, whether temporary or permanent; or\n\n(ii) an opportunity to earn remuneration or greater remuneration or to gain a financial advantage otherwise than by way of legitimate remuneration;\n\n(p) “loss” means—\n\n(i) a loss in property or interruption in supply of services, whether temporary or permanent; or",
+          "score": 0.8051,
+          "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+          "passage_verified": null,
+          "used_by": [
+            1
+          ],
+          "chunk_index": 5
+        },
+        {
+          "id": "E5",
+          "number": 5,
+          "kind": "passage",
+          "document_id": "29bb8538-6887-4954-b2da-62d89ae3e2b5",
+          "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+          "page_num": 8,
+          "language_code": "en-IN",
+          "text": "10. (1) The Central Government may notify any Data Fiduciary or class of Data Fiduciaries as Significant Data Fiduciary, on the basis of an assessment of such relevant factors as it may determine, including—",
+          "score": 0.8048,
+          "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+          "passage_verified": null,
+          "used_by": [],
+          "chunk_index": 26
+        },
+        {
+          "id": "E6",
+          "number": 6,
+          "kind": "passage",
+          "document_id": "29bb8538-6887-4954-b2da-62d89ae3e2b5",
+          "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+          "page_num": 18,
+          "language_code": "en-IN",
+          "text": "(l) the other measures that the Significant Data Fiduciary shall undertake under sub-clause (iii) of clause (c) of sub-section (2) of section 10;\n\n(m) the manner in which a Data Principal shall make a request to the Data Fiduciary to obtain information and any other information related to the personal data of such Data Principal and its processing, under sub-section (I) of section 11;\n\n(n) the manner in which a Data Principal shall make a request to the Data Fiduciary for erasure of her personal data under sub-section (3) of section 12;\n\n(o) the period within which the Data Fiduciary shall respond to any grievances under sub-section (2) of section 13;",
+          "score": 0.8025,
+          "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+          "passage_verified": null,
+          "used_by": [],
+          "chunk_index": 55
+        },
+        {
+          "id": "E7",
+          "number": 7,
+          "kind": "passage",
+          "document_id": "29bb8538-6887-4954-b2da-62d89ae3e2b5",
+          "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+          "page_num": 10,
+          "language_code": "en-IN",
+          "text": "15. A Data Principal shall perform the following duties, namely:—\n\n(a) comply with the provisions of all applicable laws for the time being in force while exercising rights under the provisions of this Act;\n\n(b) to ensure not to impersonate another person while providing her personal data for a specified purpose;\n\n(c) to ensure not to suppress any material information while providing her personal data for any document, unique identifier, proof of identity or proof of address issued by the State or any of its instrumentalities;\n\n(d) to ensure not to register a false or frivolous grievance or complaint with a Data Fiduciary or the Board; and\n\n(e) to furnish only such information as is verifiably authentic, while exercising the right to correction or erasure under the provisions of this Act or the rules made thereunder.",
+          "score": 0.8009,
+          "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+          "passage_verified": null,
+          "used_by": [],
+          "chunk_index": 31
+        },
+        {
+          "id": "E8",
+          "number": 8,
+          "kind": "passage",
+          "document_id": "29bb8538-6887-4954-b2da-62d89ae3e2b5",
+          "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+          "page_num": 7,
+          "language_code": "en-IN",
+          "text": "*Explanation.*—For the purposes of this clause, the expression “disaster” shall have the same meaning as assigned to it in clause (d) of section 2 of the Disaster Management Act, 2005; or\n\n(i) for the purposes of employment or those related to safeguarding the employer from loss or liability, such as prevention of corporate espionage, maintenance of confidentiality of trade secrets, intellectual property, classified information or provision of any service or benefit sought by a Data Principal who is an employee.\n\n8. (1) A Data Fiduciary shall, irrespective of any agreement to the contrary or failure of a Data Principal to carry out the duties provided under this Act, be responsible for complying with the provisions of this Act and the rules made thereunder in respect of any processing undertaken by it or on its behalf by a Data Processor.\n\n(2) A Data Fiduciary may engage, appoint, use or otherwise involve a Data Processor to process personal data on its behalf for any activity related to offering of goods or services to Data Principals only under a valid contract.\n\n(3) Where personal data processed by a Data Fiduciary is likely to be—\n\n(a) used to make a decision that affects the Data Principal; or\n\n(b) disclosed to another Data Fiduciary,",
+          "score": 0.8003,
+          "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+          "passage_verified": null,
+          "used_by": [],
+          "chunk_index": 21
+        },
+        {
+          "id": "E9",
+          "number": 9,
+          "kind": "relationship",
+          "document_id": "29bb8538-6887-4954-b2da-62d89ae3e2b5",
+          "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+          "page_num": 2,
+          "language_code": "en-IN",
+          "text": "Data Principal related to lawful guardian: \"(j) (ii) a person with disability, includes her lawful guardian, acting on her behalf;\"",
+          "score": null,
+          "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+          "passage_verified": false,
+          "used_by": [],
+          "relation": "related to",
+          "source_name": "Data Principal",
+          "target_name": "lawful guardian"
+        },
+        {
+          "id": "E10",
+          "number": 10,
+          "kind": "relationship",
+          "document_id": "29bb8538-6887-4954-b2da-62d89ae3e2b5",
+          "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+          "page_num": 2,
+          "language_code": "en-IN",
+          "text": "Data Fiduciary related to Data Processor: \"(k) “Data Processor” means any person who processes personal data on behalf of a Data Fiduciary;\"",
+          "score": null,
+          "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+          "passage_verified": true,
+          "used_by": [],
+          "relation": "related to",
+          "source_name": "Data Fiduciary",
+          "target_name": "Data Processor"
+        },
+        {
+          "id": "E11",
+          "number": 11,
+          "kind": "relationship",
+          "document_id": "29bb8538-6887-4954-b2da-62d89ae3e2b5",
+          "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+          "page_num": 2,
+          "language_code": "en-IN",
+          "text": "Data Processor part of Data Fiduciary: \"(k) “Data Processor” means any person who processes personal data on behalf of a Data Fiduciary;\"",
+          "score": null,
+          "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+          "passage_verified": true,
+          "used_by": [],
+          "relation": "part of",
+          "source_name": "Data Processor",
+          "target_name": "Data Fiduciary"
+        },
+        {
+          "id": "E12",
+          "number": 12,
+          "kind": "relationship",
+          "document_id": "29bb8538-6887-4954-b2da-62d89ae3e2b5",
+          "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+          "page_num": 4,
+          "language_code": "en-IN",
+          "text": "Data Fiduciary requires Data Principal: \"Every request made to a Data Principal under section 6 for consent shall be accompanied or preceded by a notice given by the Data Fiduciary to the Data Principal, informing her,—\"",
+          "score": null,
+          "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+          "passage_verified": true,
+          "used_by": [],
+          "relation": "requires",
+          "source_name": "Data Fiduciary",
+          "target_name": "Data Principal"
+        },
+        {
+          "id": "E13",
+          "number": 13,
+          "kind": "passage",
+          "document_id": "29bb8538-6887-4954-b2da-62d89ae3e2b5",
+          "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+          "page_num": 5,
+          "language_code": "en-IN",
+          "text": "SEC. 1]\n\nTHE GAZETTE OF INDIA EXTRAORDINARY\n\n5\n\n(b) the Data Fiduciary may continue to process the personal data until and unless the Data Principal withdraws her consent.\n\nIllustration.\n\nX, an individual, gave her consent to the processing of her personal data for an online shopping app or website operated by Y, an e-commerce service provider, before the commencement of this Act. Upon commencement of the Act, Y shall, as soon as practicable, give through email, in-app notification or other effective method information to X, describing the personal data and the purpose of its processing.\n\n(3) The Data Fiduciary shall give the Data Principal the option to access the contents of the notice referred to in sub-sections (1) and (2) in English or any language specified in the Eighth Schedule to the Constitution.\n\n6. (1) The consent given by the Data Principal shall be free, specific, informed, unconditional and unambiguous with a clear affirmative action, and shall signify an agreement to the processing of her personal data for the specified purpose and be limited to such personal data as is necessary for such specified purpose.\n\nIllustration.",
+          "score": 0.7681,
+          "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+          "passage_verified": null,
+          "used_by": [],
+          "chunk_index": 12
+        },
+        {
+          "id": "E14",
+          "number": 14,
+          "kind": "passage",
+          "document_id": "29bb8538-6887-4954-b2da-62d89ae3e2b5",
+          "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+          "page_num": 5,
+          "language_code": "en-IN",
+          "text": "X, an individual, is the user of an online shopping app or website operated by Y, an e-commerce service provider. X consents to the processing of her personal data by Y for the purpose of fulfilling her supply order and places an order for supply of a good while making payment for the same. If X withdraws her consent, Y may stop enabling X to use the app or website for placing orders, but may not stop the processing for supply of the goods already ordered and paid for by X.\n\n(6) If a Data Principal withdraws her consent to the processing of personal data under sub-section (5), the Data Fiduciary shall, within a reasonable time, cease and cause its Data Processors to cease processing the personal data of such Data Principal unless such processing without her consent is required or authorised under the provisions of this Act or the rules made thereunder or any other law for the time being in force in India.\n\nConsent.",
+          "score": 0.7646,
+          "source_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+          "passage_verified": null,
+          "used_by": [],
+          "chunk_index": 15
+        }
+      ],
+      "trace": [
+        {
+          "step": 1,
+          "tool": "search_corpus",
+          "status": "ok",
+          "args": {
+            "query": "What does the DPDP Act 2023 say about data fiduciaries?",
+            "limit": 8
+          },
+          "summary": "8 passages · top similarity 0.84 · 8 new",
+          "result_count": 8,
+          "duration_ms": 483,
+          "output": [
+            {
+              "evidence_id": "E1",
+              "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+              "page_num": 8,
+              "score": 0.8423,
+              "text": "for such time period as may be prescribed, and different time periods may be prescribed for different classes of Data Fiduciaries and for di"
+            },
+            {
+              "evidence_id": "E2",
+              "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+              "page_num": 7,
+              "score": 0.8117,
+              "text": "the Data Fiduciary processing such personal data shall ensure its completeness, accuracy and consistency. (4) A Data Fiduciary shall impleme"
+            },
+            {
+              "evidence_id": "E3",
+              "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+              "page_num": 9,
+              "score": 0.8103,
+              "text": "(iii) such other measures, consistent with the provisions of this Act, as may be prescribed. CHAPTER III RIGHTS AND DUTIES OF DATA PRINCIPAL"
+            },
+            {
+              "evidence_id": "E4",
+              "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+              "page_num": 2,
+              "score": 0.8051,
+              "text": "(i) “Data Fiduciary” means any person who alone or in conjunction with other persons determines the purpose and means of processing of perso"
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "tool": "graph_lookup",
+          "status": "ok",
+          "args": {
+            "query": "What does the DPDP Act 2023 say about data fiduciaries?"
+          },
+          "summary": "5 matching entities (data, Digital Personal Data Protection Act, 2023, Data Fiduciary) · 4 relationships · 4 new passages",
+          "result_count": 4,
+          "duration_ms": 41,
+          "output": {
+            "nodes": [
+              {
+                "label": "data",
+                "type": "concept",
+                "mentions": 1,
+                "documents": 1
+              },
+              {
+                "label": "Digital Personal Data Protection Act, 2023",
+                "type": "law",
+                "mentions": 3,
+                "documents": 2
+              },
+              {
+                "label": "Data Fiduciary",
+                "type": "concept",
+                "mentions": 2,
+                "documents": 2
+              },
+              {
+                "label": "Digital Personal Data Protection Rules",
+                "type": "law",
+                "mentions": 2,
+                "documents": 1
+              },
+              {
+                "label": "Data Principal",
+                "type": "concept",
+                "mentions": 1,
+                "documents": 1
+              }
+            ],
+            "new_evidence": [
+              "E9",
+              "E10",
+              "E11",
+              "E12"
+            ]
+          }
+        },
+        {
+          "step": 3,
+          "tool": "plan",
+          "status": "ok",
+          "args": {
+            "round": 1
+          },
+          "summary": "The existing excerpts already define data fiduciaries and list their duties, but do not cover all obligations such as consent and notice requirements under Section 6. → search_corpus({\"query\": \"section 6 consent notice Data Fiduciary\", \"limit\": 4}), search_corpus({\"query\": \"significant Data Fiduciary obligations section 10\", \"limit\": 4})",
+          "result_count": 2,
+          "duration_ms": 695,
+          "output": {
+            "tool_calls": [
+              {
+                "tool": "search_corpus",
+                "args": {
+                  "query": "section 6 consent notice Data Fiduciary",
+                  "limit": 4
+                }
+              },
+              {
+                "tool": "search_corpus",
+                "args": {
+                  "query": "significant Data Fiduciary obligations section 10",
+                  "limit": 4
+                }
+              }
+            ],
+            "relevant_ids": [
+              "E1",
+              "E2",
+              "E4",
+              "E5",
+              "E8"
+            ],
+            "ready_to_answer": false,
+            "cached": false
+          }
+        },
+        {
+          "step": 4,
+          "tool": "search_corpus",
+          "status": "ok",
+          "args": {
+            "query": "section 6 consent notice Data Fiduciary",
+            "limit": 4
+          },
+          "summary": "4 passages · top similarity 0.77 · 2 new",
+          "result_count": 4,
+          "duration_ms": 1824,
+          "output": [
+            {
+              "evidence_id": "E2",
+              "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+              "page_num": 7,
+              "score": 0.7717,
+              "text": "the Data Fiduciary processing such personal data shall ensure its completeness, accuracy and consistency. (4) A Data Fiduciary shall impleme"
+            },
+            {
+              "evidence_id": "E13",
+              "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+              "page_num": 5,
+              "score": 0.7681,
+              "text": "SEC. 1] THE GAZETTE OF INDIA EXTRAORDINARY 5 (b) the Data Fiduciary may continue to process the personal data until and unless the Data Prin"
+            },
+            {
+              "evidence_id": "E1",
+              "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+              "page_num": 8,
+              "score": 0.7663,
+              "text": "for such time period as may be prescribed, and different time periods may be prescribed for different classes of Data Fiduciaries and for di"
+            },
+            {
+              "evidence_id": "E14",
+              "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+              "page_num": 5,
+              "score": 0.7646,
+              "text": "X, an individual, is the user of an online shopping app or website operated by Y, an e-commerce service provider. X consents to the processi"
+            }
+          ]
+        },
+        {
+          "step": 5,
+          "tool": "search_corpus",
+          "status": "ok",
+          "args": {
+            "query": "significant Data Fiduciary obligations section 10",
+            "limit": 4
+          },
+          "summary": "4 passages · top similarity 0.79 · 0 new",
+          "result_count": 4,
+          "duration_ms": 1645,
+          "output": [
+            {
+              "evidence_id": "E1",
+              "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+              "page_num": 8,
+              "score": 0.7876,
+              "text": "for such time period as may be prescribed, and different time periods may be prescribed for different classes of Data Fiduciaries and for di"
+            },
+            {
+              "evidence_id": "E7",
+              "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+              "page_num": 10,
+              "score": 0.7837,
+              "text": "15. A Data Principal shall perform the following duties, namely:— (a) comply with the provisions of all applicable laws for the time being i"
+            },
+            {
+              "evidence_id": "E5",
+              "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+              "page_num": 8,
+              "score": 0.7798,
+              "text": "10. (1) The Central Government may notify any Data Fiduciary or class of Data Fiduciaries as Significant Data Fiduciary, on the basis of an "
+            },
+            {
+              "evidence_id": "E2",
+              "document_title": "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)",
+              "page_num": 7,
+              "score": 0.7765,
+              "text": "the Data Fiduciary processing such personal data shall ensure its completeness, accuracy and consistency. (4) A Data Fiduciary shall impleme"
+            }
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "plan",
+          "status": "ok",
+          "args": {
+            "round": 2
+          },
+          "summary": "The collected evidence covers the definition, duties, obligations, and relationship of Data Fiduciaries under the DPDP Act 2023 comprehensively. → no further tool calls",
+          "result_count": 0,
+          "duration_ms": 421,
+          "output": {
+            "tool_calls": [],
+            "relevant_ids": [
+              "E1",
+              "E2",
+              "E3",
+              "E4",
+              "E5",
+              "E6",
+              "E8",
+              "E10",
+              "E11",
+              "E12",
+              "E13",
+              "E14"
+            ],
+            "ready_to_answer": true,
+            "cached": false
+          }
+        },
+        {
+          "step": 7,
+          "tool": "synthesis",
+          "status": "ok",
+          "args": {
+            "evidence_items": 12
+          },
+          "summary": "Supported by the corpus · 6 cited statements · 6 verbatim quotes",
+          "result_count": 6,
+          "duration_ms": 1672,
+          "output": {
+            "verdict": "supported",
+            "statements": 6,
+            "dropped_without_citation": 0,
+            "cached": false
+          }
+        },
+        {
+          "step": 8,
+          "tool": "prism_verify",
+          "status": "ok",
+          "args": {
+            "statements": 6
+          },
+          "summary": "6 statements checked by sarvam-prism · support 0.97–0.98",
+          "result_count": 6,
+          "duration_ms": 617,
+          "output": [
+            {
+              "statement": 1,
+              "support_probability": 0.969
+            },
+            {
+              "statement": 2,
+              "support_probability": 0.9696
+            },
+            {
+              "statement": 3,
+              "support_probability": 0.9734
+            },
+            {
+              "statement": 4,
+              "support_probability": 0.9729
+            },
+            {
+              "statement": 5,
+              "support_probability": 0.9752
+            },
+            {
+              "statement": 6,
+              "support_probability": 0.9722
+            }
+          ]
+        }
+      ],
+      "missing": null,
+      "status": "proposed",
+      "models": {
+        "planner": "sarvam-105b",
+        "writer": "sarvam-105b",
+        "verifier": "sarvam-prism",
+        "embeddings": "embeddinggemma-2"
+      },
+      "cached": false,
+      "total_ms": 8719,
+      "created_at": "2026-12-27T13:15:19.136446+00:00"
+    },
+    {
+      "id": "0d2addf2-0a8f-4ffd-b92a-6afbc8652945",
+      "question": "केंद्रीय बजट 2026-27 में कुल व्यय का अनुमान कितना है?",
+      "verdict": "supported",
+      "verdict_label": "Supported by the corpus",
+      "answer": "केंद्रीय बजट 2026-27 में कुल व्यय का अनुमान ₹53,47,315 करोड़ है।",
+      "statements": [
+        {
+          "text": "केंद्रीय बजट 2026-27 में कुल व्यय का अनुमान ₹53,47,315 करोड़ है।",
+          "evidence_ids": [
+            "E1",
+            "E2"
+          ],
+          "quote": "5. बजट अनुमान (बीई) 2026-27 में कुल व्यय ₹53,47,315 करोड़ होने का अनुमान लगाया गया है",
+          "quote_verified": true,
+          "quote_match": "verbatim",
+          "quote_similarity": 1.0,
+          "support_probability": 0.9508,
+          "citations": [
+            {
+              "evidence_id": "E1",
+              "document_id": "529fcd31-893b-47e2-b1bf-72fd25943f16",
+              "document_title": "Budget at a Glance 2026-27",
+              "page_num": 3,
+              "language_code": "hi-IN"
+            },
+            {
+              "evidence_id": "E2",
+              "document_id": "529fcd31-893b-47e2-b1bf-72fd25943f16",
+              "document_title": "Budget at a Glance 2026-27",
+              "page_num": 2,
+              "language_code": "hi-IN"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "number": 1,
+          "kind": "passage",
+          "document_id": "529fcd31-893b-47e2-b1bf-72fd25943f16",
+          "document_title": "Budget at a Glance 2026-27",
+          "page_num": 3,
+          "language_code": "hi-IN",
+          "text": "2024-2025 वास्तविक Actuals\n2025-2026 बजट अनुमान Budget Estimates\n2025-2026 संशोधित अनुमान Revised Estimates\n2026-2027 बजट अनुमान Budget Estimates\n1. राजस्व प्राप्तियां\n1. Revenue Receipts\n3036619\n3420409\n3342323\n3533150\n2. कर राजस्व (केंद्र को निवल) ¹\n2. Tax Revenue (Net to Centre) ¹\n2500039\n2837409\n2674661\n2866922\n3. कर भिन्न राजस्व\n3. Non Tax Revenue\n536580\n583000\n667662\n666228\n4. पूंजीगत प्राप्तियां\n4. Capital Receipts\n1616249\n1644936\n1622519\n1814165\n5. ऋणों की वसूली\n5. Recovery of Loans\n24617\n29000\n30190\n38397\n6. अन्य प्राप्तियां\n6. Other Receipts\n17202\n47000\n33837\n80000\n7. उधार और अन्य देयताएं ²\n7. Borrowings and Other Liabilities ²\n1574431\n1568936\n1558492\n1695768\n8. कुल प्राप्तियां (1+4)\n8. Total Receipts (1+4)\n4652867\n5065345\n4964842\n5347315\n9. कुल व्यय (10+13)\n9. Total Expenditure (10+13)\n4652867\n5065345\n4964842\n5347315\n10. राजस्व लेखा पर जिसमें से\n10. On Revenue Account of which\n3600914\n3944255\n3869087\n4125494\n11. ब्याज भुगतान\n11. Interest Payments\n1115575\n1276338\n1274338\n1403972\n12. पूंजीगत आस्तियों के सृजन हेतु सहायता अनुदान\n12. Grants in Aid for creation of Capital Assets\n272656\n427192\n308151\n492702\n13. पूंजीगत लेखा पर\n13. On Capital Account\n1051953\n1121090\n1095755\n1221821\n14. प्रभावी पूंजीगत व्यय (12+13)\n14. Effective Capital Expenditure (12+13)\n1324609\n1548282\n1403906\n1714523\n15. राजस्व घाटा (10-1)\n15. Revenue Deficit (10-1)\n564296 (1.7)\n523846 (1.5)\n526764 (1.5)\n",
+          "score": 0.8468,
+          "source_url": "https://www.indiabudget.gov.in/doc/budget_at_glance/bag1.pdf",
+          "passage_verified": null,
+          "used_by": [
+            1
+          ],
+          "chunk_index": 5
+        },
+        {
+          "id": "E2",
+          "number": 2,
+          "kind": "passage",
+          "document_id": "529fcd31-893b-47e2-b1bf-72fd25943f16",
+          "document_title": "Budget at a Glance 2026-27",
+          "page_num": 2,
+          "language_code": "hi-IN",
+          "text": "5. बजट अनुमान (बीई) 2026-27 में कुल व्यय ₹53,47,315 करोड़ होने का अनुमान लगाया गया है जिसका कुल पूंजीगत व्यय ₹12,21,821 करोड़ है और प्रभावी पूंजीगत व्यय ₹17,14,523 करोड़ है।\n\n6. बजट अनुमान 2026-27 में राज्यों को अंतरित कुल संसाधन\n₹25,43,769 करोड़ है जिसमें राज्य का हिस्सा, अनुदान/ऋण और\nकेन्द्रीय प्रायोजित योजनाओं के अंतर्गत निर्गमन आदि शामिल है, जो\nवित्त वर्ष 2024-25 के वास्तविक में ₹3,78,262 करोड़ की वृद्धि को\nदर्शाता है।\n\n5. The total expenditure in Budget Estimates (BE) 2026-27 is estimated at ₹53,47,315 crore of which total capital expenditure is ₹12,21,821 crore and effective capital expenditure is ₹17,14,523 crore.\n\n6. Total resources being transferred to the States including the devolution of State's share, Grants/Loans and releases under Centrally Sponsored Schemes, etc. in BE 2026-27 is ₹25,43,769 crore, which shows an increase of ₹3,78,263 crore over Actuals of FY 2024-25.\n\nii",
+          "score": 0.8368,
+          "source_url": "https://www.indiabudget.gov.in/doc/budget_at_glance/bag1.pdf",
+          "passage_verified": null,
+          "used_by": [
+            1
+          ],
+          "chunk_index": 3
+        },
+        {
+          "id": "E3",
+          "number": 3,
+          "kind": "passage",
+          "document_id": "529fcd31-893b-47e2-b1bf-72fd25943f16",
+          "document_title": "Budget at a Glance 2026-27",
+          "page_num": 1,
+          "language_code": "hi-IN",
+          "text": "3. इस दस्तावेज में वर्णित प्राप्तियां और व्यय, प्राप्ति बजट (अनुबंध-3) और व्यय की रूपरेखा दस्तावेज (विवरण सं.17) में दिए गए मिलान संबंधी विवरण में यथा स्पष्ट प्राप्तियों और वसूलियों के निवल हैं।\n\n4. संशोधित अनुमान (आरई) 2025-26 में कुल व्यय ₹49,64,842 करोड़ होने का अनुमान लगाया गया है। इसकी तुलना में वित्त वर्ष 2024-25 के वास्तविक कुल व्यय ₹46,52,867 करोड़ था। वित्त वर्ष 2024-25 के वास्तविक में ₹10,51,953 करोड़ की तुलना में संशोधित अनुमान 2025-26 में कुल पूंजीगत व्यय ₹10,95,755 करोड़ होने का अनुमान लगाया गया है।\n\nBudget at a Glance presents broad\naggregates of the Budget for easy understanding.\nThis document shows receipts and expenditure as\nwell as the Fiscal Deficit (FD), Revenue Deficit\n(RD), Effective Revenue Deficit (ERD) and the\nPrimary Deficit (PD) of the Government of India. It\ndepicts sources of receipts and expenditure through\ngraphs and info-graphics. In addition, the document\ncontains details of resources transferred to the States\nand UTs with Legislature, extracts of allocations for\nprogramme and schemes, sources of deficit\nfinancing, etc.",
+          "score": 0.8282,
+          "source_url": "https://www.indiabudget.gov.in/doc/budget_at_glance/bag1.pdf",
+          "passage_verified": null,
+          "used_by": [],
+          "chunk_index": 1
+        },
+        {
+          "id": "E4",
+          "number": 4,
+          "kind": "passage",
+          "document_id": "529fcd31-893b-47e2-b1bf-72fd25943f16",
+          "document_title": "Budget at a Glance 2026-27",
+          "page_num": 1,
+          "language_code": "hi-IN",
+          "text": "2. Fiscal Deficit (FD) is the difference between\ntotal expenditure and total receipts (excluding Debt\nCapital Receipts). FD is reflective of the total\nborrowing requirement of Government. Revenue\nDeficit refers to the excess of revenue expenditure\nover revenue receipts. Effective Revenue Deficit is\nthe difference between Revenue Deficit and Grants-\nin-Aid for Creation of Capital Assets. Primary\nDeficit is measured as Fiscal Deficit less interest\npayments. Effective Capital Expenditure (Eff-\nCapex) refers to the sum of Capital Expenditure and\nGrants-in-Aid for Creation of Capital Assets.\n\n3. The receipts and expenditure depicted in this document are net of receipts and recoveries as explained in the reconciliation statements provided in the Receipt Budget (Annex-3) and Expenditure Profile Document (Statement No. 17).\n\n4. In Revised Estimates (RE) 2025-26, the total\nexpenditure is estimated at ₹49,64,842 crore.\nAgainst this, total expenditure in the Actuals for FY\n2024-25 was ₹46,52,867 crore. The total capital\nexpenditure is estimated at ₹10,95,755 crore in RE\n2025-26 as against ₹10,51,953 crore in the actuals\nof FY 2024-25.",
+          "score": 0.8204,
+          "source_url": "https://www.indiabudget.gov.in/doc/budget_at_glance/bag1.pdf",
+          "passage_verified": null,
+          "used_by": [],
+          "chunk_index": 2
+        },
+        {
+          "id": "E5",
+          "number": 5,
+          "kind": "passage",
+          "document_id": "529fcd31-893b-47e2-b1bf-72fd25943f16",
+          "document_title": "Budget at a Glance 2026-27",
+          "page_num": 5,
+          "language_code": "hi-IN",
+          "text": "3\n\nरुपया कहां जाता है Rupee Goes To\n(बजट Budget 2026-27)\n\n| Segment Color | Value (पै. p.) |\n| :--- | :--- |\n| Light Blue | 22 |\n| Orange | 8 |\n| Grey | 8 |\n| Yellow | 20 |\n| Dark Blue | 16 |\n| Green | 6 |\n| Medium Blue | 10 |\n| Brown/Dark Red | 2 |\n\nबजट Budget (2026-27)\n\n| Category | Value (in [पै. p.]) | Color Code Description |\n| :--- | :--- | :--- |\n| States Share of Taxes | 22 | Light Blue |\n| Interest Payment | 20 | Yellow/Gold |\n| Centrally Sponsored Scheme | 8 | Grey-Blue |\n| Defence | 11 | Medium Blue |\n| Major Subsidies | 6 | Green |\n| Central Sector Scheme* | 17 | Dark Navy Blue |\n| Other Expenditures | 7 | Brownish-Grey |\n| Finance Commission & Other transfers | 7 | Orange |\n| Civil Pension | 2 | Maroon / Rust |\n\n* Excluding capital outlay on defence and major subsidies.\n\n* रक्षा और प्रमुख सब्सिडी पर पूंजीगत परिव्यय को छोड़कर\n\nटिप्पणियां:- 1. कुल व्यय में करों और शुल्कों में राज्यों का हिस्सा शामिल है, जिन्हें पृष्ठ 1 पर सारणी में प्राप्तियों में से घटा दिया गया है।\n2. आंकड़ों को पूर्णांकित किया गया है।\nNotes :- 1. Total expenditure is inclusive of States' share of taxes and duties which have been netted against receipts in the table on page 1.\n2. Figures have been rounded off.",
+          "score": 0.8059,
+          "source_url": "https://www.indiabudget.gov.in/doc/budget_at_glance/bag1.pdf",
+          "passage_verified": null,
+          "used_by": [],
+          "chunk_index": 8
+        },
+        {
+          "id": "E6",
+          "number": 6,
+          "kind": "passage",
+          "document_id": "529fcd31-893b-47e2-b1bf-72fd25943f16",
+          "document_title": "Budget at a Glance 2026-27",
+          "page_num": 3,
+          "language_code": "hi-IN",
+          "text": "1574431 (4.8)\n1568936 (4.4)\n1558492 (4.4)\n1695768 (4.3)\n18. प्राथमिक घाटा (17-11)\n18. Primary Deficit (17-11)\n458856 (1.4)\n292598 (0.8)\n284154 (0.8)\n291796 (0.7)\n\n1 केन्द्र द्वारा राज्यों को पिछले वर्षों के लिए देय निवल राशि होने के कारण सं.अं\n2025-26 में ₹9,084 करोड़ की कमी की गई है।\n2 इससे नगदी शेष में आहरण द्वारा कमी शामिल है।\nटिप्पणी :\n(i) एनएसओ द्वारा जारी सूचना के अधार पर वित्त वर्ष 2026-27 के लिए जीडीपी\nअनुमान ₹393,00,393 करोड़ है और इसमें वित्त वर्ष 2025-26 के लिए पूर्व अनुमान\n₹357,13,886 करोड़ की राशि में 10% की वृद्धि हुई है।\n(ii) इस दस्तावेज में पृथक -पृथक मदें पूर्णांकन के कारण जोड़ में शामिल की जा सकती।\n(iii) कोष्ठक में दिये गए आंकड़े जीडीपी के प्रतिशत के रूप में है।\n\nRE 2025-26 is adjusted by ₹9,084 crore on account of net amount receivable by Centre from the States for prior years.\n\n² Includes drawdown of Cash Balance.\n\nNotes:\n\n(i) The GDP for FY 2026-27 is estimated at ₹393,00,393 crore,\nwhich is 10% over the Advance Estimates for FY 2025-26 of\n₹357,13,886 crore released by NSO.\n\n(ii) Individual items in this document may not sum up to the totals\ndue to rounding off.\n\n(iii) Figures in parentheses are percentages of GDP.",
+          "score": 0.793,
+          "source_url": "https://www.indiabudget.gov.in/doc/budget_at_glance/bag1.pdf",
+          "passage_verified": null,
+          "used_by": [],
+          "chunk_index": 6
+        },
+        {
+          "id": "E7",
+          "number": 7,
+          "kind": "passage",
+          "document_id": "529fcd31-893b-47e2-b1bf-72fd25943f16",
+          "document_title": "Budget at a Glance 2026-27",
+          "page_num": 4,
+          "language_code": "hi-IN",
+          "text": "2\n\nरुपया कहां से आता है Rupee Comes From\n(बजट Budget 2026-27)\n\n| Segment Color | Value (पै. p.) |\n| :--- | :--- |\n| Dark Brown/Orange-Brown | 24 |\n| Orange | 22 |\n| Light Blue | 17 |\n| Cyan / Sky Blue | 18 |\n| Yellow | 5 |\n| Grey | 4 |\n| Green | 9 |\n| Very Thin Sliver (~0%) | 1 |\n\nबजट Budget (2026-27)\n\n| Category | Value (Numerical) | Unit Label |\n| :--- | :--- | :--- |\n| Borrowings & Other Liabilities | 24 | [पै. p.] |\n| Corporation Tax | 18 | [पै. p.] |\n| Income Tax * | 21 | [पै. p.] |\n| Customs | 4 | [पै. p.] |\n| Union Excise Duties | 6 | [पै. p.] |\n| GST & Other Taxes | 15 | [पै. p.] |\n| Non Tax Revenue | 10 | [पै. p.] |\n| Non Debt Capital Receipts | 2 | [पै. p.] |\n\nटिप्पणियां:- 1. कुल प्राप्तियों में करों और शुल्कों में राज्यों का हिस्सा शामिल है, जिन्हें पृष्ठ 1 पर सारणी में घटा दिया गया है।\n\n2. आंकड़ों को पूर्णांकित किया गया है।\n\n* आयकर में प्रतिभूति संव्यवहार कर शामिल है।\n\nNotes:- 1. Total receipts are inclusive of States' share of taxes and duties which have been netted in the table on page 1.\n\n2. Figures have been rounded off.\n\n* Income tax includes Securities Transaction Tax.",
+          "score": 0.7668,
+          "source_url": "https://www.indiabudget.gov.in/doc/budget_at_glance/bag1.pdf",
+          "passage_verified": null,
+          "used_by": [],
+          "chunk_index": 7
+        },
+        {
+          "id": "E8",
+          "number": 8,
+          "kind": "passage",
+          "document_id": "529fcd31-893b-47e2-b1bf-72fd25943f16",
+          "document_title": "Budget at a Glance 2026-27",
+          "page_num": 1,
+          "language_code": "hi-IN",
+          "text": "बजट का सार\nBUDGET AT A GLANCE\n2026-2027\n\nबजट सार में बजट की संपूर्ण बातों को इस ढंग से दर्शाया गया\nहोता है ताकि इन्हें आसानी से समझा जा सके। इस दस्तावेज में भारत\nसरकार की प्राप्तियों और व्यय के साथ-साथ राजकोषीय घाटा (एफडी),\nराजस्व घाटा (आरडी), प्रभावी राजस्व घाटा (ईआरडी) और प्राथमिक\nघाटा (पीडी) दर्शाया जाता है। ग्राफ और इन्फो-ग्राफिक्स के माध्यम से\nप्राप्तियों के स्रोतों और उनके व्यय का चित्रात्मक ब्यौरा दिया जाता है।\nइसके अलावा, इस दस्तावेज में राज्यों और विधानमण्डल वाले संघ\nराज्य क्षेत्रों को हस्तांतरित किए गए संसाधनों, कार्यक्रमों और योजनाओं\nके लिए किए गए आवंटनों का सारांश और घाटे के वित्तपोषण के स्रोतों से\nसंबंधित ब्यौरा शामिल होता है।\n\n2. राजकोषीय घाटा (एफडी), कुल व्यय और कुल प्राप्तियों के\nबीच का अंतर है (ऋण पूंजीगत प्राप्तियों को छोड़कर)। राजकोषीय घाटा\n(एफडी), सरकार की कुल उधारी आवश्यकता को दर्शाता है। राजस्व\nघाटे (आरडी) का अर्थ, राजस्व व्यय का राजस्व प्राप्तियों से अधिक होना\nहै। प्रभावी राजस्व घाटा (ईआरडी), राजस्व घाटे और पूंजीगत आस्तियों\nके सृजन हेतु सहायता अनुदान के बीच का अंतर है। प्राथमिक घाटा,\nराजकोषीय घाटे में से ब्याज अदायगियों को घटाकर निकाला जाता है।\nप्रभावी पूंजीगत व्यय (एफ-कैपेक्स) का अर्थ, पूंजीगत व्यय और पूंजीगत\nआस्तियों के सृजन हेतु सहायता अनुदान का जोड़ है।",
+          "score": 0.7591,
+          "source_url": "https://www.indiabudget.gov.in/doc/budget_at_glance/bag1.pdf",
+          "passage_verified": null,
+          "used_by": [],
+          "chunk_index": 0
+        }
+      ],
+      "trace": [
+        {
+          "step": 1,
+          "tool": "search_corpus",
+          "status": "ok",
+          "args": {
+            "query": "केंद्रीय बजट 2026-27 में कुल व्यय का अनुमान कितना है?",
+            "limit": 8
+          },
+          "summary": "8 passages · top similarity 0.85 · 8 new",
+          "result_count": 8,
+          "duration_ms": 441,
+          "output": [
+            {
+              "evidence_id": "E1",
+              "document_title": "Budget at a Glance 2026-27",
+              "page_num": 3,
+              "score": 0.8468,
+              "text": "2024-2025 वास्तविक Actuals 2025-2026 बजट अनुमान Budget Estimates 2025-2026 संशोधित अनुमान Revised Estimates 2026-2027 बजट अनुमान Budget Esti"
+            },
+            {
+              "evidence_id": "E2",
+              "document_title": "Budget at a Glance 2026-27",
+              "page_num": 2,
+              "score": 0.8368,
+              "text": "5. बजट अनुमान (बीई) 2026-27 में कुल व्यय ₹53,47,315 करोड़ होने का अनुमान लगाया गया है जिसका कुल पूंजीगत व्यय ₹12,21,821 करोड़ है और प्रभावी "
+            },
+            {
+              "evidence_id": "E3",
+              "document_title": "Budget at a Glance 2026-27",
+              "page_num": 1,
+              "score": 0.8282,
+              "text": "3. इस दस्तावेज में वर्णित प्राप्तियां और व्यय, प्राप्ति बजट (अनुबंध-3) और व्यय की रूपरेखा दस्तावेज (विवरण सं.17) में दिए गए मिलान संबंधी विव"
+            },
+            {
+              "evidence_id": "E4",
+              "document_title": "Budget at a Glance 2026-27",
+              "page_num": 1,
+              "score": 0.8204,
+              "text": "2. Fiscal Deficit (FD) is the difference between total expenditure and total receipts (excluding Debt Capital Receipts). FD is reflective of"
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "tool": "graph_lookup",
+          "status": "ok",
+          "args": {
+            "query": "केंद्रीय बजट 2026-27 में कुल व्यय का अनुमान कितना है?"
+          },
+          "summary": "No usable keywords",
+          "result_count": 0,
+          "duration_ms": 0,
+          "output": null
+        },
+        {
+          "step": 3,
+          "tool": "plan",
+          "status": "ok",
+          "args": {
+            "round": 1
+          },
+          "summary": "The evidence already explicitly states the total expenditure estimate for Budget Estimates 2026-27. → no further tool calls",
+          "result_count": 0,
+          "duration_ms": 892,
+          "output": {
+            "tool_calls": [],
+            "relevant_ids": [
+              "E2"
+            ],
+            "ready_to_answer": true,
+            "cached": false
+          }
+        },
+        {
+          "step": 4,
+          "tool": "synthesis",
+          "status": "ok",
+          "args": {
+            "evidence_items": 8
+          },
+          "summary": "Supported by the corpus · 1 cited statement · 1 verbatim quotes",
+          "result_count": 1,
+          "duration_ms": 515,
+          "output": {
+            "verdict": "supported",
+            "statements": 1,
+            "dropped_without_citation": 0,
+            "cached": false
+          }
+        },
+        {
+          "step": 5,
+          "tool": "prism_verify",
+          "status": "ok",
+          "args": {
+            "statements": 1
+          },
+          "summary": "1 statement checked by sarvam-prism · support 0.95–0.95",
+          "result_count": 1,
+          "duration_ms": 1,
+          "output": [
+            {
+              "statement": 1,
+              "support_probability": 0.9508
+            }
+          ]
+        }
+      ],
+      "missing": null,
+      "status": "proposed",
+      "models": {
+        "planner": "sarvam-105b",
+        "writer": "sarvam-105b",
+        "verifier": "sarvam-prism",
+        "embeddings": "embeddinggemma-2"
+      },
+      "cached": false,
+      "total_ms": 2720,
+      "created_at": "2026-12-27T13:16:01.044389+00:00"
+    },
+    {
+      "id": "3b2ec3c7-db54-4fff-93d9-7d3ad689a4fa",
+      "question": "What share of the New India Literacy Programme does the Tamil Nadu government fund, and what does the Centre fund?",
+      "verdict": "supported",
+      "verdict_label": "Supported by the corpus",
+      "answer": "The New India Literacy Programme follows a 60:40 funding ratio between the Centre and the Tamil Nadu government. For the 2026-2027 1st Mother Sanction, the Centre funds 43% of its 60% share (Rs. 1,92,39,000) and the state funds 43% of its 40% share (Rs. 1,28,25,662), totaling Rs. 3,20,64,662.",
+      "statements": [
+        {
+          "text": "The New India Literacy Programme sets a 60:40 funding ratio between the Centre and the state government.",
+          "evidence_ids": [
+            "E9"
+          ],
+          "quote": "ஒன்றிய மற்றும் மாநில அரசுகளின் 60:40 என்கிற நிதிப் பங்களிப்பின்கீழ் அனைத்து 38 மாவட்டங்களிலும் 2022-2023ஆம் ஆண்டு முதல் செயல்படுத்த நிருவாக ஒப்புதல் வழங்கி ஆணையிடப்பட்டது.",
+          "quote_verified": true,
+          "quote_match": "verbatim",
+          "quote_similarity": 1.0,
+          "support_probability": 0.8736,
+          "citations": [
+            {
+              "evidence_id": "E9",
+              "document_id": "5282332f-85de-4d19-a39a-eb9419189fd2",
+              "document_title": "Tamil Nadu School Education Department — G.O. (Ms) No. 165, dated 09-10-2026 (Tamil scan)",
+              "page_num": 1,
+              "language_code": "ta-IN"
+            }
+          ]
+        },
+        {
+          "text": "For the 1st Mother Sanction in 2026-2027, the Centre funds 43% of its 60% share amounting to Rs. 1,92,39,000.",
+          "evidence_ids": [
+            "E1",
+            "E3"
+          ],
+          "quote": "2026-2027ஆம் ஆண்டுக்கு ஒப்பளிக்கப்பட்டுள்ள மத்திய அரசின் 60% பங்குத் தொகையில் 43% 1st Mother Sanction ரூ.1,92,39,000/- (ரூபாய் ஒருகோடியே தொண்ணூற்று இரண்டு இலட்சத்து முப்பத்து ஒன்பதாயிரம் மட்டும்) தொகைக்கு இணையாக",
+          "quote_verified": true,
+          "quote_match": "verbatim",
+          "quote_similarity": 1.0,
+          "support_probability": 0.9712,
+          "citations": [
+            {
+              "evidence_id": "E1",
+              "document_id": "5282332f-85de-4d19-a39a-eb9419189fd2",
+              "document_title": "Tamil Nadu School Education Department — G.O. (Ms) No. 165, dated 09-10-2026 (Tamil scan)",
+              "page_num": 2,
+              "language_code": "ta-IN"
+            },
+            {
+              "evidence_id": "E3",
+              "document_id": "5282332f-85de-4d19-a39a-eb9419189fd2",
+              "document_title": "Tamil Nadu School Education Department — G.O. (Ms) No. 165, dated 09-10-2026 (Tamil scan)",
+              "page_num": 2,
+              "language_code": "ta-IN"
+            }
+          ]
+        },
+        {
+          "text": "For the 1st Mother Sanction in 2026-2027, the state funds 43% of its 40% share amounting to Rs. 1,28,25,662.",
+          "evidence_ids": [
+            "E1",
+            "E3"
+          ],
+          "quote": "மாநில அரசின் 40% பங்குத் தொகையில் 43% ரூ.1,28,25,662/- (ரூபாய் ஒருகோடியே இருபத்து எட்டு இலட்சத்து இருபத்து ஐந்தாயிரத்து அறுநடி இரண்டு மட்டும்) சேர்த்து மொத்தம் ரூ.3,20,64,662/- (ரூபாய் மூன்று கோடியே இருபது இலட்சத்து அறுபது நான்காயிரத்து அறுநடி அறுபது இரண்டு மட்டும்) ஐ SNA SPARSH முறைப்படி Mother San",
+          "quote_verified": false,
+          "quote_match": "near",
+          "quote_similarity": 0.987,
+          "support_probability": 0.9694,
+          "citations": [
+            {
+              "evidence_id": "E1",
+              "document_id": "5282332f-85de-4d19-a39a-eb9419189fd2",
+              "document_title": "Tamil Nadu School Education Department — G.O. (Ms) No. 165, dated 09-10-2026 (Tamil scan)",
+              "page_num": 2,
+              "language_code": "ta-IN"
+            },
+            {
+              "evidence_id": "E3",
+              "document_id": "5282332f-85de-4d19-a39a-eb9419189fd2",
+              "document_title": "Tamil Nadu School Education Department — G.O. (Ms) No. 165, dated 09-10-2026 (Tamil scan)",
+              "page_num": 2,
+              "language_code": "ta-IN"
+            }
+          ]
+        },
+        {
+          "text": "The combined total for the 1st Mother Sanction is Rs. 3,20,64,662.",
+          "evidence_ids": [
+            "E1",
+            "E3"
+          ],
+          "quote": "சேர்த்து மொத்தம் ரூ.3,20,64,662/- (ரூபாய் மூன்று கோடியே இருபது இலட்சத்து அறுபத்து நான்காயிரத்து அறுநடி அறுபது இரண்டு மட்டும்) ஐ SNA SPARSH முறைப்படி Mother Sanction அனுமதியை தமிழ்நாடு எழுத்தiteracy முனைப்பு ஆணையத்திற்கு வழங்கி அரசு ஆணையிடுகிறது.",
+          "quote_verified": false,
+          "quote_match": "near",
+          "quote_similarity": 0.963,
+          "support_probability": 0.9687,
+          "citations": [
+            {
+              "evidence_id": "E1",
+              "document_id": "5282332f-85de-4d19-a39a-eb9419189fd2",
+              "document_title": "Tamil Nadu School Education Department — G.O. (Ms) No. 165, dated 09-10-2026 (Tamil scan)",
+              "page_num": 2,
+              "language_code": "ta-IN"
+            },
+            {
+              "evidence_id": "E3",
+              "document_id": "5282332f-85de-4d19-a39a-eb9419189fd2",
+              "document_title": "Tamil Nadu School Education Department — G.O. (Ms) No. 165, dated 09-10-2026 (Tamil scan)",
+              "page_num": 2,
+              "language_code": "ta-IN"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "E1",
+          "number": 1,
+          "kind": "passage",
+          "document_id": "5282332f-85de-4d19-a39a-eb9419189fd2",
+          "document_title": "Tamil Nadu School Education Department — G.O. (Ms) No. 165, dated 09-10-2026 (Tamil scan)",
+          "page_num": 2,
+          "language_code": "ta-IN",
+          "text": "4. பள்ளிசாரா மற்றும் வயது வந்தோர் கல்வி இயக்குநரின் கருத்துருவினை\nஏற்று \"புதிய பாரத எழுத்தறிவுத் திட்டம் 2022-2027\" திட்டத்தினை 2026-2027ஆம்\nநிதியாண்டில் செயல்படுத்துவதற்கு, 02.09.2026-ஆம் நாளிட்ட மத்திய அரசுக் கடித\nஎண்.F.No.20-22/2022-AE-1இல் குறிப்பிடப்பட்டுள்ள செயல்பாடுகள் மற்றும்\nவிதிகளைப் பின்பற்றி, 2026-2027ஆம் ஆண்டுக்கு ஒப்பளிக்கப்பட்டுள்ள மத்திய\nஅரசின் 60% பங்குத் தொகையில் 43% 1st Mother Sanction ரூ.1,92,39,000/- (ரூபாய்\nஒருகோடியே தொண்ணூற்று இரண்டு இலட்சத்து முப்பத்து ஒன்பதாயிரம் மட்டும்)\nதொகைக்கு இணையாக, மாநில அரசின் 40% பங்குத் தொகையில் 43% ரூ.1,28,25,662/-\n(ரூபாய் ஒருகோடியே இருபத்து எட்டு இலட்சத்து இருபத்து ஐந்தாயிரத்து அறுநூற்று\nஅறுபத்து இரண்டு மட்டும்) சேர்த்து மொத்தம் ரூ.3,20,64,662/- (ரூபாய் மூன்று கோடியே\nஇருபது இலட்சத்து அறுபத்து நான்காயிரத்து அறுநூற்று அறுபத்து இரண்டு மட்டும்) ஐ\nSNA SPARSH முறைப்படி Mother Sanction அனுமதியை தமிழ்நாடு எழுத்தறிவு\nமுனைப்பு ஆணையத்திற்கு வழங்கி அரசு ஆணையிடுகிறது.",
+          "score": 0.7873,
+          "source_url": "https://cms.tn.gov.in/cms_migrated/document/GO/schedu_t_165_2026.pdf",
+          "passage_verified": null,
+          "used_by": [
+            2,
+            3,
+            4
+          ],
+          "chunk_index": 4
+        },
+        {
+          "id": "E2",
+          "number": 2,
+          "kind": "passage",
+          "document_id": "5282332f-85de-4d19-a39a-eb9419189fd2",
+          "document_title": "Tamil Nadu School Education Department — G.O. (Ms) No. 165, dated 09-10-2026 (Tamil scan)",
+          "page_num": 1,
+          "language_code": "ta-IN",
+          "text": "வழங்கி ஆணையிடப்பட்டது.\n2. மேலே இரண்டாவதாகப் படிக்கப்பட்ட அரசாணையில், \"புதிய பாரத\nஎழுத்தறிவுத் திட்டம் 2022-2027\" திட்டத்தினை 2026-2027ஆம் நிதியாண்டில்\nசெயல்படுத்துவதற்கு, 22.05.2026-ஆம் நாளிட்ட மத்திய அரசுக் கடித எண்\nF.No.5-1/2026, AE-2 DOSEL-இல் குறிப்பிடப்பட்டுள்ள செயல்பாடுகள் மற்றும்\nவிதிகளைப் பின்பற்றி, மத்திய அரசின் 60% பங்குத்தொகையில் 7% தொகை\nரூ.31,31,000/-க்கு இணையாக மாநில அரசின் 40% பங்குத்தொகையில் 7% தொகை\nரூ.20,87,898/-ஐ சேர்த்து மொத்தம் ரூ.52,18,898/-ஐ (ரூபாய் ஐம்பத்தி இரண்டு இலட்சத்து\nபதினெட்டாயிரத்து எண்ணூற்றி தொன்னூற்று எட்டு மட்டும்) SNA SPARSH\nமுறைப்படி Mother Sanction அனுமதியை தமிழ்நாடு எழுத்தறிவு முனைப்பு\nஆணையத்திற்கு வழங்கி அரசு ஆணை வெளியிடப்பட்டுள்ளது.",
+          "score": 0.784,
+          "source_url": "https://cms.tn.gov.in/cms_migrated/document/GO/schedu_t_165_2026.pdf",
+          "passage_verified": null,
+          "used_by": [],
+          "chunk_index": 1
+        },
+        {
+          "id": "E3",
+          "number": 3,
+          "kind": "passage",
+          "document_id": "5282332f-85de-4d19-a39a-eb9419189fd2",
+          "document_title": "Tamil Nadu School Education Department — G.O. (Ms) No. 165, dated 09-10-2026 (Tamil scan)",
+          "page_num": 2,
+          "language_code": "ta-IN",
+          "text": "2\n\n3. மேலே மூன்றாவதாகப் படிக்கப்பட்ட பள்ளிசாரா மற்றும் வயது வந்தோர் கல்வி\nஇயக்குநரின் கடிதத்தில், மத்திய அரசின் 02.09.2026-ஆம் நாளிட்ட கடித எண்.\nF.No.20-22/2022-AE-1இல் உள்ள கணக்கீட்டின்படி, 2026-2027ஆம் ஆண்டுக்கு\nஒப்பளிக்கப்பட்டுள்ள மத்திய அரசின் 60% பங்குத் தொகையில் 43% 1st Mother Sanction\nரூ.1,92,39,000/- (ரூபாய் ஒருகோடியே தொண்ணூற்று இரண்டு இலட்சத்து முப்பத்து\nஒன்பதாயிரம் மட்டும்) தொகைக்கு இணையாக, மாநில அரசின் 40% பங்குத்\nதொகையில் 43% ரூ.1,28,25,662/- (ரூபாய் ஒருகோடியே இருபத்து எட்டு இலட்சத்து\nஇருபத்து ஐந்தாயிரத்து அறுநூற்று அறுபத்து இரண்டு மட்டும்) சேர்த்து மொத்தம்\nரூ.3,20,64,662/- (ரூபாய் மூன்று கோடியே இருபது இலட்சத்து அறுபத்து நான்காயிரத்து\nஅறுநூற்று அறுபத்து இரண்டு மட்டும்) நிதியை தமிழ்நாடு எழுத்தறிவு முனைப்பு\nஆணையத்திற்கு SNA SPARSH மூலம் அனுமதி வழங்குமாறு பள்ளிசாரா மற்றும்\nவயது வந்தோர் கல்வி இயக்குநர் அவர்கள் அரசினைக் கேட்டுக்கொண்டுள்ளார்;",
+          "score": 0.7657,
+          "source_url": "https://cms.tn.gov.in/cms_migrated/document/GO/schedu_t_165_2026.pdf",
+          "passage_verified": null,
+          "used_by": [
+            2,
+            3,
+            4
+          ],
+          "chunk_index": 2
+        },
+        {
+          "id": "E4",
+          "number": 4,
+          "kind": "passage",
+          "document_id": "5282332f-85de-4d19-a39a-eb9419189fd2",
+          "document_title": "Tamil Nadu School Education Department — G.O. (Ms) No. 165, dated 09-10-2026 (Tamil scan)",
+          "page_num": 1,
+          "language_code": "ta-IN",
+          "text": "தமிழ் நாடு அரசு\nவாங்மையே வெல்லும்\n\nசுருக்கம்\n\nபள்ளிக் கல்வி - பள்ளிசாரா மற்றும் வயது வந்தோர் கல்வி இயக்ககம் - வயது\nவந்தோருக்கான \"புதிய பாரத எழுத்தறிவுத் திட்டம் 2022-2027\" - 2026-2027ஆம்\nநிதியாண்டில் செயல்படுத்துதல் - மத்திய அரசு நிதி மற்றும் மாநில அரசு\nபங்களிப்பு நிதி சேர்த்து SNA-SPARSH முறையில் Mother Sanction அனுமதி\nவழங்குதல்- ஆணை வெளியிடப்படுகிறது.\n\nபள்ளிக் கல்வித் (எம்எஸ்) துறை\n\nஅரசாணை (நிலை) எண்.165\n\nநாள்: 09.10.2026\n\nதிருவள்ளுவர் ஆண்டு 2057\nபராபவ வருடம் புரட்டாசி-22\nபடிக்கப்பட்டவை:-\n\n1. அரசாணை (நிலை) எண். 141, பள்ளிக் கல்வித் (எம்.எஸ்) துறை, நாள்.\n23.08.2022.\n\n10.08.2026\n3. பள்ளி சாரா மற்றும் வயது வந்தோர் கல்வி இயக்குநரின் கடித\nந.க.எண்.155/ஆ2/2026, நாள் 16.09.2026.\n\n23.08.2022.\n2. அரசாணை (நிலை) எண்.141, பள்ளிக் கல்வித் (எம்.எஸ்) துறை, நாள்.\n10.08.2026\n\nஆணை:\nமேலே முதலாகவதாக படிக்கப்பட்ட அரசாணையில், 2011 மக்கள் தொகைக்\nகணக்கின் அடிப்படையில், 15 வயதுக்கு மேற்பட்ட முற்றிலும் எழுதப்படிக்கத் தெரியாத\nஅனைவருக்கும் அடிப்படை எழுத்தறிவுக் கல்வி வழங்கிடும் வகையில், \"புதிய பாரத\nஎழுத்தறிவுத் திட்டம் 2022 - 2027\" (New India literacy Programme) என்ற திட்டத்தை,\nஒன்றிய மற்றும் மாநில அரசுகளின் 60:40 என்கிற நிதிப் பங்களிப்பின்கீழ் அனைத்து 38\nமாவட்டங்களிலும் 2022-2023ஆம் ஆண்டு முதல் செயல்படுத்த நிருவாக ஒப்புதல்\nவழங்கி ஆணையிடப்பட்டது.",
+          "score": 0.7548,
+          "source_url": "https://cms.tn.gov.in/cms_migrated/document/GO/schedu_t_165_2026.pdf",
+          "passage_verified": null,
+          "used_by": [],
+          "chunk_index": 0
+        },
+        {
+          "id": "E5",
+          "number": 5,
+          "kind": "passage",
+          "document_id": "5282332f-85de-4d19-a39a-eb9419189fd2",
+          "document_title": "Tamil Nadu School Education Department — G.O. (Ms) No. 165, dated 09-10-2026 (Tamil scan)",
+          "page_num": 3,
+          "language_code": "ta-IN",
+          "text": "3\n\n5. மேலே பத்தி 4 இல் ஒப்பளிக்கப்பட்ட செலவினம் கீழ்காணும் கணக்குத்\nதலைப்புகளின் கீழ் பற்று வைக்கப்பட வேண்டும்.\n\nரூ.2,22,20,811/- (General-69.3%)\n\n\"2202 பொதுக்கல்வி -04 முதியோர் கல்வி 200 ஏனைய முதியோர் கல்வித்\nதிட்டங்கள்- மத்திய மாநில அரசுகள் பொறுப்பேற்கும் திட்டங்கள்-UE புதிய பாரத\nஎழுத்தறிவுத் திட்டம் 2022-2027 309 உதவித் தொகை -03 குறிப்பிட்ட\nதிட்டங்களுக்கான உதவித் தொகை\"\n(தா.தொ.கு : 2202 04 200 UE 30903)\n\nரூ.64,12,932/- (Scheduled Caste-20%)\n\n\"2202 பொதுக்கல்வி -04 முதியோர் கல்வி -789 ஆதி திராவிடர்கள்\nமுன்னேற்றத்திற்கான சிறப்பு செயல் திட்டம் (DAPSC) - மத்திய மாநில அரசுகள்\nபொறுப்பேற்கும் திட்டங்கள்- UD புதிய பாரத எழுத்தறிவுத் திட்டம் 2022-2027-309\nஉதவித் தொகை- 03 குறிப்பிட்ட திட்டங்களுக்கான உதவித் தொகை\"\n\n(தா.தொ.கு : 2202 04 789 UD 30903)\n\nரூ.34,30,919/- (Scheduled Tribe -10.7%)\n\n\"2202 பொதுக்கல்வி -04 முதியோர் கல்வி -796 பழங்குடியினர் முன்னேற்றத்திற்கான\nசிறப்பு செயல் திட்டம் (DAPST)- மத்திய மாநில அரசுகள் பொறுப்பேற்கும் திட்டங்கள்-\nUD புதிய பாரத எழுத்தறிவுத் திட்டம் 2022-2027-309 உதவித் தொகை -03 குறிப்பிட்ட\nதிட்டங்களுக்கான உதவித் தொகை\"\n\n(தா.தொ.கு : 2202 04 796 UD 30903)\n\n6. மேலே பத்தி 4-இல் ஒப்பளிக்கப்பட்ட செலவினத்தினை 2026-2027ஆம்\nநிதியாண்டு வரவு செலவு திட்ட மதிப்பீட்டில் ஒதுக்கீடு செய்யப்பட்டுள்ள\nதொகையிலிருந்து மேற்கொள்ள பள்ளிசாரா மற்றும் வயது வந்தோர் கல்வி இயக்கக\nஇயக்குநர் அவர்களுக்கு அனுமதி அளிக்கப்படுகிறது.",
+          "score": 0.7472,
+          "source_url": "https://cms.tn.gov.in/cms_migrated/document/GO/schedu_t_165_2026.pdf",
+          "passage_verified": null,
+          "used_by": [],
+          "chunk_index": 5
+        },
+        {
+          "id": "E6",
+          "number": 6,
+          "kind": "passage",
+          "document_id": "5282332f-85de-4d19-a39a-eb9419189fd2",
+          "document_title": "Tamil Nadu School Education Department — G.O. (Ms) No. 165, dated 09-10-2026 (Tamil scan)",
+          "page_num": 3,
+          "language_code": "ta-IN",
+          "text": "Single Nodal Agency - SPARSH Account details\n\n1\nCentral Scheme Code & Name\n4122-NEW INDIA LITERACY PROGRAMME (NILP)\n2\nState Scheme Code & Name\nTN296-Puthiya Bharatha Ezhutharivu Thittam 2022-27\n3\nName of the Single Nodal Agency (SNA)\nTamil Nadu Literacy Mission Authority\n4\nSingle Nodal Bank Account Details Name of the Bank/Branch\nRBI Account State Drawing Account\n5\nBank Account No\n01512701446\n6\nAccount Name\n04306TN296NILP",
+          "score": 0.7406,
+          "source_url": "https://cms.tn.gov.in/cms_migrated/document/GO/schedu_t_165_2026.pdf",
+          "passage_verified": null,
+          "used_by": [],
+          "chunk_index": 6
+        },
+        {
+          "id": "E7",
+          "number": 7,
+          "kind": "passage",
+          "document_id": "5282332f-85de-4d19-a39a-eb9419189fd2",
+          "document_title": "Tamil Nadu School Education Department — G.O. (Ms) No. 165, dated 09-10-2026 (Tamil scan)",
+          "page_num": 2,
+          "language_code": "ta-IN",
+          "text": "நிதி இனம்\nஒன்றிய அரசு பங்குத் தொகை 60%\nமாநில அரசு பங்குத் தொகை (40%)\nகணக்குத் தலைப்பு\n43% Token Mother Sanction அனுமதிக்கப்பட்ட தொகை ரூ.\nகணக்குத் தலைப்பு\n43% அனுமதிக்கப்பட வேண்டிய தொகை ரூ.\nமொத்தம் ரூ.\nGeneral Component (69.3%)\n2202-04-200- UE\n1,33,33,000/-\n2202-04-200- UF\n88,88,184\n2,22,21,184/-\nSCP Component (20%)\n2202-04-789- UD\n38,48,000/-\n2202-04-789- UE\n25,65,132/-\n64,13,132/-\nTSP Component (10.7%)\n2202-04-796- UD\n20,58,000/-\n2202-04-796- UE\n13,72,346/-\n34,30,346/-\nமொத்தம்\n1,92,39,000/-\n1,28,25,662/-\n3,20,64,662/-",
+          "score": 0.7321,
+          "source_url": "https://cms.tn.gov.in/cms_migrated/document/GO/schedu_t_165_2026.pdf",
+          "passage_verified": null,
+          "used_by": [],
+          "chunk_index": 3
+        },
+        {
+          "id": "E8",
+          "number": 8,
+          "kind": "passage",
+          "document_id": "5282332f-85de-4d19-a39a-eb9419189fd2",
+          "document_title": "Tamil Nadu School Education Department — G.O. (Ms) No. 165, dated 09-10-2026 (Tamil scan)",
+          "page_num": 4,
+          "language_code": "ta-IN",
+          "text": "4\n\n7. \"புதிய பாரத எழுத்தறிவுத் திட்டம் 2022-27\" திட்டத்தினை, புதிய நிதிப்பரிமாற்ற\nவழிமுறையான SNA SPARSH முறை மூலம் செயல்படுத்த பள்ளிசாரா மற்றும் வயது\nவந்தோர் கல்வி இயக்கக இயக்குநர் அறிவுறுத்தப்படுகிறார். மேலே உள்ள எந்தவொரு\nதலைப்பின் கீழ் பட்டியல்கள் சமர்ப்பிக்கப்படும் போது, 100% IFHRMS - SNA- SPARSH\nbill module மூலம் சமர்ப்பிக்கப்பட வேண்டும் என்றும் அறிவுறுத்தப்படுகிறது. மேலும்\nஇத்திட்டத்திற்கான நிதி மத்திய அரசு மற்றும் மாநில அரசின் பங்கு விகிதத்தில்\nபிரிக்கப்பட வேண்டும். ஏனெனில், இனிவரும் காலங்களில் மாநில மற்றும் மத்திய\nஅரசின் பங்கிற்கு என தனித்தனி கணக்குத் தலைப்பு என்ற கருத்து எழாது என்றும்\nதெரிவிக்கப்படுகிறது.\n\n8 இந்நேர்வில், மொத்த செலவினம், இவ்வரசாணையில் அனுமதிக்கப்பட்ட\nதொகைக்கு மிகாமல் இருக்க வேண்டும் என்பதை அனைத்து சம்பளம் பெற்று\nவழங்கும் அலுவலர்களுடன் (DDOs) சரிபார்த்து உறுதி செய்து கொள்ள வேண்டும்\nஎனவும், அரசுக் கடிதம் எண்.573, நிதி (PFMS) துறை, நாள் 06.01.2025 மற்றும்\n17.02.2025ல் வெளியிடப்பட்ட SNA-SPARSH வழிகாட்டு நெறிமுறைகளை தவறாது\nகடைப்பிடிக்குமாறும் பள்ளி சாரா மற்றும் வயது வந்தோர் கல்வி இயக்குநர்\nஅறிவுறுத்தப்படுகிறார்.\n\n9. இவ்வரசாணை இத்துறையின் மி.கோ.எண்.6796/எம்.எஸ்/2026,\nநாள் 05.10.2026இல் நிதித்துறையிடம் பெறப்பட்ட இசைவுடன் வெளியிடப்படுகிறது.\n\n(ஆளுநரின் ஆணைப்படி)\n\nஜெ.இன்னோசன்ட் திவ்யா\nஅரசு செயலாளர்\n\nபெறுநர்",
+          "score": 0.7231,
+          "source_url": "https://cms.tn.gov.in/cms_migrated/document/GO/schedu_t_165_2026.pdf",
+          "passage_verified": null,
+          "used_by": [],
+          "chunk_index": 7
+        },
+        {
+          "id": "E9",
+          "number": 9,
+          "kind": "relationship",
+          "document_id": "5282332f-85de-4d19-a39a-eb9419189fd2",
+          "document_title": "Tamil Nadu School Education Department — G.O. (Ms) No. 165, dated 09-10-2026 (Tamil scan)",
+          "page_num": 1,
+          "language_code": "ta-IN",
+          "text": "New India Literacy Programme sets 60:40 funding ratio: \"ஒன்றிய மற்றும் மாநில அரசுகளின் 60:40 என்கிற நிதிப் பங்களிப்பின்கீழ் அனைத்து 38 மாவட்டங்களிலும் 2022-2023ஆம் ஆண்டு முதல் செயல்படுத்த நிருவாக ஒப்புதல் வழங்கி ஆணையிடப்பட்டது.\"",
+          "score": null,
+          "source_url": "https://cms.tn.gov.in/cms_migrated/document/GO/schedu_t_165_2026.pdf",
+          "passage_verified": true,
+          "used_by": [
+            1
+          ],
+          "relation": "sets",
+          "source_name": "New India Literacy Programme",
+          "target_name": "60:40 funding ratio"
+        },
+        {
+          "id": "E10",
+          "number": 10,
+          "kind": "relationship",
+          "document_id": "5282332f-85de-4d19-a39a-eb9419189fd2",
+          "document_title": "Tamil Nadu School Education Department — G.O. (Ms) No. 165, dated 09-10-2026 (Tamil scan)",
+          "page_num": 2,
+          "language_code": "ta-IN",
+          "text": "New Bharat Literacy Programme 2022-2027 part of Non-formal and Adult Education Director: \"பள்ளிசாரா மற்றும் வயது வந்தோர் கல்வி இயக்குநரின் கருத்துருவினை ஏற்று \"புதிய பாரத எழுத்தறிவுத் திட்டம் 2022-2027\" திட்டத்தினை 2026-2027ஆம் நிதியாண்டில் செயல்படுத்துவதற்கு,\"",
+          "score": null,
+          "source_url": "https://cms.tn.gov.in/cms_migrated/document/GO/schedu_t_165_2026.pdf",
+          "passage_verified": true,
+          "used_by": [],
+          "relation": "part of",
+          "source_name": "New Bharat Literacy Programme 2022-2027",
+          "target_name": "Non-formal and Adult Education Director"
+        },
+        {
+          "id": "E11",
+          "number": 11,
+          "kind": "relationship",
+          "document_id": "5282332f-85de-4d19-a39a-eb9419189fd2",
+          "document_title": "Tamil Nadu School Education Department — G.O. (Ms) No. 165, dated 09-10-2026 (Tamil scan)",
+          "page_num": 2,
+          "language_code": "ta-IN",
+          "text": "State Government allocates Tamil Nadu Literacy Mission Authority: \"மாநில அரசின் 40% பங்குத் தொகையில் 43% ரூ.1,28,25,662/- (ரூபாய் ஒருகோடியே இருபத்து எட்டு இலட்சத்து இருபத்து ஐந்தாயிரத்து அறுநூற்று அறுபத்து இரண்டு மட்டும்) சேர்த்து மொத்தம் ரூ.3,20,64,662/- (ரூபாய் மூன்று கோடியே இருபது இலட்சத்து அறுபத்து நான்காயிரத்து அறுநூற்று அறுபத்து இரண்டு மட்டும்) ஐ SNA SPARSH ம\"",
+          "score": null,
+          "source_url": "https://cms.tn.gov.in/cms_migrated/document/GO/schedu_t_165_2026.pdf",
+          "passage_verified": true,
+          "used_by": [],
+          "relation": "allocates",
+          "source_name": "State Government",
+          "target_name": "Tamil Nadu Literacy Mission Authority"
+        },
+        {
+          "id": "E12",
+          "number": 12,
+          "kind": "relationship",
+          "document_id": "5282332f-85de-4d19-a39a-eb9419189fd2",
+          "document_title": "Tamil Nadu School Education Department — G.O. (Ms) No. 165, dated 09-10-2026 (Tamil scan)",
+          "page_num": 2,
+          "language_code": "ta-IN",
+          "text": "Central Government allocates Tamil Nadu Literacy Mission Authority: \"மத்திய அரசின் 02.09.2026-ஆம் நாளிட்ட கடித எண். F.No.20-22/2022-AE-1இல் உள்ள கணக்கீட்டின்படி, 2026-2027ஆம் ஆண்டுக்கு ஒலிக்கப்பட்டுள்ள மத்திய அரசின் 60% பங்குத் தொகையில் 43% 1st Mother Sanction ரூ.1,92,39,000/- (ரூபாய் ஒருகோடியே தொண்ணூற்று இரண்டு இலட்சத்து முப்பத்து ஒன்பதாயிரம் மட்டும்) தொகைக்கு இணையா\"",
+          "score": null,
+          "source_url": "https://cms.tn.gov.in/cms_migrated/document/GO/schedu_t_165_2026.pdf",
+          "passage_verified": false,
+          "used_by": [],
+          "relation": "allocates",
+          "source_name": "Central Government",
+          "target_name": "Tamil Nadu Literacy Mission Authority"
+        }
+      ],
+      "trace": [
+        {
+          "step": 1,
+          "tool": "search_corpus",
+          "status": "ok",
+          "args": {
+            "query": "What share of the New India Literacy Programme does the Tamil Nadu government fund, and what does the Centre fund?",
+            "limit": 8
+          },
+          "summary": "8 passages · top similarity 0.79 · 8 new",
+          "result_count": 8,
+          "duration_ms": 443,
+          "output": [
+            {
+              "evidence_id": "E1",
+              "document_title": "Tamil Nadu School Education Department — G.O. (Ms) No. 165, dated 09-10-2026 (Tamil scan)",
+              "page_num": 2,
+              "score": 0.7873,
+              "text": "4. பள்ளிசாரா மற்றும் வயது வந்தோர் கல்வி இயக்குநரின் கருத்துருவினை ஏற்று \"புதிய பாரத எழுத்தறிவுத் திட்டம் 2022-2027\" திட்டத்தினை 2026-2027ஆம்"
+            },
+            {
+              "evidence_id": "E2",
+              "document_title": "Tamil Nadu School Education Department — G.O. (Ms) No. 165, dated 09-10-2026 (Tamil scan)",
+              "page_num": 1,
+              "score": 0.784,
+              "text": "வழங்கி ஆணையிடப்பட்டது. 2. மேலே இரண்டாவதாகப் படிக்கப்பட்ட அரசாணையில், \"புதிய பாரத எழுத்தறிவுத் திட்டம் 2022-2027\" திட்டத்தினை 2026-2027ஆம் நி"
+            },
+            {
+              "evidence_id": "E3",
+              "document_title": "Tamil Nadu School Education Department — G.O. (Ms) No. 165, dated 09-10-2026 (Tamil scan)",
+              "page_num": 2,
+              "score": 0.7657,
+              "text": "2 3. மேலே மூன்றாவதாகப் படிக்கப்பட்ட பள்ளிசாரா மற்றும் வயது வந்தோர் கல்வி இயக்குநரின் கடிதத்தில், மத்திய அரசின் 02.09.2026-ஆம் நாளிட்ட கடித எ"
+            },
+            {
+              "evidence_id": "E4",
+              "document_title": "Tamil Nadu School Education Department — G.O. (Ms) No. 165, dated 09-10-2026 (Tamil scan)",
+              "page_num": 1,
+              "score": 0.7548,
+              "text": "தமிழ் நாடு அரசு வாங்மையே வெல்லும் சுருக்கம் பள்ளிக் கல்வி - பள்ளிசாரா மற்றும் வயது வந்தோர் கல்வி இயக்ககம் - வயது வந்தோருக்கான \"புதிய பாரத எழ"
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "tool": "graph_lookup",
+          "status": "ok",
+          "args": {
+            "query": "What share of the New India Literacy Programme does the Tamil Nadu government fund, and what does the Centre fund?"
+          },
+          "summary": "5 matching entities (4122-NEW INDIA LITERACY PROGRAMME (NILP), New India Literacy Programme, New India Literacy Programme 2022-2027) · 4 relationships · 4 new passages",
+          "result_count": 4,
+          "duration_ms": 35,
+          "output": {
+            "nodes": [
+              {
+                "label": "4122-NEW INDIA LITERACY PROGRAMME (NILP)",
+                "type": "law",
+                "mentions": 1,
+                "documents": 1
+              },
+              {
+                "label": "New India Literacy Programme",
+                "type": "scheme",
+                "mentions": 1,
+                "documents": 1
+              },
+              {
+                "label": "New India Literacy Programme 2022-2027",
+                "type": "scheme",
+                "mentions": 1,
+                "documents": 1
+              },
+              {
+                "label": "Tamil Nadu Literacy Mission Authority",
+                "type": "institution",
+                "mentions": 2,
+                "documents": 1
+              },
+              {
+                "label": "New Bharat Literacy Programme 2022-2027",
+                "type": "scheme",
+                "mentions": 1,
+                "documents": 1
+              }
+            ],
+            "new_evidence": [
+              "E9",
+              "E10",
+              "E11",
+              "E12"
+            ]
+          }
+        },
+        {
+          "step": 3,
+          "tool": "plan",
+          "status": "ok",
+          "args": {
+            "round": 1
+          },
+          "summary": "The evidence already contains the funding shares and specific amounts for both the Centre and Tamil Nadu state. → no further tool calls",
+          "result_count": 0,
+          "duration_ms": 1336,
+          "output": {
+            "tool_calls": [],
+            "relevant_ids": [
+              "E1",
+              "E2",
+              "E3",
+              "E7",
+              "E9"
+            ],
+            "ready_to_answer": true,
+            "cached": false
+          }
+        },
+        {
+          "step": 4,
+          "tool": "synthesis",
+          "status": "ok",
+          "args": {
+            "evidence_items": 12
+          },
+          "summary": "Supported by the corpus · 4 cited statements · 2 verbatim quotes",
+          "result_count": 4,
+          "duration_ms": 1573,
+          "output": {
+            "verdict": "supported",
+            "statements": 4,
+            "dropped_without_citation": 0,
+            "cached": false
+          }
+        },
+        {
+          "step": 5,
+          "tool": "prism_verify",
+          "status": "ok",
+          "args": {
+            "statements": 4
+          },
+          "summary": "4 statements checked by sarvam-prism · support 0.87–0.97",
+          "result_count": 4,
+          "duration_ms": 717,
+          "output": [
+            {
+              "statement": 1,
+              "support_probability": 0.8736
+            },
+            {
+              "statement": 2,
+              "support_probability": 0.9712
+            },
+            {
+              "statement": 3,
+              "support_probability": 0.9694
+            },
+            {
+              "statement": 4,
+              "support_probability": 0.9687
+            }
+          ]
+        }
+      ],
+      "missing": null,
+      "status": "proposed",
+      "models": {
+        "planner": "sarvam-105b",
+        "writer": "sarvam-105b",
+        "verifier": "sarvam-prism",
+        "embeddings": "embeddinggemma-2"
+      },
+      "cached": false,
+      "total_ms": 5100,
+      "created_at": "2026-12-27T13:16:08.778159+00:00"
+    },
+    {
+      "id": "02b864b8-a203-4a5d-a4d0-104ec2e768f2",
+      "question": "What is the current RBI repo rate?",
+      "verdict": "insufficient_evidence",
+      "verdict_label": "Insufficient evidence in the corpus",
+      "answer": "The provided evidence does not contain the current RBI repo rate.",
+      "statements": [],
+      "evidence": [
+        {
+          "id": "E1",
+          "number": 1,
+          "kind": "passage",
+          "document_id": "17792069-a39c-4446-a568-83b535f72bdd",
+          "document_title": "G20 New Delhi Leaders' Declaration (9-10 September 2023)",
+          "page_num": 7,
+          "language_code": "en-IN",
+          "text": "G20 भारत 2023 INDIA\n\nवसुधैव कुटुम्बकम्\nONE EARTH • ONE FAMILY • ONE FUTURE\n\nBodies (SSBs) and certain jurisdictions to examine what lessons can be learned from this recent banking turbulence and encourage them to advance their ongoing work. We will use macroprudential policies, where required, to safeguard against downside risks. Central banks remain strongly committed to achieving price stability in line with their respective mandates. They will ensure that inflation expectations remain well anchored and will clearly communicate policy stances to help limit negative cross-country spillovers. Central bank independence is crucial to maintaining policy credibility. We will prioritise temporary and targeted fiscal measures to protect the poor and the most vulnerable, while maintaining medium-term fiscal sustainability. Ensuring the overall coherence of the monetary and fiscal stances remains important. We recognise the importance of supply-side policies, especially policies that increase labour supply and enhance productivity to boost growth and alleviate price pressures. We reaffirm the April 2021 exchange rate commitment made by our Finance Ministers and Central Bank Governors.",
+          "score": 0.6723,
+          "source_url": "https://www.mea.gov.in/images/pdf/G20-New-Delhi-Leaders-Declaration.pdf",
+          "passage_verified": null,
+          "used_by": [],
+          "chunk_index": 56
+        },
+        {
+          "id": "E2",
+          "number": 2,
+          "kind": "passage",
+          "document_id": "529fcd31-893b-47e2-b1bf-72fd25943f16",
+          "document_title": "Budget at a Glance 2026-27",
+          "page_num": 1,
+          "language_code": "hi-IN",
+          "text": "2. Fiscal Deficit (FD) is the difference between\ntotal expenditure and total receipts (excluding Debt\nCapital Receipts). FD is reflective of the total\nborrowing requirement of Government. Revenue\nDeficit refers to the excess of revenue expenditure\nover revenue receipts. Effective Revenue Deficit is\nthe difference between Revenue Deficit and Grants-\nin-Aid for Creation of Capital Assets. Primary\nDeficit is measured as Fiscal Deficit less interest\npayments. Effective Capital Expenditure (Eff-\nCapex) refers to the sum of Capital Expenditure and\nGrants-in-Aid for Creation of Capital Assets.\n\n3. The receipts and expenditure depicted in this document are net of receipts and recoveries as explained in the reconciliation statements provided in the Receipt Budget (Annex-3) and Expenditure Profile Document (Statement No. 17).\n\n4. In Revised Estimates (RE) 2025-26, the total\nexpenditure is estimated at ₹49,64,842 crore.\nAgainst this, total expenditure in the Actuals for FY\n2024-25 was ₹46,52,867 crore. The total capital\nexpenditure is estimated at ₹10,95,755 crore in RE\n2025-26 as against ₹10,51,953 crore in the actuals\nof FY 2024-25.",
+          "score": 0.6678,
+          "source_url": "https://www.indiabudget.gov.in/doc/budget_at_glance/bag1.pdf",
+          "passage_verified": null,
+          "used_by": [],
+          "chunk_index": 2
+        },
+        {
+          "id": "E3",
+          "number": 3,
+          "kind": "passage",
+          "document_id": "fee51baf-218b-4e80-8072-8325b18e6956",
+          "document_title": "Key Features of Budget 2026-2027",
+          "page_num": 3,
+          "language_code": "en-IN",
+          "text": "The central goal of a 7% growth rate is supported by measures that address energy security, domestic manufacturing, import dependencies, structural reforms, fiscal and monetary stability, public investment, and citizen benefits. This holistic approach is essential for achieving long-term economic success.",
+          "score": 0.6972,
+          "source_url": "https://www.indiabudget.gov.in/doc/bh1.pdf",
+          "passage_verified": null,
+          "used_by": [],
+          "chunk_index": 5
+        },
+        {
+          "id": "E4",
+          "number": 4,
+          "kind": "passage",
+          "document_id": "529fcd31-893b-47e2-b1bf-72fd25943f16",
+          "document_title": "Budget at a Glance 2026-27",
+          "page_num": 3,
+          "language_code": "hi-IN",
+          "text": "2024-2025 वास्तविक Actuals\n2025-2026 बजट अनुमान Budget Estimates\n2025-2026 संशोधित अनुमान Revised Estimates\n2026-2027 बजट अनुमान Budget Estimates\n1. राजस्व प्राप्तियां\n1. Revenue Receipts\n3036619\n3420409\n3342323\n3533150\n2. कर राजस्व (केंद्र को निवल) ¹\n2. Tax Revenue (Net to Centre) ¹\n2500039\n2837409\n2674661\n2866922\n3. कर भिन्न राजस्व\n3. Non Tax Revenue\n536580\n583000\n667662\n666228\n4. पूंजीगत प्राप्तियां\n4. Capital Receipts\n1616249\n1644936\n1622519\n1814165\n5. ऋणों की वसूली\n5. Recovery of Loans\n24617\n29000\n30190\n38397\n6. अन्य प्राप्तियां\n6. Other Receipts\n17202\n47000\n33837\n80000\n7. उधार और अन्य देयताएं ²\n7. Borrowings and Other Liabilities ²\n1574431\n1568936\n1558492\n1695768\n8. कुल प्राप्तियां (1+4)\n8. Total Receipts (1+4)\n4652867\n5065345\n4964842\n5347315\n9. कुल व्यय (10+13)\n9. Total Expenditure (10+13)\n4652867\n5065345\n4964842\n5347315\n10. राजस्व लेखा पर जिसमें से\n10. On Revenue Account of which\n3600914\n3944255\n3869087\n4125494\n11. ब्याज भुगतान\n11. Interest Payments\n1115575\n1276338\n1274338\n1403972\n12. पूंजीगत आस्तियों के सृजन हेतु सहायता अनुदान\n12. Grants in Aid for creation of Capital Assets\n272656\n427192\n308151\n492702\n13. पूंजीगत लेखा पर\n13. On Capital Account\n1051953\n1121090\n1095755\n1221821\n14. प्रभावी पूंजीगत व्यय (12+13)\n14. Effective Capital Expenditure (12+13)\n1324609\n1548282\n1403906\n1714523\n15. राजस्व घाटा (10-1)\n15. Revenue Deficit (10-1)\n564296 (1.7)\n523846 (1.5)\n526764 (1.5)\n",
+          "score": 0.6842,
+          "source_url": "https://www.indiabudget.gov.in/doc/budget_at_glance/bag1.pdf",
+          "passage_verified": null,
+          "used_by": [],
+          "chunk_index": 5
+        },
+        {
+          "id": "E5",
+          "number": 5,
+          "kind": "passage",
+          "document_id": "5282332f-85de-4d19-a39a-eb9419189fd2",
+          "document_title": "Tamil Nadu School Education Department — G.O. (Ms) No. 165, dated 09-10-2026 (Tamil scan)",
+          "page_num": 3,
+          "language_code": "ta-IN",
+          "text": "Single Nodal Agency - SPARSH Account details\n\n1\nCentral Scheme Code & Name\n4122-NEW INDIA LITERACY PROGRAMME (NILP)\n2\nState Scheme Code & Name\nTN296-Puthiya Bharatha Ezhutharivu Thittam 2022-27\n3\nName of the Single Nodal Agency (SNA)\nTamil Nadu Literacy Mission Authority\n4\nSingle Nodal Bank Account Details Name of the Bank/Branch\nRBI Account State Drawing Account\n5\nBank Account No\n01512701446\n6\nAccount Name\n04306TN296NILP",
+          "score": 0.6552,
+          "source_url": "https://cms.tn.gov.in/cms_migrated/document/GO/schedu_t_165_2026.pdf",
+          "passage_verified": null,
+          "used_by": [],
+          "chunk_index": 6
+        },
+        {
+          "id": "E6",
+          "number": 6,
+          "kind": "passage",
+          "document_id": "5c621655-1885-4afc-8c47-e5e0c11e99e0",
+          "document_title": "Odisha Finance Department — Revision of House Rent Allowance, Office Memorandum No. 6747 (English)",
+          "page_num": 1,
+          "language_code": "en-IN",
+          "text": "GOVERNMENT OF ODISHA\nFINANCE DEPARTMENT\n\nNO. 6747 /F,\nFIN-CS2-ALW-0013-2022\n\nDate 14/03/2024\n\nOFFICE MEMORANDUM\n\nSUB: Revision in the rate of House Rent Allowance.\n\nConsequent upon implementation of Odisha Revised Scales of Pay, 2017, the State Government have been pleased to revise the House Rent Allowance in respect of Government employees in the revised Scale of Pay i.e. ORSP Rules, 2017 in the following rate and manner:\n\nSl. No. Category Rate of H.R.A 1. Municipal Corporation of Bhubaneswar, Berhampur, Cuttack, Rourkela, Sambalpur. 16% of Basic Pay 2. District Headquarters/Municipalities of Balangir, Balasore, Baragarh, Bhadrak, Bhawanipatna, Barbil, Dhenkanal, Jharsuguda, Keonjhar, Baripada, Puri, Rayagada, Rajgangpur, Brajarajnagar, Paradeep, Jeypore, Jatni, Sunabeda. 12% of Basic Pay 3. District Headquarters/Municipalities of Angul, Talcher, Titilagarh, Jaleswar, Soro, Basudevpur, Choudwar, Deogarh, Paralakhemundi, Hinjilicut, Jagatsinghpur, Jajpur, Vyasanagar, Belpahar, Kendrapara, Pattamundai, Anandapur, Joda, Khordha, Koraput, Malkangiri, Rairangpur, Nayagarh, Nabarangpur, Umerkote, Phulbani, Gunupur, Sonepur, Birmitrapur, Sundargarh, Nuapada, Boudh. 8% of Basic Pay 4. In other areas 4% of Basic Pay",
+          "score": 0.6672,
+          "source_url": "https://finance.odisha.gov.in/sites/default/files/2024-03/6747_0.pdf",
+          "passage_verified": null,
+          "used_by": [],
+          "chunk_index": 0
+        },
+        {
+          "id": "E7",
+          "number": 7,
+          "kind": "passage",
+          "document_id": "fee51baf-218b-4e80-8072-8325b18e6956",
+          "document_title": "Key Features of Budget 2026-2027",
+          "page_num": 14,
+          "language_code": "en-IN",
+          "text": "The image features a circular icon with a green background. Within this green circle, there is a stylized illustration of a hand holding a money bag. The hand is depicted in a light skin tone and is positioned palm-up, supporting the money bag. The money bag is yellow and has a blue tie at the top, indicating that it is tied closed. On the front of the money bag, there is a symbol representing the Indian Rupee (₹), which is a currency symbol used in India.\nAbove the money bag, there are two upward-pointing arrows, which are black in color. These arrows are positioned to the left of the money bag and point upwards, suggesting an increase or growth. The arrows are simple in design, with straight lines and triangular arrowheads.\nThe overall design of the icon is clean and minimalistic, using a limited color palette of green, yellow, blue, black, and light skin tone. The use of the Indian Rupee symbol and the upward arrows likely indicates a theme related to financial growth, investment, or economic improvement in the context of India.\n### Analysis and Description\n1. **Circular Green Background**: The green circle serves as the backdrop for the entire icon, providing a cohesive and unified visual frame. Green is often associated with growth, prosperity, and financial success, which aligns with the theme of the icon.\n2. **Hand Holding Money Bag**: The hand is depicted in a light ski",
+          "score": 0.6503,
+          "source_url": "https://www.indiabudget.gov.in/doc/bh1.pdf",
+          "passage_verified": null,
+          "used_by": [],
+          "chunk_index": 78
+        },
+        {
+          "id": "E8",
+          "number": 8,
+          "kind": "passage",
+          "document_id": "529fcd31-893b-47e2-b1bf-72fd25943f16",
+          "document_title": "Budget at a Glance 2026-27",
+          "page_num": 3,
+          "language_code": "hi-IN",
+          "text": "1574431 (4.8)\n1568936 (4.4)\n1558492 (4.4)\n1695768 (4.3)\n18. प्राथमिक घाटा (17-11)\n18. Primary Deficit (17-11)\n458856 (1.4)\n292598 (0.8)\n284154 (0.8)\n291796 (0.7)\n\n1 केन्द्र द्वारा राज्यों को पिछले वर्षों के लिए देय निवल राशि होने के कारण सं.अं\n2025-26 में ₹9,084 करोड़ की कमी की गई है।\n2 इससे नगदी शेष में आहरण द्वारा कमी शामिल है।\nटिप्पणी :\n(i) एनएसओ द्वारा जारी सूचना के अधार पर वित्त वर्ष 2026-27 के लिए जीडीपी\nअनुमान ₹393,00,393 करोड़ है और इसमें वित्त वर्ष 2025-26 के लिए पूर्व अनुमान\n₹357,13,886 करोड़ की राशि में 10% की वृद्धि हुई है।\n(ii) इस दस्तावेज में पृथक -पृथक मदें पूर्णांकन के कारण जोड़ में शामिल की जा सकती।\n(iii) कोष्ठक में दिये गए आंकड़े जीडीपी के प्रतिशत के रूप में है।\n\nRE 2025-26 is adjusted by ₹9,084 crore on account of net amount receivable by Centre from the States for prior years.\n\n² Includes drawdown of Cash Balance.\n\nNotes:\n\n(i) The GDP for FY 2026-27 is estimated at ₹393,00,393 crore,\nwhich is 10% over the Advance Estimates for FY 2025-26 of\n₹357,13,886 crore released by NSO.\n\n(ii) Individual items in this document may not sum up to the totals\ndue to rounding off.\n\n(iii) Figures in parentheses are percentages of GDP.",
+          "score": 0.6734,
+          "source_url": "https://www.indiabudget.gov.in/doc/budget_at_glance/bag1.pdf",
+          "passage_verified": null,
+          "used_by": [],
+          "chunk_index": 6
+        },
+        {
+          "id": "E9",
+          "number": 9,
+          "kind": "relationship",
+          "document_id": "fee51baf-218b-4e80-8072-8325b18e6956",
+          "document_title": "Key Features of Budget 2026-2027",
+          "page_num": 3,
+          "language_code": "en-IN",
+          "text": "MODERATE INFLATION part of STABILITY: \"- **MODERATE INFLATION**\"",
+          "score": null,
+          "source_url": "https://www.indiabudget.gov.in/doc/bh1.pdf",
+          "passage_verified": true,
+          "used_by": [],
+          "relation": "part of",
+          "source_name": "MODERATE INFLATION",
+          "target_name": "STABILITY"
+        },
+        {
+          "id": "E10",
+          "number": 10,
+          "kind": "relationship",
+          "document_id": "fee51baf-218b-4e80-8072-8325b18e6956",
+          "document_title": "Key Features of Budget 2026-2027",
+          "page_num": 3,
+          "language_code": "en-IN",
+          "text": "High growth rate of around 7% sets Central Goal: \"- **High growth rate of around 7%**\"",
+          "score": null,
+          "source_url": "https://www.indiabudget.gov.in/doc/bh1.pdf",
+          "passage_verified": true,
+          "used_by": [],
+          "relation": "sets",
+          "source_name": "High growth rate of around 7%",
+          "target_name": "Central Goal"
+        },
+        {
+          "id": "E11",
+          "number": 11,
+          "kind": "passage",
+          "document_id": "fee51baf-218b-4e80-8072-8325b18e6956",
+          "document_title": "Key Features of Budget 2026-2027",
+          "page_num": 6,
+          "language_code": "en-IN",
+          "text": "The image depicts a robotic arm and a stack of coins. The robotic arm is positioned on the left side of the image, with its joints and segments clearly visible. It has a metallic appearance, with various shades of gray and blue. The arm is composed of multiple segments connected by joints, allowing for a range of motion. The base of the robotic arm is anchored to a flat surface, providing stability.\nTo the right of the robotic arm, there is a stack of coins. The coins are depicted in a bright yellow color, indicating they are likely gold coins. The stack consists of several coins, neatly piled on top of each other.\nThe robotic arm appears to be reaching towards the stack of coins, suggesting an interaction between the two elements in the image. The overall composition of the image suggests themes related to automation, finance, or technology.\n### Analysis:\n1. **Robotic Arm**:\n- **Structure**: The robotic arm has multiple segments connected by joints, which are typical features of robotic arms used in industrial settings.\n- **Color**: The arm is primarily gray and blue, which are common colors for metallic objects.\n- **Function**: The positioning of the arm suggests it is in the process of interacting with the stack of coins.\n2. **Stack of Coins**:\n- **Color**: The coins are yellow, indicating they are likely gold.\n- **Arrangement**: The coins are stacked neatly, which could sym",
+          "score": 0.6366,
+          "source_url": "https://www.indiabudget.gov.in/doc/bh1.pdf",
+          "passage_verified": null,
+          "used_by": [],
+          "chunk_index": 23
+        },
+        {
+          "id": "E12",
+          "number": 12,
+          "kind": "passage",
+          "document_id": "fee51baf-218b-4e80-8072-8325b18e6956",
+          "document_title": "Key Features of Budget 2026-2027",
+          "page_num": 13,
+          "language_code": "en-IN",
+          "text": "Classical architecture, characterized by the use of columns, pediments, and symmetrical designs, has been influential in the design of many public and governmental buildings. This style is often used to convey a sense of permanence, stability, and authority. The icon in the image, with its classical elements, likely represents an institution that embodies these qualities, such as a bank, courthouse, or government building.\n### Conclusion\nThe image is a black and white icon of a classical building with a triangular pediment, four columns, and a circular oculus. This design is indicative of classical architecture, often used for significant public or governmental buildings. The simplicity of the icon makes it easily recognizable and suitable for use in various contexts where such an institution is represented.\n\n❖ Setting up Infrastructure Risk Guarantee Fund to provide prudently calibrated partial credit guarantees to lenders.\n\n❖ Recycling of real estate assets of CPSEs through the setting up of dedicated REITs.\n\n❖ Establishment of new **Dedicated Freight Corridors** connecting Dankuni in the East, to Surat in the West.\n\n❖ Operationalising **20** new National Waterways connecting mineral rich areas, industrial centres and ports.\n\n❖ Setting up of ship repair ecosystem catering to inland waterways.",
+          "score": 0.6794,
+          "source_url": "https://www.indiabudget.gov.in/doc/bh1.pdf",
+          "passage_verified": null,
+          "used_by": [],
+          "chunk_index": 64
+        },
+        {
+          "id": "E13",
+          "number": 13,
+          "kind": "passage",
+          "document_id": "a52d87a2-2b3a-484d-af50-bb4886f90142",
+          "document_title": "Odisha Finance Department — Sanction of Dearness Relief (T.I) @ 3% for pensioners, Office Memorandum No. 30049/F (English scan)",
+          "page_num": 1,
+          "language_code": "en-IN",
+          "text": "GOVERNMENT OF ODISHA\nFINANCE DEPARTMENT\n***\nNo. FIN-CS3-PEN-0002-2020/ 30049/F, Date: 18.11.2026\n\nOFFICE MEMORANDUM\n\nSub:- Sanction of Dearness Relief (T.I) @ 3% enhancing the existing rate from 60% to 63% in favour of the State Government pensioners/ family pensioners with effect from 01.07.2026.\n\nGovernment of India have released Dearness Relief to the Central\nGovernment pensioners/ family pensioners increasing @ 3% over the existing\nrate of 60% to 63% of the basic pension with effect from 01.07.2026 vide\nGovernment of India, Ministry of Personnel, Public Grievances & Pensions,\nDepartment of Pension & Pensioners' Welfare OM dated 04.11.2026.\n\n2. In the meantime, Dearness Allowance @ 3% has been sanctioned in favour of\nthe State Government employees enhancing Dearness Allowance from 60% to\n63% with effect from 01.07.2026 vide Finance Department Office Memorandum\nNo. 30007/F, dated 18.11.2026.\n\n3. After careful consideration of the matter, State Government have been pleased to decide that Dearness Relief (T.I) shall be paid to the State Government pensioners/ family pensioners at an increased rate of 3% on the revised basic pension/ family pension and provisional pension enhancing from 60% to 63% with effect from 01.07.2026.",
+          "score": 0.6658,
+          "source_url": "https://finance.odisha.gov.in/sites/default/files/2026-11/TI%20from%20July%202026_0.pdf",
+          "passage_verified": null,
+          "used_by": [],
+          "chunk_index": 0
+        },
+        {
+          "id": "E14",
+          "number": 14,
+          "kind": "passage",
+          "document_id": "fee51baf-218b-4e80-8072-8325b18e6956",
+          "document_title": "Key Features of Budget 2026-2027",
+          "page_num": 3,
+          "language_code": "en-IN",
+          "text": "The image is an infographic that outlines the goals and key components of a strategic plan aimed at achieving high economic growth. The infographic is divided into several sections, each representing a different aspect of the plan.\n### AIM\n- **Transform aspiration into achievement**\n- **Potential into performance**\n### Key Components\n1. **STABILITY**\n- **FISCAL DISCIPLINE**\n- **SUSTAINED GROWTH**\n- **MODERATE INFLATION**\n2. **Central Goal**\n- **High growth rate of around 7%**\n3. **Supporting Elements**\n- **Energy security**\n- **Domestic manufacturing capacity**\n- **Reduced critical import dependencies**\n- **Far reaching structural reforms**\n- **Fiscal prudence**\n- **Monetary stability**\n- **Strong thrust on public investment**\n- **Citizens benefit from government actions**\n### Analysis\nThe infographic presents a comprehensive strategy aimed at achieving a high growth rate of around 7%. The central goal is supported by several key components, each contributing to the overall objective.\n1. **STABILITY**: This section emphasizes the importance of maintaining stability through fiscal discipline, sustained growth, and moderate inflation. Fiscal discipline ensures that government spending is managed responsibly, avoiding excessive deficits. Sustained growth implies continuous economic expansion, while moderate inflation indicates a controlled increase in prices, which is generally co",
+          "score": 0.6729,
+          "source_url": "https://www.indiabudget.gov.in/doc/bh1.pdf",
+          "passage_verified": null,
+          "used_by": [],
+          "chunk_index": 3
+        },
+        {
+          "id": "E15",
+          "number": 15,
+          "kind": "passage",
+          "document_id": "fee51baf-218b-4e80-8072-8325b18e6956",
+          "document_title": "Key Features of Budget 2026-2027",
+          "page_num": 8,
+          "language_code": "en-IN",
+          "text": "The image depicts three individuals sitting at a table, engaged in a conversation. Each person is represented by a simple, colorful figure. Above each person, there is a speech bubble, indicating that they are speaking. The figures are stylized and lack detailed facial features. The background is plain, focusing attention on the interaction between the characters.\n\nProfessional Support\n\nGovernment to facilitate Professional Institutions to develop ‘Corporate Mitras’ especially in Tier-II and Tier-III towns, to help MSMEs meet compliance requirements at affordable costs.\n\nLiquidity Support\nthrough TReDS\n\n• Mandate TReDS as the transaction settlement platform for all purchases from MSMEs by CPSEs, serving as a benchmark for other corporates.\n\n• Introduce a credit guarantee support mechanism through CGTMSE for invoice discounting on the TReDS platform.\n\n- Linking GeM with TReDS to encourage cheaper and quicker financing.\n\n• TReDS receivables as asset-backed securities, to develop a secondary market and enhance liquidity and settlement of transactions.\n\nTax Proposal - Removal of the current value cap of ₹10 lakh per consignment on courier exports.\n\nPage 6",
+          "score": 0.6602,
+          "source_url": "https://www.indiabudget.gov.in/doc/bh1.pdf",
+          "passage_verified": null,
+          "used_by": [],
+          "chunk_index": 38
+        },
+        {
+          "id": "E16",
+          "number": 16,
+          "kind": "passage",
+          "document_id": "5c621655-1885-4afc-8c47-e5e0c11e99e0",
+          "document_title": "Odisha Finance Department — Revision of House Rent Allowance, Office Memorandum No. 6747 (English)",
+          "page_num": 3,
+          "language_code": "en-IN",
+          "text": "Memo No. 6750 /F,\n\nDate 14/03/2024\n\nCopy forwarded to Portal-in-Charge, FID, Finance Department with a request to upload this Office Memorandum in the Website of Finance Department at www.finance.odisha.gov.in for general information.\n\nM8L/14.3.24\n\nUnder Secretary to Government\n\nPage 3 of 4",
+          "score": 0.6333,
+          "source_url": "https://finance.odisha.gov.in/sites/default/files/2024-03/6747_0.pdf",
+          "passage_verified": null,
+          "used_by": [],
+          "chunk_index": 7
+        },
+        {
+          "id": "E17",
+          "number": 17,
+          "kind": "passage",
+          "document_id": "5c621655-1885-4afc-8c47-e5e0c11e99e0",
+          "document_title": "Odisha Finance Department — Revision of House Rent Allowance, Office Memorandum No. 6747 (English)",
+          "page_num": 4,
+          "language_code": "en-IN",
+          "text": "Sl No Description of the particulars Remarks (1) (2) (3) 1 Whether Government accommodation has been provided to the self/spouse during the period at place of posting Yes/No 2 Staying in house owned by me/wife/son/children/father/mother/husband within a radius of 8 KM from Headquarter Yes/No 3 Staying in house owned by me/wife/son/children/father/mother/husband within the limits of the Urban Local Body (Municipal Corporation, Municipality, Notified Area Council) of Headquarter Yes/No 4 Staying in a hired accommodation within a radius of 8 KM from Headquarter Yes/No 5 Staying in a hired accommodation within the limits of the Urban Local Body (Municipal Corporation, Municipality, Notified Area Council) of Headquarter Yes/No 6 Allowed to retain the Government accommodation at my old place of posting to retain my family on payment of normal rent/penal rent for the period from ………… to ………… Yes/No @ 7 My spouse is a State Government / Central Government or Reserve Bank of India, Nationalized Bank or Regional Rural Banks, Co-operatives Organization of State Government, autonomous body, local body, Public Sector Enterprises, Government Societies, undertakings, companies etc. Name, Employer details & place of posting: Yes/No * 8 Whether widow/widower/unmarried Yes/No 9 My spouse is posted in the same Headquarter Yes/No 10 My spouse is in receipt of House Rent Allowance Yes/No",
+          "score": 0.6313,
+          "source_url": "https://finance.odisha.gov.in/sites/default/files/2024-03/6747_0.pdf",
+          "passage_verified": null,
+          "used_by": [],
+          "chunk_index": 9
+        }
+      ],
+      "trace": [
+        {
+          "step": 1,
+          "tool": "search_corpus",
+          "status": "ok",
+          "args": {
+            "query": "What is the current RBI repo rate?",
+            "limit": 8
+          },
+          "summary": "8 passages · top similarity 0.67 · 8 new",
+          "result_count": 8,
+          "duration_ms": 430,
+          "output": [
+            {
+              "evidence_id": "E1",
+              "document_title": "G20 New Delhi Leaders' Declaration (9-10 September 2023)",
+              "page_num": 7,
+              "score": 0.6723,
+              "text": "G20 भारत 2023 INDIA वसुधैव कुटुम्बकम् ONE EARTH • ONE FAMILY • ONE FUTURE Bodies (SSBs) and certain jurisdictions to examine what lessons ca"
+            },
+            {
+              "evidence_id": "E2",
+              "document_title": "Budget at a Glance 2026-27",
+              "page_num": 1,
+              "score": 0.6649,
+              "text": "2. Fiscal Deficit (FD) is the difference between total expenditure and total receipts (excluding Debt Capital Receipts). FD is reflective of"
+            },
+            {
+              "evidence_id": "E3",
+              "document_title": "Key Features of Budget 2026-2027",
+              "page_num": 3,
+              "score": 0.6628,
+              "text": "The central goal of a 7% growth rate is supported by measures that address energy security, domestic manufacturing, import dependencies, str"
+            },
+            {
+              "evidence_id": "E4",
+              "document_title": "Budget at a Glance 2026-27",
+              "page_num": 3,
+              "score": 0.6611,
+              "text": "2024-2025 वास्तविक Actuals 2025-2026 बजट अनुमान Budget Estimates 2025-2026 संशोधित अनुमान Revised Estimates 2026-2027 बजट अनुमान Budget Esti"
+            }
+          ]
+        },
+        {
+          "step": 2,
+          "tool": "graph_lookup",
+          "status": "ok",
+          "args": {
+            "query": "What is the current RBI repo rate?"
+          },
+          "summary": "5 matching entities (Directorate of Information and Public Relations, High growth rate of around 7%, Local Fund Audit Directorate) · 2 relationships · 2 new passages",
+          "result_count": 2,
+          "duration_ms": 34,
+          "output": {
+            "nodes": [
+              {
+                "label": "Directorate of Information and Public Relations",
+                "type": "institution",
+                "mentions": 1,
+                "documents": 1
+              },
+              {
+                "label": "High growth rate of around 7%",
+                "type": "metric",
+                "mentions": 1,
+                "documents": 1
+              },
+              {
+                "label": "Local Fund Audit Directorate",
+                "type": "institution",
+                "mentions": 1,
+                "documents": 1
+              },
+              {
+                "label": "MODERATE INFLATION",
+                "type": "concept",
+                "mentions": 1,
+                "documents": 1
+              },
+              {
+                "label": "Non-formal and Adult Education Directorate",
+                "type": "institution",
+                "mentions": 1,
+                "documents": 1
+              }
+            ],
+            "new_evidence": [
+              "E9",
+              "E10"
+            ]
+          }
+        },
+        {
+          "step": 3,
+          "tool": "plan",
+          "status": "ok",
+          "args": {
+            "round": 1
+          },
+          "summary": "The collected evidence does not contain the current RBI repo rate. → search_corpus({\"query\": \"RBI repo rate\", \"limit\": 6}), search_corpus({\"query\": \"repo rate 2026\", \"limit\": 6})",
+          "result_count": 2,
+          "duration_ms": 888,
+          "output": {
+            "tool_calls": [
+              {
+                "tool": "search_corpus",
+                "args": {
+                  "query": "RBI repo rate",
+                  "limit": 6
+                }
+              },
+              {
+                "tool": "search_corpus",
+                "args": {
+                  "query": "repo rate 2026",
+                  "limit": 6
+                }
+              }
+            ],
+            "relevant_ids": [
+              "E1",
+              "E2",
+              "E3",
+              "E4",
+              "E5",
+              "E6",
+              "E7",
+              "E8",
+              "E9",
+              "E10"
+            ],
+            "ready_to_answer": false,
+            "cached": false
+          }
+        },
+        {
+          "step": 4,
+          "tool": "search_corpus",
+          "status": "ok",
+          "args": {
+            "query": "RBI repo rate",
+            "limit": 6
+          },
+          "summary": "6 passages · top similarity 0.66 · 1 new",
+          "result_count": 6,
+          "duration_ms": 389,
+          "output": [
+            {
+              "evidence_id": "E3",
+              "document_title": "Key Features of Budget 2026-2027",
+              "page_num": 3,
+              "score": 0.659,
+              "text": "The central goal of a 7% growth rate is supported by measures that address energy security, domestic manufacturing, import dependencies, str"
+            },
+            {
+              "evidence_id": "E4",
+              "document_title": "Budget at a Glance 2026-27",
+              "page_num": 3,
+              "score": 0.6458,
+              "text": "2024-2025 वास्तविक Actuals 2025-2026 बजट अनुमान Budget Estimates 2025-2026 संशोधित अनुमान Revised Estimates 2026-2027 बजट अनुमान Budget Esti"
+            },
+            {
+              "evidence_id": "E6",
+              "document_title": "Odisha Finance Department — Revision of House Rent Allowance, Office Memorandum No. 6747 (English)",
+              "page_num": 1,
+              "score": 0.6449,
+              "text": "GOVERNMENT OF ODISHA FINANCE DEPARTMENT NO. 6747 /F, FIN-CS2-ALW-0013-2022 Date 14/03/2024 OFFICE MEMORANDUM SUB: Revision in the rate of Ho"
+            },
+            {
+              "evidence_id": "E2",
+              "document_title": "Budget at a Glance 2026-27",
+              "page_num": 1,
+              "score": 0.6412,
+              "text": "2. Fiscal Deficit (FD) is the difference between total expenditure and total receipts (excluding Debt Capital Receipts). FD is reflective of"
+            }
+          ]
+        },
+        {
+          "step": 5,
+          "tool": "search_corpus",
+          "status": "ok",
+          "args": {
+            "query": "repo rate 2026",
+            "limit": 6
+          },
+          "summary": "6 passages · top similarity 0.69 · 4 new",
+          "result_count": 6,
+          "duration_ms": 421,
+          "output": [
+            {
+              "evidence_id": "E3",
+              "document_title": "Key Features of Budget 2026-2027",
+              "page_num": 3,
+              "score": 0.6914,
+              "text": "The central goal of a 7% growth rate is supported by measures that address energy security, domestic manufacturing, import dependencies, str"
+            },
+            {
+              "evidence_id": "E12",
+              "document_title": "Key Features of Budget 2026-2027",
+              "page_num": 13,
+              "score": 0.6794,
+              "text": "Classical architecture, characterized by the use of columns, pediments, and symmetrical designs, has been influential in the design of many "
+            },
+            {
+              "evidence_id": "E4",
+              "document_title": "Budget at a Glance 2026-27",
+              "page_num": 3,
+              "score": 0.669,
+              "text": "2024-2025 वास्तविक Actuals 2025-2026 बजट अनुमान Budget Estimates 2025-2026 संशोधित अनुमान Revised Estimates 2026-2027 बजट अनुमान Budget Esti"
+            },
+            {
+              "evidence_id": "E13",
+              "document_title": "Odisha Finance Department — Sanction of Dearness Relief (T.I) @ 3% for pensioners, Office Memorandum No. 30049/F (English scan)",
+              "page_num": 1,
+              "score": 0.6658,
+              "text": "GOVERNMENT OF ODISHA FINANCE DEPARTMENT *** No. FIN-CS3-PEN-0002-2020/ 30049/F, Date: 18.11.2026 OFFICE MEMORANDUM Sub:- Sanction of Dearnes"
+            }
+          ]
+        },
+        {
+          "step": 6,
+          "tool": "plan",
+          "status": "ok",
+          "args": {
+            "round": 2
+          },
+          "summary": "The existing evidence mentions monetary stability but does not contain the specific current RBI repo rate figure. → search_corpus({\"query\": \"RBI repo rate 2026\", \"limit\": 6}), search_corpus({\"query\": \"repo rate 6.5\", \"limit\": 6})",
+          "result_count": 2,
+          "duration_ms": 622,
+          "output": {
+            "tool_calls": [
+              {
+                "tool": "search_corpus",
+                "args": {
+                  "query": "RBI repo rate 2026",
+                  "limit": 6
+                }
+              },
+              {
+                "tool": "search_corpus",
+                "args": {
+                  "query": "repo rate 6.5",
+                  "limit": 6
+                }
+              }
+            ],
+            "relevant_ids": [
+              "E1",
+              "E3",
+              "E14"
+            ],
+            "ready_to_answer": false,
+            "cached": false
+          }
+        },
+        {
+          "step": 7,
+          "tool": "search_corpus",
+          "status": "ok",
+          "args": {
+            "query": "RBI repo rate 2026",
+            "limit": 6
+          },
+          "summary": "6 passages · top similarity 0.70 · 0 new",
+          "result_count": 6,
+          "duration_ms": 286,
+          "output": [
+            {
+              "evidence_id": "E3",
+              "document_title": "Key Features of Budget 2026-2027",
+              "page_num": 3,
+              "score": 0.6972,
+              "text": "The central goal of a 7% growth rate is supported by measures that address energy security, domestic manufacturing, import dependencies, str"
+            },
+            {
+              "evidence_id": "E4",
+              "document_title": "Budget at a Glance 2026-27",
+              "page_num": 3,
+              "score": 0.6842,
+              "text": "2024-2025 वास्तविक Actuals 2025-2026 बजट अनुमान Budget Estimates 2025-2026 संशोधित अनुमान Revised Estimates 2026-2027 बजट अनुमान Budget Esti"
+            },
+            {
+              "evidence_id": "E12",
+              "document_title": "Key Features of Budget 2026-2027",
+              "page_num": 13,
+              "score": 0.6757,
+              "text": "Classical architecture, characterized by the use of columns, pediments, and symmetrical designs, has been influential in the design of many "
+            },
+            {
+              "evidence_id": "E8",
+              "document_title": "Budget at a Glance 2026-27",
+              "page_num": 3,
+              "score": 0.6734,
+              "text": "1574431 (4.8) 1568936 (4.4) 1558492 (4.4) 1695768 (4.3) 18. प्राथमिक घाटा (17-11) 18. Primary Deficit (17-11) 458856 (1.4) 292598 (0.8) 2841"
+            }
+          ]
+        },
+        {
+          "step": 8,
+          "tool": "search_corpus",
+          "status": "ok",
+          "args": {
+            "query": "repo rate 6.5",
+            "limit": 6
+          },
+          "summary": "6 passages · top similarity 0.67 · 2 new",
+          "result_count": 6,
+          "duration_ms": 1662,
+          "output": [
+            {
+              "evidence_id": "E6",
+              "document_title": "Odisha Finance Department — Revision of House Rent Allowance, Office Memorandum No. 6747 (English)",
+              "page_num": 1,
+              "score": 0.6672,
+              "text": "GOVERNMENT OF ODISHA FINANCE DEPARTMENT NO. 6747 /F, FIN-CS2-ALW-0013-2022 Date 14/03/2024 OFFICE MEMORANDUM SUB: Revision in the rate of Ho"
+            },
+            {
+              "evidence_id": "E3",
+              "document_title": "Key Features of Budget 2026-2027",
+              "page_num": 3,
+              "score": 0.6406,
+              "text": "The central goal of a 7% growth rate is supported by measures that address energy security, domestic manufacturing, import dependencies, str"
+            },
+            {
+              "evidence_id": "E13",
+              "document_title": "Odisha Finance Department — Sanction of Dearness Relief (T.I) @ 3% for pensioners, Office Memorandum No. 30049/F (English scan)",
+              "page_num": 1,
+              "score": 0.6384,
+              "text": "GOVERNMENT OF ODISHA FINANCE DEPARTMENT *** No. FIN-CS3-PEN-0002-2020/ 30049/F, Date: 18.11.2026 OFFICE MEMORANDUM Sub:- Sanction of Dearnes"
+            },
+            {
+              "evidence_id": "E16",
+              "document_title": "Odisha Finance Department — Revision of House Rent Allowance, Office Memorandum No. 6747 (English)",
+              "page_num": 3,
+              "score": 0.6333,
+              "text": "Memo No. 6750 /F, Date 14/03/2024 Copy forwarded to Portal-in-Charge, FID, Finance Department with a request to upload this Office Memorandu"
+            }
+          ]
+        },
+        {
+          "step": 9,
+          "tool": "plan",
+          "status": "ok",
+          "args": {
+            "round": 3
+          },
+          "summary": "The collected evidence does not contain any specific mention of the current RBI repo rate. → no further tool calls",
+          "result_count": 0,
+          "duration_ms": 306,
+          "output": {
+            "tool_calls": [],
+            "relevant_ids": [],
+            "ready_to_answer": true,
+            "cached": false
+          }
+        },
+        {
+          "step": 10,
+          "tool": "synthesis",
+          "status": "ok",
+          "args": {
+            "evidence_items": 12
+          },
+          "summary": "Insufficient evidence in the corpus · 0 cited statements · 0 verbatim quotes",
+          "result_count": 0,
+          "duration_ms": 405,
+          "output": {
+            "verdict": "insufficient_evidence",
+            "statements": 0,
+            "dropped_without_citation": 0,
+            "cached": false
+          }
+        },
+        {
+          "step": 11,
+          "tool": "prism_verify",
+          "status": "skipped",
+          "args": {
+            "statements": 0
+          },
+          "summary": "No statements to verify",
+          "result_count": 0,
+          "duration_ms": 0,
+          "output": null
+        }
+      ],
+      "missing": "The exact current RBI repo rate value is not present in any of the evidence excerpts.",
+      "status": "proposed",
+      "models": {
+        "planner": "sarvam-105b",
+        "writer": "sarvam-105b",
+        "verifier": "sarvam-prism",
+        "embeddings": "embeddinggemma-2"
+      },
+      "cached": false,
+      "total_ms": 6262,
+      "created_at": "2026-12-27T13:15:33.903598+00:00"
     }
   ]
 }

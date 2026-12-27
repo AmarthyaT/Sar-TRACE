@@ -166,10 +166,94 @@ export type GraphEdge = {
   uncertainty: string | null;
 };
 
+export type GraphDocument = {
+  id: string;
+  title: string;
+  language_code: string | null;
+  has_official_en: boolean;
+};
+
 export type GraphResponse = {
   nodes: GraphNode[];
   edges: GraphEdge[];
   documents: number;
+  document_list?: GraphDocument[];
+  cross_document_nodes?: number;
+};
+
+export type AskCitation = {
+  evidence_id: string;
+  document_id: string;
+  document_title: string;
+  page_num: number;
+  language_code: string | null;
+};
+
+export type AskStatement = {
+  text: string;
+  evidence_ids: string[];
+  quote: string | null;
+  quote_verified: boolean;
+  quote_match?: "verbatim" | "near" | "none";
+  quote_similarity?: number | null;
+  support_probability: number | null;
+  citations: AskCitation[];
+};
+
+export type AskEvidence = {
+  id: string;
+  number: number;
+  kind: string;
+  document_id: string;
+  document_title: string;
+  page_num: number;
+  language_code: string | null;
+  text: string;
+  score: number | null;
+  source_url: string | null;
+  passage_verified: boolean | null;
+  used_by: number[];
+  relation?: string;
+  source_name?: string;
+  target_name?: string;
+  chunk_index?: number;
+};
+
+export type AskTraceStep = {
+  step: number;
+  tool: string;
+  status: string;
+  args: Record<string, unknown>;
+  summary: string;
+  result_count: number | null;
+  duration_ms: number;
+  output: unknown;
+};
+
+export type AskResponse = {
+  id: string;
+  question: string;
+  verdict: "supported" | "partial" | "insufficient_evidence" | string;
+  verdict_label: string;
+  answer: string;
+  statements: AskStatement[];
+  evidence: AskEvidence[];
+  trace: AskTraceStep[];
+  missing: string | null;
+  status: string;
+  models: Record<string, string>;
+  cached: boolean;
+  total_ms: number;
+  created_at: string;
+};
+
+export type AskRecentItem = {
+  id: string;
+  question: string;
+  verdict: string;
+  verdict_label: string;
+  answer: string;
+  created_at: string | null;
 };
 
 export class ApiError extends Error {
@@ -202,6 +286,21 @@ export async function apiGet<T>(path: string): Promise<T> {
   return (await res.json()) as T;
 }
 
+export function errorMessage(detail: unknown, fallback: string): string {
+  if (typeof detail === "string") return detail;
+  if (detail && typeof detail === "object" && "detail" in detail) {
+    const inner = (detail as { detail: unknown }).detail;
+    if (typeof inner === "string") return inner;
+    if (Array.isArray(inner)) {
+      const first = inner[0] as { msg?: string } | undefined;
+      return first?.msg ? `Invalid request: ${first.msg}` : JSON.stringify(inner);
+    }
+    if (inner && typeof inner === "object" && "message" in inner) return String((inner as { message: unknown }).message);
+    return JSON.stringify(inner);
+  }
+  return fallback;
+}
+
 export async function apiPost<T>(path: string, body?: unknown): Promise<T> {
   const res = await fetch(path, {
     method: "POST",
@@ -215,7 +314,14 @@ export async function apiPost<T>(path: string, body?: unknown): Promise<T> {
     } catch {
       detail = await res.text();
     }
-    throw new ApiError(`Request failed (${res.status})`, res.status, detail);
+    const fallback = `Request failed (${res.status})`;
+    let message = errorMessage(detail, fallback);
+    // FastAPI validation errors arrive as a list of {msg, loc}.
+    if (Array.isArray(detail)) {
+      const first = detail[0] as { msg?: string } | undefined;
+      message = first?.msg ? `Invalid request: ${first.msg}` : fallback;
+    }
+    throw new ApiError(message, res.status, detail);
   }
   return (await res.json()) as T;
 }

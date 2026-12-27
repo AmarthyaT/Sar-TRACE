@@ -3,7 +3,9 @@
 import { useState } from "react";
 import snapshot from "@/data/preview-snapshot.json";
 import {
+  AskResponse,
   Claim,
+  GraphDocument,
   GraphEdge,
   GraphNode,
   KnowledgeEntity,
@@ -49,6 +51,9 @@ type PreviewSnapshot = {
     nodes: GraphNode[];
     edges: GraphEdge[];
     documents: number;
+    document_list?: GraphDocument[];
+    cross_document_nodes?: number;
+    cross_document_in_sample?: number;
     total_nodes?: number;
     total_edges?: number;
   };
@@ -56,6 +61,7 @@ type PreviewSnapshot = {
     query: string;
     hits: { title?: string; page_num: number; chunk_index: number; score: number; text: string }[];
   }[];
+  ask_examples: AskResponse[];
 };
 
 const data = snapshot as unknown as PreviewSnapshot;
@@ -103,7 +109,7 @@ const STEPS = [
     title: "Ask",
     body: "A research agent answers with a visible tool trace and cited passages, shows its uncertainty, and says when the corpus has insufficient evidence.",
     tag: "Sarvam 105B · Prism",
-    status: "Next up",
+    status: "Working in the build",
   },
 ];
 
@@ -116,14 +122,14 @@ const LIVE_NOW = [
   "Semantic search over 768-dim EmbeddingGemma 2 chunk embeddings",
   "Claims, entities and relationships from Sarvam 105B, each with a verbatim passage check",
   "Sarvam Prism passage-support score for every claim",
-  "Cross-document graph explorer, translation cache, retry for failed processing and a full processing trace per document",
+  "Research agent: plans searches, reads pages, answers with cited quotes, shows every tool call in a trace, and reports “insufficient evidence” when the corpus cannot support an answer",
+  "Cross-document graph explorer that highlights entities shared across documents, plus translation cache, retry for failed processing and a full processing trace per document",
   "Per-visitor and global daily caps on every paid endpoint",
 ];
 
 const AT_LAUNCH = [
   "Public contributions and accounts, with a community review flow",
-  "The full app open to everyone: search, reading, translation and extraction across the whole corpus",
-  "Research agent: cited answers, visible tool trace, uncertainty, and “insufficient evidence” when passages do not support the question",
+  "The full app open to everyone: asking, search, reading, translation and extraction across the whole corpus",
   "Community corrections, revision history and human verification states",
   "Cross-document graph with human-approved entity resolution",
 ];
@@ -156,6 +162,7 @@ const OUTPUT_TABS = [
   ["relationships", `Relationships (${data.relationships.length})`],
   ["graph", "Graph"],
   ["search", "Search"],
+  ["ask", `Ask (${data.ask_examples.length})`],
 ] as const;
 
 type OutputTab = (typeof OUTPUT_TABS)[number][0];
@@ -262,11 +269,75 @@ function shortLabel(label: string, max = 21) {
   return label.length > max ? `${label.slice(0, max - 1)}…` : label;
 }
 
+const PREVIEW_VERDICTS: Record<string, { box: string; badge: string; icon: string }> = {
+  supported: {
+    box: "border-emerald-200 bg-emerald-50/70",
+    badge: "border-emerald-300 bg-emerald-100 text-emerald-900",
+    icon: "✓",
+  },
+  partial: {
+    box: "border-amber-200 bg-amber-50/70",
+    badge: "border-amber-300 bg-amber-100 text-amber-900",
+    icon: "◐",
+  },
+  insufficient_evidence: {
+    box: "border-stone-300 bg-white/80",
+    badge: "border-stone-300 bg-stone-100 text-stone-800",
+    icon: "∅",
+  },
+};
+
+function PreviewPrism({ value }: { value: number | null | undefined }) {
+  if (value === null || value === undefined) return null;
+  const pct = Math.max(0, Math.min(100, Math.round(value * 100)));
+  const tone = value >= 0.75 ? "bg-[var(--teal)]" : value >= 0.5 ? "bg-amber-500" : "bg-rose-500";
+  const text = value >= 0.75 ? "text-[var(--teal)]" : value >= 0.5 ? "text-amber-700" : "text-rose-700";
+  return (
+    <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[var(--muted)]">
+      Prism support
+      <span className="h-1.5 w-14 overflow-hidden rounded-full bg-[var(--line)]">
+        <span className={`block h-full rounded-full ${tone}`} style={{ width: `${pct}%` }} />
+      </span>
+      <span className={`mono ${text}`}>{value.toFixed(2)}</span>
+    </span>
+  );
+}
+
+function PreviewQuoteCheck({
+  match,
+  similarity,
+}: {
+  match: "verbatim" | "near" | "none";
+  similarity?: number | null;
+}) {
+  if (match === "verbatim") {
+    return (
+      <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-800">
+        ✓ Quote matched verbatim
+      </span>
+    );
+  }
+  if (match === "near") {
+    return (
+      <span className="rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-800">
+        ≈ Near match{similarity ? ` ${Math.round(similarity * 100)}%` : ""} — compare with the page
+      </span>
+    );
+  }
+  return (
+    <span className="rounded-full border border-rose-200 bg-rose-50 px-2 py-0.5 text-[10px] font-semibold text-rose-800">
+      ✕ Quote not found verbatim in the passage
+    </span>
+  );
+}
+
 export default function PreviewHome() {
   const [tab, setTab] = useState<OutputTab>("document");
   const [pageNum, setPageNum] = useState(1);
+  const [askIndex, setAskIndex] = useState(0);
 
   const activePage = data.pages.find((page) => page.page_num === pageNum) ?? data.pages[0];
+  const activeAsk = data.ask_examples[askIndex] ?? data.ask_examples[0];
   const graphPoints = ringLayout(data.graph.nodes, data.graph.edges);
   const graphPointMap = new Map(graphPoints.map((point) => [point.id, point]));
   const verifiedClaims = data.claims.filter((claim) => claim.passage_verified).length;
@@ -364,7 +435,7 @@ export default function PreviewHome() {
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">How it works</p>
         <h2 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">From a public PDF to cited knowledge</h2>
         <p className="mt-2 max-w-2xl text-sm text-[var(--muted)]">
-          One pipeline, with a Sarvam model at each step. Steps 1–5 run in the working build today; step 6 is next.
+          One pipeline, with a Sarvam model at each step. All six steps run in the working build today.
         </p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {STEPS.map((step) => (
@@ -400,7 +471,8 @@ export default function PreviewHome() {
           state government orders in Marathi and Tamil (including image-only scans), and a G20 declaration — processed end
           to end with Sarvam Document AI, EmbeddingGemma 2, Sarvam 105B and Sarvam Prism. The viewer below shows the Hindi
           Budget at a Glance; it is published officially in English too, so its official text is used and no machine
-          translation is needed. Snapshot captured {capturedOn}.
+          translation is needed. The Ask tab shows recorded answers from the research agent, including one where it reports
+          insufficient evidence. Snapshot captured {capturedOn}.
         </p>
 
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -677,8 +749,10 @@ export default function PreviewHome() {
                   {data.graph.total_nodes && data.graph.total_nodes > data.graph.nodes.length
                     ? ` (of ${data.graph.total_nodes} nodes and ${data.graph.total_edges ?? 0} relationships in total)`
                     : ""}
-                  . Nodes with the same name and type are grouped for display only — nothing is merged in the database. In
-                  the full app the graph is interactive: click a node to read its passages and every edge linked to its page.
+                  . Ringed nodes are mentioned in more than one document
+                  {data.graph.cross_document_nodes ? ` (${data.graph.cross_document_nodes} in total)` : ""} — the same name
+                  grouped for display only, never merged in the database. In the full app the graph is interactive, with a
+                  cross-document view, a document filter and click-through to every passage and edge source.
                 </p>
                 <div className="mt-3 overflow-hidden rounded-xl border border-[var(--line)] bg-[#fffdf8]">
                   <svg viewBox="0 0 960 610" className="block h-auto w-full" role="img" aria-label="Entity relationship graph">
@@ -707,7 +781,11 @@ export default function PreviewHome() {
                       <g key={point.id} transform={`translate(${point.x}, ${point.y})`}>
                         <title>
                           {point.label} · {point.type} · {point.mentions} mention{point.mentions === 1 ? "" : "s"}
+                          {point.documents.length > 1 ? ` · in ${point.documents.length} documents` : ""}
                         </title>
+                        {point.documents.length > 1 && (
+                          <circle r={point.radius + 3} fill="none" stroke="#bf4718" strokeWidth="1.3" />
+                        )}
                         <circle
                           r={point.radius}
                           fill={TYPE_COLORS[point.type] ?? TYPE_COLORS.other}
@@ -743,10 +821,13 @@ export default function PreviewHome() {
                     </span>
                   ))}
                 </div>
-                <p className="mt-2 text-[11px] text-[var(--muted)]">
-                  Labels mark nodes linked by a relationship or mentioned more than once; isolated mentions stay as dots (hover
-                  for the name).
-                </p>
+                <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-[var(--muted)]">
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="inline-block h-2.5 w-2.5 rounded-full border-[1.5px] border-[#bf4718]" />
+                    ring = mentioned in more than one document
+                  </span>
+                  <span>Labels mark nodes linked by a relationship or mentioned more than once; isolated mentions stay as dots.</span>
+                </div>
               </div>
             )}
 
@@ -787,6 +868,157 @@ export default function PreviewHome() {
                     </div>
                   ))}
                 </div>
+              </div>
+            )}
+
+            {tab === "ask" && activeAsk && (
+              <div>
+                <p className="text-xs leading-relaxed text-[var(--muted)]">
+                  Recorded answers from the research agent in the working build: Sarvam 105B plans searches, reads pages and
+                  writes the answer, and Sarvam Prism scores how well each quoted passage supports its statement. Pick a
+                  recorded question to see its answer, the quotes checked against the page, and the tool trace. Asking new
+                  questions is locked in this preview.
+                </p>
+
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {data.ask_examples.map((example, index) => {
+                    const style = PREVIEW_VERDICTS[example.verdict] ?? PREVIEW_VERDICTS.insufficient_evidence;
+                    const active = index === askIndex;
+                    return (
+                      <button
+                        key={example.id}
+                        type="button"
+                        onClick={() => setAskIndex(index)}
+                        className={`flex max-w-full items-start gap-2 rounded-xl border px-3 py-2 text-left text-xs font-medium transition ${
+                          active
+                            ? "border-[var(--accent)] bg-[var(--accent-soft)]/50 text-[var(--foreground)]"
+                            : "border-[var(--line)] bg-white/60 text-[var(--muted)] hover:border-[var(--accent)]"
+                        }`}
+                      >
+                        <span className={`mt-px shrink-0 font-bold ${active ? "text-[var(--accent)]" : ""}`}>{style.icon}</span>
+                        <span>{example.question}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {(() => {
+                  const verdict = PREVIEW_VERDICTS[activeAsk.verdict] ?? PREVIEW_VERDICTS.insufficient_evidence;
+                  const cited = activeAsk.evidence.filter((item) => item.used_by.length > 0).length;
+                  return (
+                    <div className="mt-4 space-y-4">
+                      <div className={`rounded-2xl border p-4 sm:p-5 ${verdict.box}`}>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold ${verdict.badge}`}>
+                            <span aria-hidden>{verdict.icon}</span>
+                            {activeAsk.verdict_label}
+                          </span>
+                          <span className="rounded-full border border-[var(--line)] bg-white/70 px-2.5 py-1 text-[11px] font-semibold text-[var(--muted)]">
+                            Proposed · not human-verified
+                          </span>
+                          <span className="rounded-full border border-[var(--line)] bg-white/70 px-2.5 py-1 text-[11px] font-semibold text-[var(--muted)]">
+                            Answered in {(activeAsk.total_ms / 1000).toFixed(1)} s · {activeAsk.trace.length} steps
+                          </span>
+                          <span className="mono ml-auto hidden text-[11px] text-[var(--muted)] sm:inline">
+                            {activeAsk.models.planner} · {activeAsk.models.verifier} · {activeAsk.models.embeddings}
+                          </span>
+                        </div>
+                        <p className="mt-2 text-sm font-semibold leading-relaxed">
+                          <span className="font-normal text-[var(--muted)]">Q: </span>
+                          {activeAsk.question}
+                        </p>
+                        <p className="mt-2 text-base font-semibold leading-relaxed sm:text-lg">{activeAsk.answer}</p>
+                        {activeAsk.missing && (
+                          <div className="mt-3 rounded-xl border border-amber-200/80 bg-white/70 p-3 text-[13px] leading-relaxed text-amber-900">
+                            <span className="font-semibold">What the corpus does not show: </span>
+                            {activeAsk.missing}
+                          </div>
+                        )}
+                      </div>
+
+                      {activeAsk.statements.length > 0 && (
+                        <div>
+                          <div className="text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">
+                            Statements with receipts ({activeAsk.statements.length})
+                          </div>
+                          <ol className="mt-2 space-y-2.5">
+                            {activeAsk.statements.map((statement, index) => {
+                              const match =
+                                statement.quote_match ?? (statement.quote_verified ? "verbatim" : "none");
+                              return (
+                                <li key={index} className="rounded-xl border border-[var(--line)] bg-white/70 p-4">
+                                  <div className="flex gap-3">
+                                    <span className="mono mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--foreground)] text-[11px] font-bold text-[#fffdf8]">
+                                      {index + 1}
+                                    </span>
+                                    <div className="min-w-0 flex-1">
+                                      <p className="text-sm font-semibold leading-relaxed">{statement.text}</p>
+                                      {statement.quote && (
+                                        <blockquote className="mt-2 rounded-r-lg border-l-2 border-[var(--accent)] bg-white/70 py-1.5 pl-3 pr-2 text-[13px] leading-relaxed text-[var(--muted)]">
+                                          “{statement.quote}”
+                                        </blockquote>
+                                      )}
+                                      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                                        <PreviewQuoteCheck match={match} similarity={statement.quote_similarity} />
+                                        <PreviewPrism value={statement.support_probability} />
+                                      </div>
+                                      <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                                        <span className="text-[10px] font-semibold uppercase tracking-wide text-[var(--muted)]">
+                                          Source
+                                        </span>
+                                        {statement.citations.map((citation) => (
+                                          <span
+                                            key={`${citation.evidence_id}-${citation.document_id}-${citation.page_num}`}
+                                            className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-[var(--line)] bg-white px-2.5 py-1 text-[11px] font-semibold text-[var(--foreground)]"
+                                          >
+                                            <span className="mono text-[10px] text-[var(--accent)]">
+                                              [{citation.evidence_id}]
+                                            </span>
+                                            <span className="truncate">{citation.document_title}</span>
+                                            <span className="shrink-0 text-[var(--muted)]">· page {citation.page_num}</span>
+                                          </span>
+                                        ))}
+                                      </div>
+                                    </div>
+                                  </div>
+                                </li>
+                              );
+                            })}
+                          </ol>
+                        </div>
+                      )}
+
+                      <p className="text-[11px] leading-relaxed text-[var(--muted)]">
+                        {activeAsk.evidence.length} evidence item{activeAsk.evidence.length === 1 ? "" : "s"} collected, {cited}{" "}
+                        cited in the answer. Prism scores how well the quoted passage supports a statement — a signal, never an
+                        automatic verdict.
+                      </p>
+
+                      <details className="rounded-xl border border-[var(--line)] bg-white/70 p-4">
+                        <summary className="cursor-pointer text-sm font-semibold text-[var(--foreground)]">
+                          Tool trace · {activeAsk.trace.length} steps · {activeAsk.total_ms} ms
+                        </summary>
+                        <ol className="mt-3 space-y-2.5">
+                          {activeAsk.trace.map((step) => (
+                            <li key={step.step} className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-xs leading-relaxed">
+                              <span className="mono text-[11px] font-bold text-[var(--muted)]">{step.step}.</span>
+                              <span className="mono rounded-md border border-[var(--line)] bg-[var(--background)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--accent)]">
+                                {step.tool}
+                              </span>
+                              {step.status !== "ok" && (
+                                <span className="rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] font-semibold uppercase text-amber-800">
+                                  {step.status}
+                                </span>
+                              )}
+                              <span className="mono text-[10px] text-[var(--muted)]">{step.duration_ms} ms</span>
+                              <span className="w-full text-[var(--muted)] sm:w-auto sm:flex-1">{step.summary}</span>
+                            </li>
+                          ))}
+                        </ol>
+                      </details>
+                    </div>
+                  );
+                })()}
               </div>
             )}
           </div>
@@ -874,8 +1106,8 @@ export default function PreviewHome() {
               <LockIcon className="h-4 w-4" /> This preview is read-only
             </h2>
             <p className="mt-1 max-w-xl text-sm text-[#cfcabb]">
-              Uploads, search, translation and extraction are switched off here. Follow the repository to see the corpus and the
-              research agent land, and to try the full app when it opens.
+              Uploads, new questions, search, translation and extraction are switched off here. The captured output above was
+              recorded from the working build — follow the repository to try the full app when it opens.
             </p>
           </div>
           <a href={REPO_URL} target="_blank" rel="noreferrer" className="btn btn-accent shrink-0 px-5 py-3">

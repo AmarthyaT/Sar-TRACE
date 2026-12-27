@@ -3,6 +3,7 @@ import { PREVIEW_MODE, REPO_URL } from "@/lib/preview";
 
 const appLinks = [
   { href: "/", label: "Home" },
+  { href: "/ask", label: "Ask" },
   { href: "/search", label: "Search" },
   { href: "/documents", label: "Documents" },
   { href: "/graph", label: "Graph" },

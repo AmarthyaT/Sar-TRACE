@@ -15,10 +15,10 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-import numpy as np
 from fastapi import BackgroundTasks, Depends, FastAPI, File, Form, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
+from pydantic import BaseModel, Field
 from pypdf import PdfReader
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -32,12 +32,14 @@ from .config import (
     STALE_PROCESSING_SECONDS,
     UPLOAD_DIR,
 )
+from . import agent
 from .db import get_db, init_db
 from .knowledge import extract_knowledge
 from .limits import rate_limit
 from .models import Chunk, Claim, Document, Entity, ProcessingEvent, Relationship
-from .pipeline import cache_get, cache_put, process_document, sha256_text, translate_page
-from .sarvam import SarvamClient, SarvamError
+from .pipeline import process_document, translate_page
+from .retrieval import semantic_search
+from .sarvam import SarvamError
 
 SCHEMA_VERSION = "0.1.0"
 
@@ -683,29 +685,30 @@ def get_knowledge_graph(db: Session = Depends(get_db)) -> dict[str, Any]:
             }
         )
 
+    document_list = sorted(
+        (
+            {
+                "id": doc.id,
+                "title": doc.title,
+                "language_code": doc.language_code,
+                "has_official_en": bool(doc.has_official_en),
+            }
+            for doc in docs.values()
+        ),
+        key=lambda item: item["title"].lower(),
+    )
     return {
         "nodes": sorted(nodes.values(), key=lambda item: (-item["mentions"], item["label"])),
         "edges": edges,
         "documents": len(docs),
+        "document_list": document_list,
+        "cross_document_nodes": sum(1 for node in nodes.values() if len(node["documents"]) > 1),
     }
 
 
 # ---------------------------------------------------------------------------
 # Semantic search
 # ---------------------------------------------------------------------------
-
-
-def embed_query(db: Session, query: str) -> list[float]:
-    """Embed a search query with the EmbeddingGemma query prefix."""
-    cache_key = "embed-query:" + sha256_text(query.strip().lower())[:48]
-    cached = cache_get(db, cache_key)
-    if cached is not None:
-        return cached
-    with SarvamClient() as client:
-        response = client.embed([f"task: search result | query: {query}"])
-    vector = response["data"][0]["embedding"]
-    cache_put(db, cache_key, "embedding_query", vector)
-    return vector
 
 
 @app.get("/api/search", dependencies=[Depends(rate_limit("search"))])
@@ -716,55 +719,50 @@ def search(
     db: Session = Depends(get_db),
 ) -> dict[str, Any]:
     """Semantic search across chunks extracted from processed documents."""
-    query = q.strip()
-    stmt = select(Chunk).where(Chunk.embedding.is_not(None))
-    if document_id:
-        stmt = stmt.where(Chunk.document_id == document_id)
-    chunks = db.scalars(stmt).all()
-    if not chunks:
-        return {"query": query, "hits": [], "total_searched": 0, "note": "No indexed chunks yet."}
-
     try:
-        query_vector = np.asarray(embed_query(db, query), dtype=np.float32)
+        return semantic_search(db, q.strip(), limit=limit, document_id=document_id)
     except SarvamError as exc:
         raise HTTPException(status_code=502, detail=str(exc)) from exc
 
-    matrix = np.asarray([chunk.embedding for chunk in chunks], dtype=np.float32)
-    norms = np.linalg.norm(matrix, axis=1) * (np.linalg.norm(query_vector) or 1.0)
-    scores = (matrix @ query_vector) / np.where(norms == 0, 1.0, norms)
-    order = np.argsort(-scores)[:limit]
 
-    docs = {
-        doc.id: doc
-        for doc in db.scalars(
-            select(Document).where(Document.id.in_({chunks[i].document_id for i in order}))
-        ).all()
-    }
-    hits = []
-    for i in order:
-        chunk = chunks[int(i)]
-        doc = docs.get(chunk.document_id)
-        if doc is None:
-            continue
-        hits.append(
-            {
-                "document_id": doc.id,
-                "title": doc.title,
-                "source_url": doc.original_url,
-                "license": doc.license,
-                "status": doc.status,
-                "language_code": doc.language_code,
-                "page_num": chunk.page_num,
-                "chunk_index": chunk.chunk_index,
-                "score": round(float(scores[int(i)]), 4),
-                "text": chunk.text,
-                "char_start": chunk.char_start,
-                "char_end": chunk.char_end,
-            }
-        )
-    return {
-        "query": query,
-        "model": "embeddinggemma-2",
-        "total_searched": len(chunks),
-        "hits": hits,
-    }
+# ---------------------------------------------------------------------------
+# Research agent: ask a question, get a cited answer or "insufficient evidence"
+# ---------------------------------------------------------------------------
+
+
+class AskRequest(BaseModel):
+    question: str = Field(min_length=3, max_length=500)
+
+
+@app.post("/api/ask", dependencies=[Depends(rate_limit("ask"))])
+def ask_question(payload: AskRequest, db: Session = Depends(get_db)) -> dict[str, Any]:
+    """Run the research agent over the corpus.
+
+    Returns a verdict (supported / partial / insufficient_evidence), an answer,
+    cited statements with verbatim quotes and Prism support scores, the evidence
+    list, and the full tool trace. Nothing returned is marked verified.
+    """
+    try:
+        return agent.ask(db, payload.question)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except SarvamError as exc:
+        status = 402 if exc.status_code == 402 else 429 if exc.status_code == 429 else 502
+        raise HTTPException(status_code=status, detail=f"Sarvam call failed: {exc}") from exc
+
+
+@app.get("/api/ask/recent")
+def ask_recent(
+    limit: int = Query(8, ge=1, le=25), db: Session = Depends(get_db)
+) -> dict[str, Any]:
+    """Recently asked questions, newest first."""
+    return {"questions": agent.recent_asks(db, limit=limit)}
+
+
+@app.get("/api/ask/runs/{run_id}")
+def ask_run(run_id: str, db: Session = Depends(get_db)) -> dict[str, Any]:
+    """A stored answer from an earlier question (no model calls)."""
+    result = agent.get_run(db, run_id)
+    if result is None:
+        raise HTTPException(status_code=404, detail="Answer not found")
+    return result

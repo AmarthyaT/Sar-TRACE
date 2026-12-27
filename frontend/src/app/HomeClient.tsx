@@ -44,6 +44,12 @@ const STEPS = [
     body: "Sarvam 105B pulls claims, entities and relationships from each page, and Prism scores how well the quoted passage supports each claim.",
     tag: "Sarvam 105B · Prism",
   },
+  {
+    n: "06",
+    title: "Ask",
+    body: "Ask a question in your own words. The research agent searches, reads pages, answers with cited quotes and says \"insufficient evidence\" when the corpus cannot support a claim.",
+    tag: "Sarvam 105B · Prism · EmbeddingGemma 2",
+  },
 ];
 
 export default function HomePage() {
@@ -87,8 +93,8 @@ export default function HomePage() {
         </h1>
         <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[var(--muted)] sm:text-lg">
           TRACE reads public documents in Indian languages with Sarvam AI, keeps the extracted
-          pages next to their originals, and links every search hit to the exact page and
-          passage.
+          pages next to their originals, and links every search hit, claim and answer to the
+          exact page and passage.
         </p>
 
         <form
@@ -122,6 +128,12 @@ export default function HomePage() {
             </button>
           ))}
         </div>
+        <p className="mt-4 text-sm text-[var(--muted)]">
+          Want a cited answer instead of a list of hits?{" "}
+          <Link href="/ask" className="font-semibold text-[var(--accent)] hover:underline">
+            Ask the corpus →
+          </Link>
+        </p>
       </section>
 
       {/* Stats */}
@@ -194,7 +206,7 @@ export default function HomePage() {
       <section className="mt-16">
         <h2 className="text-2xl font-bold tracking-tight">How it works</h2>
         <p className="mt-1 text-sm text-[var(--muted)]">From upload to a searchable, page-linked passage.</p>
-        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {STEPS.map((step) => (
             <div key={step.n} className="card flex flex-col p-4">
               <div className="mono text-xs font-semibold text-[var(--accent)]">{step.n}</div>

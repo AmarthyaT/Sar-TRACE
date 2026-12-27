@@ -133,7 +133,8 @@ def _extract_page(
     return result, False
 
 
-def _support_probability(client: SarvamClient, claim_text: str, passage: str) -> float | None:
+def support_probability(client: SarvamClient, claim_text: str, passage: str) -> float | None:
+    """Prism noul probability that the passage states or directly supports the claim."""
     state = f"Passage:\n{passage}\n\nClaim:\n{claim_text}"
     question = {
         "supported": {
@@ -272,7 +273,7 @@ def extract_knowledge(document_id: str) -> None:
             # Score every claim against its own passage with Prism.
             for claim in claims:
                 try:
-                    claim["support_probability"] = _support_probability(
+                    claim["support_probability"] = support_probability(
                         client, claim["text"], claim["passage"]
                     )
                 except Exception:  # noqa: BLE001 - a failed score should not drop the claim

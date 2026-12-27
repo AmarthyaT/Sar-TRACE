@@ -11,7 +11,8 @@ TRACE is a community-built repository of Indian public documents — laws, schem
 - Read any page next to an on-demand English translation. The extracted original is kept as-is.
 - Search the corpus by meaning and open the exact document, page and passage.
 - Extract claims, entities and relationships from each page with `sarvam-105b`. Every item keeps the page it came from and the quoted passage it was taken from. `sarvam-prism` scores how well that passage supports the claim.
-- Browse everything extracted so far as a graph of entities and relationships, with each edge linked back to its document and page.
+- Browse everything extracted so far as a graph of entities and relationships, with each edge linked back to its document and page. A cross-document view surfaces entities mentioned in more than one document.
+- Ask a question in your own words on the **Ask** page. A bounded research agent plans searches and page reads with `sarvam-105b`, answers only from the evidence it collected, cites the document, page and quoted passage for every statement, has `sarvam-prism` score each quote against its statement, and reports **insufficient evidence** when the corpus cannot support an answer. Every tool call is listed in a trace.
 - Each processing step — and any failure — is recorded on the document's page.
 
 ## Translation policy
@@ -36,19 +37,19 @@ The script downloads each document from its official portal, checks the `%PDF-` 
 
 ## Status
 
-Implemented: document ingestion, the Sarvam processing pipeline, document explorer, page translation with the official-text policy, semantic search, knowledge extraction, the graph explorer, the seed corpus and paid-endpoint guardrails.
+Implemented: document ingestion, the Sarvam processing pipeline, document explorer, page translation with the official-text policy, semantic search, knowledge extraction, the graph explorer with a cross-document view, the research agent with cited answers and a tool trace, the seed corpus and paid-endpoint guardrails.
 
-In progress: the research agent with citations, and community corrections.
+In progress: community corrections and the human review flow.
 
 ## Sarvam APIs
 
 | API | Used for |
 |---|---|
 | Document AI Parse (`/doc-ai/v1`) | OCR and layout-aware text extraction from PDFs and images |
-| `sarvam-105b` | Claim, entity and relationship extraction (research agent in progress) |
+| `sarvam-105b` | Claim, entity and relationship extraction; research-agent planning and answer writing |
 | `mayura:v1` + `/text-lid` | Per-page language identification and English translation |
 | `embeddinggemma-2` (`/v2/embeddings`) | Chunk and query embeddings |
-| `sarvam-prism` (`/v2/systemone`) | Scoring whether a quoted passage supports an extracted claim |
+| `sarvam-prism` (`/v2/systemone`) | Scoring whether a quoted passage supports an extracted claim or an agent statement |
 
 Responses from paid calls are stored in the database by content hash, so re-processing a document or re-opening a translation does not call the API again.
 
@@ -66,16 +67,18 @@ backend/
   app/
     config.py        settings from environment
     db.py            engine and session helpers
-    models.py        documents, pages, chunks, claims, entities, relationships, cache, events
+    models.py        documents, pages, chunks, claims, entities, relationships, ask runs, cache, events
     sarvam.py        Sarvam API client
     pipeline.py      extract -> language ID -> chunk -> embed -> index
+    retrieval.py     query embedding and semantic search over stored chunks
     knowledge.py     claim / entity / relationship extraction and passage support scores
+    agent.py         research agent: planning loop, evidence store, answer writing, verification
     limits.py        per-visitor and global caps on paid endpoints
     main.py          FastAPI routes
   requirements.txt
 corpus/
   manifest.json      seed corpus: official URLs, SHA-256, language, page ranges
-scripts/             smoke_sarvam.py, verify_pipeline.py, ingest_corpus.py, export_preview_snapshot.py
+scripts/             smoke_sarvam.py, verify_pipeline.py, ingest_corpus.py, export_preview_snapshot.py, ask.py
 samples/             sample public documents
 ```
 
@@ -112,10 +115,10 @@ Setting `NEXT_PUBLIC_PREVIEW_MODE=1` builds the frontend as a read-only preview.
 NEXT_PUBLIC_PREVIEW_MODE=1 npm run build
 ```
 
-Refresh the snapshot from a running backend:
+Refresh the snapshot from a running backend (pass `--ask <run-id>` for each stored agent answer to include; ids come from `/api/ask/recent`):
 
 ```bash
-python scripts/export_preview_snapshot.py --document <document-id>
+python scripts/export_preview_snapshot.py --document <document-id> --ask <run-id>
 ```
 
 To deploy the preview on Vercel, import the repository with **Root Directory** set to `frontend` and add `NEXT_PUBLIC_PREVIEW_MODE=1` to the project's environment variables. No backend or Sarvam key is needed for the preview. Remove the variable to deploy the full app.
@@ -135,6 +138,9 @@ To deploy the preview on Vercel, import the repository with **Root Directory** s
 - Knowledge extraction runs on demand from a document's page (`POST /api/documents/{id}/extract`). Results are cached per page by content hash.
 - A quoted passage is marked as verified only when it appears verbatim in the page text; Prism's support score is shown alongside it rather than treated as a verdict.
 - Entities with the same name and type are grouped in the graph view for display only. Mentions are never merged in the database.
-- Paid endpoints (upload, retry, extraction, translation, search) have per-visitor and global fixed-window caps, configurable through `TRACE_*` environment variables (see `.env.example`). Direct loopback calls without proxy headers are treated as local admin work and are not capped.
+- `POST /api/ask` runs the research agent. It always starts with a semantic search and a local graph lookup, then lets the planner (`sarvam-105b`) request up to two more tool calls per round for at most three rounds, and finally has the writer produce a verdict (`supported`, `partial` or `insufficient_evidence`), a short answer in the question's language, and up to six statements with evidence ids and a quoted passage. A statement without a valid evidence id is dropped and counted; the verdict is downgraded to `insufficient_evidence` if no citable statement remains.
+- Agent quotes are checked against the collected evidence text: `quote_match` is `verbatim` (exact after whitespace normalisation), `near` (at least 90% of the quote's characters appear in order in the cited passage — usually a spelling or OCR difference) or `none`. `sarvam-prism` then scores how well each quote supports its statement. Both are shown, never used to auto-accept or auto-reject.
+- Answers are stored in `ask_runs` and cached by question, evidence and prompt version, so asking the same question again is instant and free. `GET /api/ask/recent` lists recent distinct questions and `GET /api/ask/runs/{id}` returns a stored answer. Try it from the terminal with `python scripts/ask.py "your question"`.
+- Paid endpoints (upload, retry, extraction, translation, search, ask) have per-visitor and global fixed-window caps, configurable through `TRACE_*` environment variables (see `.env.example`). Direct loopback calls without proxy headers are treated as local admin work and are not capped.
 - `POST /api/documents/{id}/retry` re-queues a failed or stuck document. Partial rows from the interrupted run are removed first; cached Sarvam responses are reused.
 - Language identification is corrected for two common cases: Latin-script pages are treated as English, and pages that share the document's dominant script follow the document language.

@@ -41,7 +41,12 @@ def prune_graph(graph: dict, max_nodes: int = 48, max_edges: int = 60) -> dict:
         graph["nodes"],
         key=lambda node: (-(degree.get(node["id"], 0) * 2 + node["mentions"]), node["label"]),
     )
-    kept_nodes = ranked[:max_nodes]
+    # Always keep the entities mentioned in more than one document: they are
+    # what the cross-document view is about.
+    bridges = [node for node in ranked if len(node.get("documents", [])) > 1]
+    bridge_ids = {node["id"] for node in bridges}
+    kept_nodes = bridges + [node for node in ranked if node["id"] not in bridge_ids]
+    kept_nodes = kept_nodes[:max_nodes]
     kept_ids = {node["id"] for node in kept_nodes}
     kept_edges = [
         edge for edge in graph["edges"] if edge["source"] in kept_ids and edge["target"] in kept_ids
@@ -52,9 +57,23 @@ def prune_graph(graph: dict, max_nodes: int = 48, max_edges: int = 60) -> dict:
         "nodes": kept_nodes,
         "edges": kept_edges,
         "documents": graph.get("documents", 0),
+        "document_list": graph.get("document_list", []),
+        "cross_document_nodes": graph.get("cross_document_nodes", len(bridges)),
+        "cross_document_in_sample": sum(1 for node in kept_nodes if len(node.get("documents", [])) > 1),
         "total_nodes": len(graph["nodes"]),
         "total_edges": len(graph["edges"]),
     }
+
+
+def trim_ask_result(result: dict, evidence_chars: int = 1400) -> dict:
+    """Keep an agent answer as captured, shortening long evidence passages for the page."""
+    trimmed = dict(result)
+    trimmed["cached"] = False
+    trimmed["evidence"] = [
+        {**item, "text": (item.get("text") or "")[:evidence_chars]}
+        for item in result.get("evidence", [])
+    ]
+    return trimmed
 
 
 def main() -> int:
@@ -63,6 +82,13 @@ def main() -> int:
     parser.add_argument("--document", help="Document id to export (defaults to the most recent)")
     parser.add_argument("--query", action="append", dest="queries", help="Search query to include")
     parser.add_argument("--graph-nodes", type=int, default=48, help="Most-connected graph nodes to include")
+    parser.add_argument(
+        "--ask",
+        action="append",
+        dest="asks",
+        metavar="RUN_ID",
+        help="Stored research-agent answer (ask_runs id) to include; repeat for more",
+    )
     args = parser.parse_args()
 
     with httpx.Client(base_url=args.api, timeout=60.0) as client:
@@ -99,6 +125,10 @@ def main() -> int:
                     ],
                 }
             )
+
+        ask_examples = []
+        for run_id in args.asks or []:
+            ask_examples.append(trim_ask_result(fetch_json(client, f"/api/ask/runs/{run_id}")))
 
     snapshot = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
@@ -142,6 +172,7 @@ def main() -> int:
         "relationships": knowledge["relationships"],
         "graph": prune_graph(graph, max_nodes=args.graph_nodes),
         "search_examples": search_examples,
+        "ask_examples": ask_examples,
     }
 
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
@@ -150,7 +181,8 @@ def main() -> int:
         f"Wrote {OUTPUT.relative_to(ROOT)}: {len(snapshot['pages'])} pages, "
         f"{len(snapshot['claims'])} claims, {len(snapshot['entities'])} entities, "
         f"{len(snapshot['relationships'])} relationships, "
-        f"{len(snapshot['graph']['nodes'])} graph nodes"
+        f"{len(snapshot['graph']['nodes'])} graph nodes, "
+        f"{len(snapshot['ask_examples'])} agent answers"
     )
     return 0
 
