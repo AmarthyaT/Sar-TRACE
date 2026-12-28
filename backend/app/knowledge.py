@@ -16,7 +16,7 @@ from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from .db import SessionLocal
-from .models import Claim, Document, DocumentPage, Entity, ProcessingEvent, Relationship
+from .models import Claim, Document, DocumentPage, Entity, ProcessingEvent, Relationship, ReviewAction
 from .pipeline import cache_get, cache_put, log_event, sha256_text
 from .sarvam import CHAT_MODEL, DECISION_MODEL, SarvamClient
 
@@ -170,6 +170,9 @@ def extract_knowledge(document_id: str) -> None:
 
         for model in (Claim, Entity, Relationship):
             db.execute(delete(model).where(model.document_id == document_id))
+        # Re-extraction replaces the extracted items, so review actions that
+        # pointed at the old rows are cleared with them.
+        db.execute(delete(ReviewAction).where(ReviewAction.document_id == document_id))
         db.commit()
 
         claims: list[dict[str, Any]] = []
@@ -282,6 +285,8 @@ def extract_knowledge(document_id: str) -> None:
         db.add_all([Claim(document_id=document_id, **item) for item in claims])
         db.add_all([Entity(document_id=document_id, **item) for item in entities])
         db.add_all([Relationship(document_id=document_id, **item) for item in relationships])
+        if document.status in ("community_verified", "expert_verified"):
+            document.status = "needs_review"
         db.commit()
 
         verified = sum(1 for item in claims if item["passage_verified"])

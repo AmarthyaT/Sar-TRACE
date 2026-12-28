@@ -122,15 +122,16 @@ const LIVE_NOW = [
   "Semantic search over 768-dim EmbeddingGemma 2 chunk embeddings",
   "Claims, entities and relationships from Sarvam 105B, each with a verbatim passage check",
   "Sarvam Prism passage-support score for every claim",
+  "Human review on every document: approve, flag or edit any claim, entity or relationship with a reviewer name and note; edits keep the previous text, and a document rolls up to community verified only when every extracted item is approved",
   "Research agent: plans searches, reads pages, answers with cited quotes, shows every tool call in a trace, and reports “insufficient evidence” when the corpus cannot support an answer",
   "Cross-document graph explorer that highlights entities shared across documents, plus translation cache, retry for failed processing and a full processing trace per document",
   "Per-visitor and global daily caps on every paid endpoint",
 ];
 
 const AT_LAUNCH = [
-  "Public contributions and accounts, with a community review flow",
-  "The full app open to everyone: asking, search, reading, translation and extraction across the whole corpus",
-  "Community corrections, revision history and human verification states",
+  "Public contributions and accounts, with a shared review queue",
+  "The full app open to everyone: asking, search, reading, translation and review across the whole corpus",
+  "Reviewer roles and per-reviewer history across the corpus",
   "Cross-document graph with human-approved entity resolution",
 ];
 
@@ -1050,7 +1051,7 @@ export default function PreviewHome() {
             },
             {
               title: "Nothing is auto-verified",
-              body: "No automatic approvals and no automatic entity merges. A document stays in needs review until a person looks at it.",
+              body: "Extraction only proposes. An item becomes verified through a person’s explicit approval in the review flow, and a document reaches community verified only when every extracted item is approved.",
             },
           ].map((item) => (
             <div key={item.title} className="card p-5">
@@ -1094,8 +1095,8 @@ export default function PreviewHome() {
               ))}
             </ul>
             <p className="mt-5 rounded-lg border border-[var(--line)] bg-[var(--background)] p-3 text-xs leading-relaxed text-[var(--muted)]">
-              This preview is read-only while the corpus, review flow and upload limits are being finished. The backend and
-              app run locally and the full code is already public.
+              This preview is read-only while public contributions, accounts and upload limits are being finished. The backend
+              and app run locally and the full code is already public.
             </p>
           </div>
         </div>
@@ -1106,8 +1107,8 @@ export default function PreviewHome() {
               <LockIcon className="h-4 w-4" /> This preview is read-only
             </h2>
             <p className="mt-1 max-w-xl text-sm text-[#cfcabb]">
-              Uploads, new questions, search, translation and extraction are switched off here. The captured output above was
-              recorded from the working build — follow the repository to try the full app when it opens.
+              Uploads, new questions, search, translation, extraction and review are switched off here. The captured output
+              above was recorded from the working build — follow the repository to try the full app when it opens.
             </p>
           </div>
           <a href={REPO_URL} target="_blank" rel="noreferrer" className="btn btn-accent shrink-0 px-5 py-3">

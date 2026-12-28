@@ -1,6 +1,6 @@
 # TRACE
 
-Live preview: <https://sar-trace.vercel.app> (read-only snapshot while the corpus and review flow are being finished)
+Live preview: <https://sar-trace.vercel.app> (read-only snapshot while public contributions and accounts are being finished)
 
 TRACE is a community-built repository of Indian public documents — laws, scheme guidelines, notifications, budget papers and reports. Documents are read with Sarvam AI so you can search them across languages and see exactly which page and passage a result comes from.
 
@@ -11,6 +11,7 @@ TRACE is a community-built repository of Indian public documents — laws, schem
 - Read any page next to an on-demand English translation. The extracted original is kept as-is.
 - Search the corpus by meaning and open the exact document, page and passage.
 - Extract claims, entities and relationships from each page with `sarvam-105b`. Every item keeps the page it came from and the quoted passage it was taken from. `sarvam-prism` scores how well that passage supports the claim.
+- Review every extracted item on the document page. A person can **approve** a claim, entity or relationship, **flag** it with a note, or **edit** a claim's text; each action records the reviewer name and time, edits keep the previous text, and a document moves to community verified only when every extracted item is approved. Extraction itself only ever proposes items.
 - Browse everything extracted so far as a graph of entities and relationships, with each edge linked back to its document and page. A cross-document view surfaces entities mentioned in more than one document.
 - Ask a question in your own words on the **Ask** page. A bounded research agent plans searches and page reads with `sarvam-105b`, answers only from the evidence it collected, cites the document, page and quoted passage for every statement, has `sarvam-prism` score each quote against its statement, and reports **insufficient evidence** when the corpus cannot support an answer. Every tool call is listed in a trace.
 - Each processing step — and any failure — is recorded on the document's page.
@@ -37,9 +38,9 @@ The script downloads each document from its official portal, checks the `%PDF-` 
 
 ## Status
 
-Implemented: document ingestion, the Sarvam processing pipeline, document explorer, page translation with the official-text policy, semantic search, knowledge extraction, the graph explorer with a cross-document view, the research agent with cited answers and a tool trace, the seed corpus and paid-endpoint guardrails.
+Implemented: document ingestion, the Sarvam processing pipeline, document explorer, page translation with the official-text policy, semantic search, knowledge extraction, the human review flow (approve, flag, edit with revision history), the graph explorer with a cross-document view, the research agent with cited answers and a tool trace, the seed corpus and paid-endpoint guardrails.
 
-In progress: community corrections and the human review flow.
+In progress: reviewer accounts and a shared review queue.
 
 ## Sarvam APIs
 
@@ -134,7 +135,7 @@ To deploy the preview on Vercel, import the repository with **Root Directory** s
 
 - `POST /api/documents` accepts PDF, PNG, JPG and TXT up to 25 MB. Duplicate files are rejected by SHA-256. PDFs are checked for a `%PDF-` header and refused if they have more than 20 pages (the Document AI Parse limit) before any paid call is made.
 - Original files, extracted page text and translations are stored separately; translations never overwrite the original.
-- A document stays in `needs_review` until a person reviews it.
+- A document stays in `needs_review` until a person reviews it. `POST /api/documents/{id}/reviews` records a human action on an item: `approve` sets it to `verified`, `flag` sets it to `flagged` (a note is required) and `edit` replaces a claim's text and sets it to `corrected`, keeping the previous text on the review action. Editing or flagging a verified item does not carry its approval over. A document rolls up to `community_verified` only when every extracted claim, entity and relationship has been approved, and drops back to `needs_review` if any of them is flagged or edited. Re-running extraction replaces the extracted items and clears their review actions.
 - Knowledge extraction runs on demand from a document's page (`POST /api/documents/{id}/extract`). Results are cached per page by content hash.
 - A quoted passage is marked as verified only when it appears verbatim in the page text; Prism's support score is shown alongside it rather than treated as a verdict.
 - Entities with the same name and type are grouped in the graph view for display only. Mentions are never merged in the database.

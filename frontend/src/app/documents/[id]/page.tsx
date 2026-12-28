@@ -12,7 +12,10 @@ import {
   formatBytes,
   formatDate,
   formatNumber,
+  itemStatusMeta,
   languageLabel,
+  REVIEW_ACTION_LABELS,
+  ReviewAction,
 } from "@/lib/api";
 import { StatusBadge } from "@/components/StatusBadge";
 
@@ -49,6 +52,195 @@ const CLAIM_TYPE_CLASSES: Record<string, string> = {
   other: "border-stone-200 bg-stone-50 text-stone-700",
 };
 
+function shorten(text: string, max = 130) {
+  const clean = text.replace(/\s+/g, " ").trim();
+  return clean.length > max ? `${clean.slice(0, max - 1)}…` : clean;
+}
+
+type ReviewTargetType = "claim" | "entity" | "relationship";
+
+// Human review controls for one extracted item: approve, flag or edit.
+// The parent keeps the reviewer name and reloads the knowledge payload after
+// each action so statuses, notes and the revision history stay in sync.
+function ReviewControls({
+  docId,
+  targetType,
+  targetId,
+  status,
+  currentText,
+  reviews,
+  reviewerName,
+  onReviewed,
+}: {
+  docId: string;
+  targetType: ReviewTargetType;
+  targetId: number;
+  status: string;
+  currentText?: string;
+  reviews: ReviewAction[];
+  reviewerName: string;
+  onReviewed: () => Promise<void>;
+}) {
+  const [mode, setMode] = useState<"idle" | "flag" | "edit">("idle");
+  const [note, setNote] = useState("");
+  const [text, setText] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const meta = itemStatusMeta(status);
+  const history = reviews.filter((r) => r.target_type === targetType && r.target_id === targetId);
+
+  async function submit(action: "approve" | "flag" | "edit") {
+    setBusy(true);
+    setError(null);
+    try {
+      await apiPost(`/api/documents/${docId}/reviews`, {
+        target_type: targetType,
+        target_id: targetId,
+        action,
+        note: note.trim() || undefined,
+        proposed_text: action === "edit" ? text : undefined,
+        reviewer_name: reviewerName.trim() || undefined,
+      });
+      setMode("idle");
+      setNote("");
+      await onReviewed();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not save the review action");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="mt-3 border-t border-[var(--line)] pt-3">
+      <div className="flex flex-wrap items-center gap-2">
+        <span className={`rounded-full border px-2 py-0.5 text-[11px] font-semibold ${meta.className}`}>{meta.label}</span>
+        {status !== "verified" && (
+          <button type="button" onClick={() => submit("approve")} disabled={busy} className="btn px-2.5 py-1 text-xs">
+            Approve
+          </button>
+        )}
+        <button
+          type="button"
+          onClick={() => {
+            setError(null);
+            setMode(mode === "flag" ? "idle" : "flag");
+          }}
+          disabled={busy}
+          className="btn px-2.5 py-1 text-xs"
+        >
+          {mode === "flag" ? "Cancel flag" : status === "flagged" ? "Flag again…" : "Flag…"}
+        </button>
+        {targetType === "claim" && (
+          <button
+            type="button"
+            onClick={() => {
+              setError(null);
+              if (mode !== "edit") setText(currentText ?? "");
+              setMode(mode === "edit" ? "idle" : "edit");
+            }}
+            disabled={busy}
+            className="btn px-2.5 py-1 text-xs"
+          >
+            {mode === "edit" ? "Cancel edit" : "Edit claim…"}
+          </button>
+        )}
+        {history.length > 0 && (
+          <span className="text-[11px] text-[var(--muted)]">
+            {history.length} review action{history.length === 1 ? "" : "s"} on this item
+          </span>
+        )}
+      </div>
+
+      {mode === "flag" && (
+        <div className="mt-2 rounded-xl border border-[var(--line)] bg-[var(--background)] p-3">
+          <label className="text-[11px] font-semibold" htmlFor={`flag-${targetType}-${targetId}`}>
+            Why is this item wrong or unsupported?
+          </label>
+          <textarea
+            id={`flag-${targetType}-${targetId}`}
+            value={note}
+            onChange={(e) => setNote(e.target.value)}
+            rows={2}
+            placeholder="e.g. The figure does not match the passage on page 2."
+            className="input mt-1.5 w-full text-sm"
+          />
+          <div className="mt-2 flex items-center justify-end gap-2">
+            <button type="button" className="btn px-2.5 py-1 text-xs" onClick={() => setMode("idle")} disabled={busy}>
+              Cancel
+            </button>
+            <button
+              type="button"
+              className="btn btn-accent px-2.5 py-1 text-xs"
+              onClick={() => submit("flag")}
+              disabled={busy || note.trim().length < 3}
+            >
+              {busy ? "Saving…" : "Save flag"}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {mode === "edit" && (
+        <div className="mt-2 rounded-xl border border-[var(--line)] bg-[var(--background)] p-3">
+          <label className="text-[11px] font-semibold" htmlFor={`edit-${targetId}`}>
+            Corrected claim text
+          </label>
+          <textarea
+            id={`edit-${targetId}`}
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            rows={3}
+            className="input mt-1.5 w-full text-sm"
+          />
+          <label className="mt-2 block text-[11px] font-semibold" htmlFor={`edit-note-${targetId}`}>
+            Reason for the correction <span className="font-normal text-[var(--muted)]">(optional)</span>
+          </label>
+          <input
+            id={`edit-note-${targetId}`}
+            value={note}
+            onChange={(e) => setNote(e.target.value)}
+            placeholder="e.g. Read the figure from page 1 of the original."
+            className="input mt-1 w-full text-sm"
+          />
+          <p className="mt-1.5 text-[11px] leading-relaxed text-[var(--muted)]">
+            The previous text is kept in the revision history and a corrected claim needs approval again. The original PDF,
+            extracted page and quoted passage are not changed.
+          </p>
+          <div className="mt-2 flex items-center justify-end gap-2">
+            <button type="button" className="btn px-2.5 py-1 text-xs" onClick={() => setMode("idle")} disabled={busy}>
+              Cancel
+            </button>
+            <button
+              type="button"
+              className="btn btn-accent px-2.5 py-1 text-xs"
+              onClick={() => submit("edit")}
+              disabled={busy || text.trim().length < 5 || text.trim() === (currentText ?? "").trim()}
+            >
+              {busy ? "Saving…" : "Save correction"}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {error && <p className="mt-2 text-xs text-rose-700">{error}</p>}
+
+      {history.length > 0 && (
+        <ul className="mt-2 space-y-1 text-[11px] leading-relaxed text-[var(--muted)]">
+          {history.map((r) => (
+            <li key={r.id}>
+              <strong className="text-[var(--foreground)]">{REVIEW_ACTION_LABELS[r.action] ?? r.action}</strong> by{" "}
+              {r.reviewer_name} · {formatDate(r.created_at)}
+              {r.action === "edit" && r.previous_text ? <> · was “{shorten(r.previous_text)}”</> : null}
+              {r.note ? <> · {r.note}</> : null}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 function DocumentClient() {
   const params = useParams<{ id: string }>();
   const search = useSearchParams();
@@ -72,6 +264,25 @@ function DocumentClient() {
   const [extractError, setExtractError] = useState<string | null>(null);
   const [retrying, setRetrying] = useState(false);
   const [retryError, setRetryError] = useState<string | null>(null);
+  const [reviewerName, setReviewerName] = useState("");
+
+  // Remember the reviewer's name locally so repeated actions are quicker.
+  useEffect(() => {
+    try {
+      setReviewerName(window.localStorage.getItem("trace-reviewer-name") ?? "");
+    } catch {
+      // storage can be unavailable in private modes
+    }
+  }, []);
+
+  function updateReviewerName(value: string) {
+    setReviewerName(value);
+    try {
+      window.localStorage.setItem("trace-reviewer-name", value);
+    } catch {
+      // ignore storage errors
+    }
+  }
 
   const load = useCallback(async () => {
     try {
@@ -96,6 +307,23 @@ function DocumentClient() {
     load();
     loadKnowledge();
   }, [load, loadKnowledge]);
+
+  const refreshAfterReview = useCallback(async () => {
+    await Promise.all([loadKnowledge(), load()]);
+  }, [loadKnowledge, load]);
+
+  const reviewSummary = (() => {
+    if (!knowledge?.extracted) return null;
+    const items = [...knowledge.claims, ...knowledge.entities, ...knowledge.relationships];
+    const summary = { total: items.length, verified: 0, flagged: 0, corrected: 0, proposed: 0 };
+    for (const item of items) {
+      if (item.status === "verified") summary.verified += 1;
+      else if (item.status === "flagged") summary.flagged += 1;
+      else if (item.status === "corrected") summary.corrected += 1;
+      else summary.proposed += 1;
+    }
+    return summary;
+  })();
 
   // Poll for the extraction result while the background task is running.
   useEffect(() => {
@@ -489,9 +717,33 @@ function DocumentClient() {
           </div>
 
           <div className="card p-5">
+            <h2 className="text-sm font-bold">Review activity</h2>
+            <p className="mt-1 text-xs leading-relaxed text-[var(--muted)]">
+              Every approve, flag and edit on this document is recorded with the reviewer name and time.
+            </p>
+            {knowledge?.reviews?.length ? (
+              <ul className="mt-3 space-y-2.5">
+                {knowledge.reviews.slice(0, 10).map((r) => (
+                  <li key={r.id} className="text-[11px] leading-relaxed">
+                    <span className="font-semibold text-[var(--foreground)]">{REVIEW_ACTION_LABELS[r.action] ?? r.action}</span>{" "}
+                    <span className="text-[var(--muted)]">
+                      {r.target_type} #{r.target_id} · {r.reviewer_name} · {formatDate(r.created_at)}
+                    </span>
+                    {r.note && <p className="mt-0.5 text-[var(--muted)]">{r.note}</p>}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-3 text-xs text-[var(--muted)]">
+                No review actions yet. Approve, flag or edit an item under Extracted knowledge.
+              </p>
+            )}
+          </div>
+
+          <div className="card p-5">
             <h2 className="text-sm font-bold">About</h2>
             <p className="mt-2 text-xs leading-relaxed text-[var(--muted)]">
-              Status is <strong className="text-[var(--foreground)]">needs review</strong> until someone checks the extracted text against the original file. OCR and translation output are stored separately from the original document.
+              Status is <strong className="text-[var(--foreground)]">needs review</strong> until someone checks the extracted text against the original file. Claims, entities and relationships start as proposed: approving every item moves the document to community verified, and any flag or edit moves it back. OCR and translation output are stored separately from the original document.
             </p>
           </div>
         </aside>
@@ -576,6 +828,45 @@ function DocumentClient() {
               )}
             </div>
 
+            {reviewSummary && (
+              <div className="card mt-4 p-4">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <h3 className="text-sm font-bold">Human review</h3>
+                    <p className="mt-1 max-w-xl text-xs leading-relaxed text-[var(--muted)]">
+                      {reviewSummary.verified} of {reviewSummary.total} items verified. Extraction only proposes — an item
+                      becomes verified when a person approves it, and every flag or edit stays in the history. A document
+                      reaches community verified only when every extracted item is approved.
+                    </p>
+                  </div>
+                  <label className="flex items-center gap-2 text-xs text-[var(--muted)]">
+                    <span className="font-semibold">Reviewing as</span>
+                    <input
+                      value={reviewerName}
+                      onChange={(e) => updateReviewerName(e.target.value)}
+                      placeholder="Your name (optional)"
+                      maxLength={120}
+                      className="input w-44 px-2.5 py-1.5 text-xs"
+                    />
+                  </label>
+                </div>
+                <div className="mt-3 flex flex-wrap gap-2 text-[11px] font-semibold">
+                  <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-emerald-800">
+                    {reviewSummary.verified} verified
+                  </span>
+                  <span className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-amber-900">
+                    {reviewSummary.proposed} proposed
+                  </span>
+                  <span className="rounded-full border border-sky-200 bg-sky-50 px-2.5 py-1 text-sky-800">
+                    {reviewSummary.corrected} corrected
+                  </span>
+                  <span className="rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1 text-rose-800">
+                    {reviewSummary.flagged} flagged
+                  </span>
+                </div>
+              </div>
+            )}
+
             {knowledgeTab === "claims" && (
               <ol className="mt-4 space-y-3">
                 {knowledge.claims.map((claim) => (
@@ -619,6 +910,16 @@ function DocumentClient() {
                         {claim.uncertainty ? `Uncertainty: ${claim.uncertainty}` : "Check the quoted passage against the page before relying on this claim."}
                       </p>
                     )}
+                    <ReviewControls
+                      docId={doc.id}
+                      targetType="claim"
+                      targetId={claim.id}
+                      status={claim.status}
+                      currentText={claim.text}
+                      reviews={knowledge.reviews}
+                      reviewerName={reviewerName}
+                      onReviewed={refreshAfterReview}
+                    />
                   </li>
                 ))}
               </ol>
@@ -627,19 +928,29 @@ function DocumentClient() {
             {knowledgeTab === "entities" && (
               <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {knowledge.entities.map((entity) => (
-                  <button
-                    key={entity.id}
-                    type="button"
-                    onClick={() => goToPage(entity.page_num)}
-                    className="card block p-4 text-left transition hover:border-[#cfc6b3]"
-                  >
-                    <div className="text-sm font-semibold leading-snug">{entity.name}</div>
-                    <div className="mt-1 text-[11px] uppercase tracking-wide text-[var(--muted)]">
-                      {entity.entity_type} · page {entity.page_num}
-                      {!entity.passage_verified ? " · passage not matched verbatim" : ""}
-                    </div>
-                    <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-[var(--muted)]">“{entity.passage}”</p>
-                  </button>
+                  <div key={entity.id} className="card p-4">
+                    <button
+                      type="button"
+                      onClick={() => goToPage(entity.page_num)}
+                      className="block w-full text-left transition hover:text-[var(--accent)]"
+                    >
+                      <div className="text-sm font-semibold leading-snug">{entity.name}</div>
+                      <div className="mt-1 text-[11px] uppercase tracking-wide text-[var(--muted)]">
+                        {entity.entity_type} · page {entity.page_num}
+                        {!entity.passage_verified ? " · passage not matched verbatim" : ""}
+                      </div>
+                      <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-[var(--muted)]">“{entity.passage}”</p>
+                    </button>
+                    <ReviewControls
+                      docId={doc.id}
+                      targetType="entity"
+                      targetId={entity.id}
+                      status={entity.status}
+                      reviews={knowledge.reviews}
+                      reviewerName={reviewerName}
+                      onReviewed={refreshAfterReview}
+                    />
+                  </div>
                 ))}
               </div>
             )}
@@ -675,6 +986,15 @@ function DocumentClient() {
                     <blockquote className="mt-2 border-l-2 border-[var(--line)] pl-3 text-xs leading-relaxed text-[var(--muted)]">
                       “{rel.passage}”
                     </blockquote>
+                    <ReviewControls
+                      docId={doc.id}
+                      targetType="relationship"
+                      targetId={rel.id}
+                      status={rel.status}
+                      reviews={knowledge.reviews}
+                      reviewerName={reviewerName}
+                      onReviewed={refreshAfterReview}
+                    />
                   </div>
                 ))}
               </div>

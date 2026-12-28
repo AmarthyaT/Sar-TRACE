@@ -121,11 +121,25 @@ export type KnowledgeRelationship = {
   status: string;
 };
 
+export type ReviewAction = {
+  id: number;
+  document_id: string;
+  target_type: "claim" | "entity" | "relationship";
+  target_id: number;
+  action: "approve" | "flag" | "edit";
+  note: string | null;
+  previous_text: string | null;
+  new_text: string | null;
+  reviewer_name: string;
+  created_at: string;
+};
+
 export type DocumentKnowledge = {
   document_id: string;
   claims: Claim[];
   entities: KnowledgeEntity[];
   relationships: KnowledgeRelationship[];
+  reviews: ReviewAction[];
   extracted: boolean;
   latest_event: {
     status: string;
@@ -374,6 +388,25 @@ export const STATUS_META: Record<string, { label: string; className: string }> =
 export function statusMeta(status: string) {
   return STATUS_META[status] ?? { label: status, className: "bg-stone-100 text-stone-700 border-stone-200" };
 }
+
+// Review states for claims, entities and relationships. Extraction only writes
+// "proposed"; the rest come from a person's review action.
+export const ITEM_STATUS_META: Record<string, { label: string; className: string }> = {
+  proposed: { label: "Proposed · not verified", className: "bg-amber-50 text-amber-900 border-amber-200" },
+  verified: { label: "Human-verified", className: "bg-emerald-50 text-emerald-800 border-emerald-200" },
+  flagged: { label: "Flagged", className: "bg-rose-50 text-rose-800 border-rose-200" },
+  corrected: { label: "Corrected · needs approval", className: "bg-sky-50 text-sky-800 border-sky-200" },
+};
+
+export function itemStatusMeta(status: string) {
+  return ITEM_STATUS_META[status] ?? { label: status, className: "bg-stone-100 text-stone-700 border-stone-200" };
+}
+
+export const REVIEW_ACTION_LABELS: Record<string, string> = {
+  approve: "Approved",
+  flag: "Flagged",
+  edit: "Edited",
+};
 
 export function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;

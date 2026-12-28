@@ -187,6 +187,14 @@ class AskRun(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 
+# Human review. Extraction only ever writes "proposed" items; "verified" is set
+# by a person's explicit approval, "flagged" marks an item as disputed and
+# "corrected" marks a claim whose text was edited after review.
+ITEM_STATUSES = ("proposed", "verified", "flagged", "corrected")
+REVIEW_TARGET_TYPES = ("claim", "entity", "relationship")
+REVIEW_ACTIONS = ("approve", "flag", "edit")
+
+
 class Relationship(Base):
     """A relationship between two named entities, tied to a page and passage."""
 
@@ -206,4 +214,27 @@ class Relationship(Base):
     uncertainty: Mapped[str | None] = mapped_column(Text, nullable=True)
     extraction_method: Mapped[str] = mapped_column(String(60), default="sarvam-105b")
     status: Mapped[str] = mapped_column(String(20), default="proposed")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class ReviewAction(Base):
+    """One human review action on an extracted item: approve, flag or edit.
+
+    Review actions are the only path to a verified status. Edits keep the
+    previous text on the action so every correction has a revision history and
+    the original extraction stays auditable. The original PDF and extracted
+    page text are never changed.
+    """
+
+    __tablename__ = "review_actions"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    document_id: Mapped[str] = mapped_column(ForeignKey("documents.id", ondelete="CASCADE"), index=True)
+    target_type: Mapped[str] = mapped_column(String(20))
+    target_id: Mapped[int] = mapped_column(Integer, index=True)
+    action: Mapped[str] = mapped_column(String(20))
+    note: Mapped[str | None] = mapped_column(Text, nullable=True)
+    previous_text: Mapped[str | None] = mapped_column(Text, nullable=True)
+    new_text: Mapped[str | None] = mapped_column(Text, nullable=True)
+    reviewer_name: Mapped[str | None] = mapped_column(String(120), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)

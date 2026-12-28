@@ -13,7 +13,7 @@ import uuid
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from fastapi import BackgroundTasks, Depends, FastAPI, File, Form, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
@@ -36,7 +36,7 @@ from . import agent
 from .db import get_db, init_db
 from .knowledge import extract_knowledge
 from .limits import rate_limit
-from .models import Chunk, Claim, Document, Entity, ProcessingEvent, Relationship
+from .models import Chunk, Claim, Document, Entity, ProcessingEvent, Relationship, ReviewAction
 from .pipeline import process_document, translate_page
 from .retrieval import semantic_search
 from .sarvam import SarvamError
@@ -511,6 +511,21 @@ def _relationship_view(rel: Relationship) -> dict[str, Any]:
     }
 
 
+def _review_view(action: ReviewAction) -> dict[str, Any]:
+    return {
+        "id": action.id,
+        "document_id": action.document_id,
+        "target_type": action.target_type,
+        "target_id": action.target_id,
+        "action": action.action,
+        "note": action.note,
+        "previous_text": action.previous_text,
+        "new_text": action.new_text,
+        "reviewer_name": action.reviewer_name,
+        "created_at": iso(action.created_at),
+    }
+
+
 def _latest_extraction_event(db: Session, document_id: str) -> ProcessingEvent | None:
     return db.scalar(
         select(ProcessingEvent)
@@ -576,12 +591,20 @@ def get_document_knowledge(document_id: str, db: Session = Depends(get_db)) -> d
             .order_by(Relationship.page_num, Relationship.id)
         ).all()
     )
+    reviews = list(
+        db.scalars(
+            select(ReviewAction)
+            .where(ReviewAction.document_id == document_id)
+            .order_by(ReviewAction.id.desc())
+        ).all()
+    )
     latest = _latest_extraction_event(db, document_id)
     return {
         "document_id": document_id,
         "claims": [_claim_view(item) for item in claims],
         "entities": [_entity_view(item) for item in entities],
         "relationships": [_relationship_view(item) for item in relationships],
+        "reviews": [_review_view(item) for item in reviews],
         "extracted": bool(claims or entities or relationships),
         "latest_event": (
             {
@@ -594,6 +617,117 @@ def get_document_knowledge(document_id: str, db: Session = Depends(get_db)) -> d
             else None
         ),
     }
+
+
+# ---------------------------------------------------------------------------
+# Human review: approve, flag or edit an extracted item
+# ---------------------------------------------------------------------------
+
+_REVIEW_MODELS: dict[str, type[Claim] | type[Entity] | type[Relationship]] = {
+    "claim": Claim,
+    "entity": Entity,
+    "relationship": Relationship,
+}
+
+
+class ReviewRequest(BaseModel):
+    target_type: Literal["claim", "entity", "relationship"]
+    target_id: int = Field(ge=1)
+    action: Literal["approve", "flag", "edit"]
+    note: str | None = Field(default=None, max_length=1000)
+    proposed_text: str | None = Field(default=None, max_length=4000)
+    reviewer_name: str | None = Field(default=None, max_length=120)
+
+
+def _rollup_document_status(db: Session, doc: Document) -> None:
+    """Roll a document to community_verified only when every item is verified.
+
+    The pipeline never calls this: it is the sum of explicit human approvals.
+    A later flag or edit puts the document back to needs_review.
+    """
+    statuses: list[str] = []
+    for model in _REVIEW_MODELS.values():
+        rows = db.scalars(select(model.status).where(model.document_id == doc.id)).all()
+        statuses.extend(str(status) for status in rows)
+    if not statuses:
+        return
+    if all(status == "verified" for status in statuses):
+        doc.status = "community_verified"
+    elif doc.status in ("community_verified", "expert_verified"):
+        doc.status = "needs_review"
+
+
+@app.post("/api/documents/{document_id}/reviews", status_code=201)
+def review_item(
+    document_id: str, payload: ReviewRequest, db: Session = Depends(get_db)
+) -> dict[str, Any]:
+    """Record a human review action on a claim, entity or relationship.
+
+    approve marks the item verified, flag marks it disputed (a note is
+    required), and edit replaces a claim's text with the correction while
+    keeping the previous text on the review action. Nothing is ever marked
+    verified without an explicit approve from a person.
+    """
+    doc = db.get(Document, document_id)
+    if doc is None:
+        raise HTTPException(status_code=404, detail="Document not found.")
+    model = _REVIEW_MODELS[payload.target_type]
+    item = db.get(model, payload.target_id)
+    if item is None or item.document_id != document_id:
+        raise HTTPException(status_code=404, detail="That item does not belong to this document.")
+
+    note = (payload.note or "").strip() or None
+    reviewer = (payload.reviewer_name or "").strip()[:120] or "Anonymous reviewer"
+    previous_text: str | None = None
+    new_text: str | None = None
+
+    if payload.action == "approve":
+        if item.status == "verified":
+            raise HTTPException(status_code=409, detail="This item is already verified.")
+        new_status = "verified"
+    elif payload.action == "flag":
+        if not note or len(note) < 3:
+            raise HTTPException(
+                status_code=422, detail="Add a short note explaining why this item is flagged."
+            )
+        new_status = "flagged"
+    else:
+        if payload.target_type != "claim":
+            raise HTTPException(
+                status_code=422,
+                detail="Only claims can be edited. Approve or flag entities and relationships.",
+            )
+        proposed = (payload.proposed_text or "").strip()
+        if len(proposed) < 5:
+            raise HTTPException(
+                status_code=422, detail="The corrected claim text must be at least 5 characters."
+            )
+        if proposed == (item.text or "").strip():
+            raise HTTPException(
+                status_code=422, detail="The corrected text is identical to the current text."
+            )
+        previous_text = item.text
+        new_text = proposed
+        item.text = proposed
+        new_status = "corrected"
+
+    item.status = new_status
+    action = ReviewAction(
+        document_id=document_id,
+        target_type=payload.target_type,
+        target_id=item.id,
+        action=payload.action,
+        note=note,
+        previous_text=previous_text,
+        new_text=new_text,
+        reviewer_name=reviewer,
+    )
+    db.add(action)
+    db.flush()
+    _rollup_document_status(db, doc)
+    db.commit()
+    db.refresh(action)
+    return {"review": _review_view(action), "status": item.status, "document_status": doc.status}
 
 
 def _graph_key(name: str, entity_type: str) -> str:
