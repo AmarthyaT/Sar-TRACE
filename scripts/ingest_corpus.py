@@ -30,7 +30,21 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MANIFEST = ROOT / "corpus" / "manifest.json"
 FILES_DIR = ROOT / "storage" / "corpus" / "files"
 STATE_FILE = ROOT / "storage" / "corpus" / "ingest-state.json"
-UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) TRACE-corpus-ingest/1.0"
+UA = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/120.0 Safari/537.36 TRACE-corpus-ingest/1.0"
+)
+
+
+def request_headers(url: str) -> dict[str, str]:
+    """Some official portals serve a bot page unless the request looks like a
+    browser arriving from their own site (RBI and NFSA both do this)."""
+    headers = {"User-Agent": UA, "Accept": "application/pdf,text/html,*/*"}
+    if "rbi.org.in" in url:
+        headers["Referer"] = "https://www.rbi.org.in/"
+    elif "nfsa.gov.in" in url:
+        headers["Referer"] = "https://nfsa.gov.in/"
+    return headers
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -80,7 +94,7 @@ def download(url: str) -> bytes:
             with httpx.Client(
                 follow_redirects=True,
                 timeout=httpx.Timeout(120.0, connect=20.0),
-                headers={"User-Agent": UA},
+                headers=request_headers(url),
             ) as client:
                 response = client.get(url)
             if response.status_code == 200:

@@ -107,23 +107,38 @@ def _extract_page(
     if cached is not None:
         return cached, True
 
-    prompt = USER_TEMPLATE.format(page_num=page_num, title=title[:120], text=text)
-    # "none" (string) turns thinking off on sarvam-105b; null is not honoured on v2.
-    response = client.chat(
-        [
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": prompt},
-        ],
-        model=CHAT_MODEL,
-        max_tokens=8192,
-        reasoning_effort="none",
-        response_format={"type": "json_object"},
-    )
-    choice = response["choices"][0]
-    content = choice["message"].get("content") or ""
-    if choice.get("finish_reason") == "length" and not content.strip():
-        raise ValueError("Model ran out of tokens before returning JSON")
-    data = _parse_json(content)
+    # Dense legal pages can overflow the model's output budget, leaving
+    # truncated JSON. Retry the page, then fall back to a shorter slice of
+    # the page text so the model has room to close the JSON object.
+    last_error: Exception | None = None
+    data: dict[str, Any] | None = None
+    for attempt_text in (text, text, text[:3500]):
+        prompt = USER_TEMPLATE.format(
+            page_num=page_num, title=title[:120], text=attempt_text
+        )
+        # "none" (string) turns thinking off on sarvam-105b; null is not honoured on v2.
+        response = client.chat(
+            [
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": prompt},
+            ],
+            model=CHAT_MODEL,
+            max_tokens=8192,
+            reasoning_effort="none",
+            response_format={"type": "json_object"},
+        )
+        choice = response["choices"][0]
+        content = choice["message"].get("content") or ""
+        if choice.get("finish_reason") == "length" and not content.strip():
+            last_error = ValueError("Model ran out of tokens before returning JSON")
+            continue
+        try:
+            data = _parse_json(content)
+            break
+        except (json.JSONDecodeError, ValueError) as exc:
+            last_error = exc
+    if data is None:
+        raise last_error or ValueError("Model did not return JSON")
     result = {
         "claims": data.get("claims") if isinstance(data.get("claims"), list) else [],
         "entities": data.get("entities") if isinstance(data.get("entities"), list) else [],

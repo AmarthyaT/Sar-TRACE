@@ -3,7 +3,7 @@
 Usage (from repo root, with the API running on 127.0.0.1:8000):
     python scripts/ask.py "What does the DPDP Act say about data fiduciaries?"
     python scripts/ask.py --json "question"   # full JSON response
-    python scripts/ask.py --save storage/notes/day3-evidence/answer.json "question"
+    python scripts/ask.py --save storage/notes/answer.json "question"
 """
 
 from __future__ import annotations

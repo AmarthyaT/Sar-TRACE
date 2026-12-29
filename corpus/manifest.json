@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-26",
+  "updated": "2026-12-29",
   "notes": "Seed corpus of real, official Indian public documents. Every entry was downloaded from its official portal, checked for %PDF- magic bytes and SHA-256, and page-counted with pypdf. `page_range` trims a document to the excerpt that is ingested (Document AI Parse accepts at most 20 pages per request). `has_official_en` is true only when a non-English document has an official English edition; those documents are never machine-translated. Regional-language documents with no official English edition are translated on demand with Mayura and labelled as machine translation.",
   "documents": [
     {
@@ -33,7 +33,10 @@
       "language": "English",
       "has_official_en": false,
       "is_scanned": false,
-      "page_range": [1, 16],
+      "page_range": [
+        1,
+        16
+      ],
       "pages": 23,
       "sha256": "1738a3708ccf0550c45d0c739cb87cedc81e6aa1be15c3e8224fe21565eeb337",
       "notes": "Official Budget Highlights deck for 2026-27 (PowerPoint-exported infographic slides). Ingested as pages 1-16 of 23 to stay within the 20-page Document AI limit and the corpus budget."
@@ -50,7 +53,10 @@
       "language": "English",
       "has_official_en": false,
       "is_scanned": false,
-      "page_range": [1, 20],
+      "page_range": [
+        1,
+        20
+      ],
       "pages": 21,
       "sha256": "4deb23981d3010c8225a2ff6149e7243dc2268455b299e283afebdd7b72a7d15",
       "notes": "Gazette text of the Act as hosted by MeitY. Ingested as pages 1-20 of 21 (Document AI limit); the final page is the closing schedule/signature page."
@@ -203,10 +209,104 @@
       "language": "English",
       "has_official_en": false,
       "is_scanned": false,
-      "page_range": [1, 16],
+      "page_range": [
+        1,
+        16
+      ],
       "pages": 37,
       "sha256": "97bd0ec25a7c7a1ebb1eced69ecbbefbdcc1ac8969ff3cc7dfb7b09c1a3d1634",
       "notes": "Leaders' Declaration adopted at the G20 New Delhi Summit, hosted by the Ministry of External Affairs. Ingested as pages 1-16 of 37 (preamble and the first sections of commitments) to stay within the 20-page Document AI limit and the corpus budget."
+    },
+    {
+      "id": "rbi-mpc-resolution-dec-2026-en",
+      "cluster": "economy",
+      "title": "Reserve Bank of India — Monetary Policy Statement 2026-27: Resolution of the Monetary Policy Committee, December 2–4, 2026",
+      "url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR163843FDA98975D54FE597ED30D1060FD5BF.PDF",
+      "source_portal": "rbi.org.in",
+      "issuer": "Reserve Bank of India",
+      "license": "Reserve Bank of India publication — public record",
+      "language_hint": "en-IN",
+      "language": "English",
+      "has_official_en": false,
+      "is_scanned": false,
+      "page_range": null,
+      "pages": 3,
+      "sha256": "418f177d846c10cd3393a0f6c17b96db5d5d41d2e9fa1a8b6d84c4ebf0c7707a",
+      "notes": "Resolution of the 64th meeting of the Monetary Policy Committee (December 2–4, 2026), published as a press release on rbi.org.in (prid=64116). Records the policy repo rate decision, corridor rates, stance and the members' votes."
+    },
+    {
+      "id": "rbi-governors-statement-dec-2026-en",
+      "cluster": "economy",
+      "title": "Reserve Bank of India — Governor's Statement, December 4, 2026",
+      "url": "https://rbidocs.rbi.org.in/rdocs/PressRelease/PDFs/PR1639ADB5821EAD8942B7A38CD250852FCADB.PDF",
+      "source_portal": "rbi.org.in",
+      "issuer": "Reserve Bank of India",
+      "license": "Reserve Bank of India publication — public record",
+      "language_hint": "en-IN",
+      "language": "English",
+      "has_official_en": false,
+      "is_scanned": false,
+      "page_range": null,
+      "pages": 7,
+      "sha256": "6e67526caa1cc683b8c8d871ad359f53fbbb40e468b76603bf1b00479eee90f4",
+      "notes": "Governor's statement accompanying the December 2026 monetary policy decision (prid=64117 on rbi.org.in). Sets out the macroeconomic assessment, inflation and growth outlook, and the rationale for the policy stance."
+    },
+    {
+      "id": "budget-speech-2026-27-en",
+      "cluster": "budget",
+      "title": "Union Budget 2026-27 — Finance Minister's Budget Speech",
+      "url": "https://www.indiabudget.gov.in/doc/Budget_Speech.pdf",
+      "source_portal": "indiabudget.gov.in",
+      "issuer": "Ministry of Finance, Government of India",
+      "license": "Government of India publication — public record",
+      "language_hint": "en-IN",
+      "language": "English",
+      "has_official_en": false,
+      "is_scanned": false,
+      "page_range": [
+        1,
+        20
+      ],
+      "pages": 65,
+      "sha256": "f874eeb4f4e6c1a3e50340c31ac76815d72a8777cc08c5ac4845701006fcc8fc",
+      "notes": "Finance Minister's Budget Speech for 2026-27 hosted on indiabudget.gov.in. Ingested as pages 1–20 of 65 to stay within the 20-page Document AI limit and the corpus budget; the tax proposals later in the speech are not part of this excerpt."
+    },
+    {
+      "id": "rti-act-2005-en",
+      "cluster": "law",
+      "title": "The Right to Information Act, 2005 (as amended) — English",
+      "url": "https://rti.gov.in/Writereaddata/RTI%20Act,%202005%20(Amended)-English%20Version.PDF",
+      "source_portal": "rti.gov.in",
+      "issuer": "Government of India",
+      "license": "Government of India publication — public record",
+      "language_hint": "en-IN",
+      "language": "English",
+      "has_official_en": false,
+      "is_scanned": false,
+      "page_range": [
+        1,
+        20
+      ],
+      "pages": 25,
+      "sha256": "8956eaba5db4079674bc16e50c14b210e8872c28e8a18f458f01a8fbcdde1479",
+      "notes": "Amended English version of the Right to Information Act, 2005 published on the official RTI portal rti.gov.in. Ingested as pages 1–20 of 25 to stay within the 20-page Document AI limit; the schedules are in the remaining pages."
+    },
+    {
+      "id": "nfsa-2013-en",
+      "cluster": "scheme",
+      "title": "The National Food Security Act, 2013",
+      "url": "https://nfsa.gov.in/downloadfile/cmsdocument/5d45f3c3-5bbc-46ea-b331-c156dec54257",
+      "source_portal": "nfsa.gov.in",
+      "issuer": "Ministry of Consumer Affairs, Food and Public Distribution, Government of India",
+      "license": "Government of India publication — public record",
+      "language_hint": "en-IN",
+      "language": "English",
+      "has_official_en": false,
+      "is_scanned": false,
+      "page_range": null,
+      "pages": 18,
+      "sha256": "e68f20b1ef4334792b008254e5526fec4a0f99bdbbd033d0dd5ad6543988c6ef",
+      "notes": "The National Food Security Act, 2013 as hosted on the official National Food Security Act portal (nfsa.gov.in). Covers entitlements, coverage, women's empowerment and grievance redressal provisions."
     }
   ]
 }

@@ -468,12 +468,13 @@ export default function PreviewHome() {
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">Sample output</p>
         <h2 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">What TRACE already produces</h2>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[var(--muted)]">
-          Not mocked data. {stats.documents} real public documents — Union Budget papers, a central Act, a scheme guideline,
-          state government orders in Marathi and Tamil (including image-only scans), and a G20 declaration — processed end
-          to end with Sarvam Document AI, EmbeddingGemma 2, Sarvam 105B and Sarvam Prism. The viewer below shows the Hindi
-          Budget at a Glance; it is published officially in English too, so its official text is used and no machine
-          translation is needed. The Ask tab shows recorded answers from the research agent, including one where it reports
-          insufficient evidence. Snapshot captured {capturedOn}.
+          Not mocked data. {stats.documents} real public documents — Union Budget papers and the Finance Minister&apos;s Budget
+          Speech, RBI monetary policy statements, the Right to Information Act, the National Food Security Act, the DPDP
+          Act, PM-KISAN guidelines, state government orders in Marathi and Tamil (including image-only scans), and a G20
+          declaration — processed end to end with Sarvam Document AI, EmbeddingGemma 2, Sarvam 105B and Sarvam Prism. The
+          viewer below shows the Hindi Budget at a Glance; it is published officially in English too, so its official text
+          is used and no machine translation is needed. The Ask tab shows recorded answers from the research agent across
+          the corpus, including one where it reports insufficient evidence. Snapshot captured {capturedOn}.
         </p>
 
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -481,7 +482,7 @@ export default function PreviewHome() {
             { label: "Documents", value: stats.documents, hint: "real public documents" },
             { label: "Pages processed", value: stats.pages, hint: "OCR’d with layout blocks" },
             { label: "Searchable chunks", value: stats.chunks, hint: "768-dim embeddings" },
-            { label: "Claims extracted", value: stats.claims, hint: `${verifiedClaims} passages matched verbatim` },
+            { label: "Claims extracted", value: stats.claims, hint: "each tied to a page and quote" },
           ].map((item) => (
             <div key={item.label} className="card px-4 py-4 text-center">
               <div className="text-3xl font-bold tracking-tight">{item.value}</div>

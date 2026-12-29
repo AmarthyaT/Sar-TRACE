@@ -126,6 +126,15 @@ def _collapse(text: str) -> str:
     return re.sub(r"\s+", " ", text or "").strip()
 
 
+def _clean_answer(text: str) -> str:
+    """Collapse repeated comma-separated phrases from decoding loops."""
+    cleaned = _collapse(text)
+    for _ in range(3):
+        cleaned = re.sub(r"(.{12,180}?)(?:,\s*\1)+", r"\1", cleaned)
+    cleaned = re.sub(r"\b((?:\w+\s+){1,4}\w+)\s+\1\b", r"\1", cleaned)
+    return cleaned
+
+
 def _parse_json(content: str) -> dict[str, Any]:
     text = (content or "").strip()
     if text.startswith("```"):
@@ -288,18 +297,28 @@ def _chat_json(
     cached = cache_get(db, cache_key)
     if isinstance(cached, dict):
         return cached, True
-    response = client.chat(
-        messages,
-        model=CHAT_MODEL,
-        max_tokens=max_tokens,
-        reasoning_effort=reasoning_effort,
-        response_format={"type": "json_object"},
-    )
-    choice = response["choices"][0]
-    content = (choice.get("message") or {}).get("content") or ""
-    if choice.get("finish_reason") == "length" and not content.strip():
-        raise ValueError("Model ran out of tokens before returning JSON")
-    data = _parse_json(content)
+    last_error: Exception | None = None
+    data: dict[str, Any] | None = None
+    for _ in range(2):
+        response = client.chat(
+            messages,
+            model=CHAT_MODEL,
+            max_tokens=max_tokens,
+            reasoning_effort=reasoning_effort,
+            response_format={"type": "json_object"},
+        )
+        choice = response["choices"][0]
+        content = (choice.get("message") or {}).get("content") or ""
+        if choice.get("finish_reason") == "length" and not content.strip():
+            last_error = ValueError("Model ran out of tokens before returning JSON")
+            continue
+        try:
+            data = _parse_json(content)
+            break
+        except (json.JSONDecodeError, ValueError) as exc:
+            last_error = exc
+    if data is None:
+        raise last_error or ValueError("Model did not return JSON")
     cache_put(db, cache_key, kind, data)
     return data, False
 
@@ -798,7 +817,7 @@ def ask(db: Session, question: str) -> dict[str, Any]:
                        started=synthesis_started, status="failed")
                 raise
 
-            answer_text = _collapse(str(answer_data.get("answer") or ""))[:1200]
+            answer_text = _clean_answer(str(answer_data.get("answer") or ""))[:1200]
             missing = _collapse(str(answer_data.get("missing") or ""))[:400]
             raw_verdict = str(answer_data.get("verdict") or "").strip().lower()
             raw_statements = answer_data.get("statements")
