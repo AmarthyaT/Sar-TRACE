@@ -6,6 +6,8 @@ TRACE is a community-built repository of Indian public documents — laws, schem
 
 See [docs/EVALUATION.md](docs/EVALUATION.md) for a small manually checked evaluation set of research-agent questions with expected sources and observed results.
 
+![TRACE preview home page](docs/screenshots/home.png)
+
 ## What it does
 
 - Upload a public PDF, scanned image or text file along with its source URL and licence.
@@ -17,6 +19,15 @@ See [docs/EVALUATION.md](docs/EVALUATION.md) for a small manually checked evalua
 - Browse everything extracted so far as a graph of entities and relationships, with each edge linked back to its document and page. A cross-document view surfaces entities mentioned in more than one document.
 - Ask a question in your own words on the **Ask** page. A bounded research agent plans searches and page reads with `sarvam-105b`, answers only from the evidence it collected, cites the document, page and quoted passage for every statement, has `sarvam-prism` score each quote against its statement, and reports **insufficient evidence** when the corpus cannot support an answer. Every tool call is listed in a trace.
 - Each processing step — and any failure — is recorded on the document's page.
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Claims with review controls](docs/screenshots/claims-review.png) | ![Tamil page with on-demand Mayura translation](docs/screenshots/translation.png) |
+| Claims start as proposed; approve, flag and edit controls sit on every item. | A Tamil scan with OCR text beside its labelled Mayura translation. |
+| ![Cross-document entity graph](docs/screenshots/graph.png) | ![Research agent answer with cited statements](docs/screenshots/ask.png) |
+| Cross-document view of shared entity names (display grouping only). | A research agent answer with per-statement quotes, Prism scores and sources. |
 
 ## Translation policy
 
@@ -97,6 +108,8 @@ samples/             sample public documents
 
 ## Running locally
 
+You need Python 3.11+ and Node.js 20+.
+
 ### Backend
 
 ```bash
@@ -121,7 +134,7 @@ Requests to `/api/*` are rewritten to `BACKEND_URL` (default `http://127.0.0.1:8
 
 ### Configuration
 
-`.env.example` lists the settings. The only required variable is `SARVAM_API_KEY`. Backend overrides: `TRACE_DATABASE_URL` (any SQLAlchemy URL; SQLite by default), `TRACE_DATA_DIR`, `TRACE_CORS_ORIGINS`, `TRACE_MAX_UPLOAD_MB`, `TRACE_RATE_LIMITS`, the per-visitor and global fixed-window caps (`TRACE_IP_DAILY_UPLOADS`, `TRACE_DAILY_UPLOADS`, `TRACE_IP_DAILY_RETRIES`, `TRACE_DAILY_RETRIES`, `TRACE_IP_DAILY_EXTRACTIONS`, `TRACE_DAILY_EXTRACTIONS`, `TRACE_IP_DAILY_TRANSLATIONS`, `TRACE_DAILY_TRANSLATIONS`, `TRACE_IP_HOURLY_SEARCHES`, `TRACE_HOURLY_SEARCHES`, `TRACE_IP_HOURLY_ASKS`, `TRACE_HOURLY_ASKS`), `TRACE_STALE_PROCESSING_SECONDS`; frontend: `BACKEND_URL`, `NEXT_PUBLIC_PREVIEW_MODE`.
+`.env.example` lists the settings. The only required variable is `SARVAM_API_KEY`. Backend overrides: `TRACE_DATABASE_URL` (any SQLAlchemy URL; SQLite by default), `TRACE_DATA_DIR`, `TRACE_CORS_ORIGINS`, `TRACE_MAX_UPLOAD_MB`, `TRACE_RATE_LIMITS`, the per-visitor and global fixed-window caps (`TRACE_IP_DAILY_UPLOADS`, `TRACE_DAILY_UPLOADS`, `TRACE_IP_DAILY_RETRIES`, `TRACE_DAILY_RETRIES`, `TRACE_IP_DAILY_EXTRACTIONS`, `TRACE_DAILY_EXTRACTIONS`, `TRACE_IP_DAILY_TRANSLATIONS`, `TRACE_DAILY_TRANSLATIONS`, `TRACE_IP_HOURLY_SEARCHES`, `TRACE_HOURLY_SEARCHES`, `TRACE_IP_HOURLY_ASKS`, `TRACE_HOURLY_ASKS`), `TRACE_STALE_PROCESSING_SECONDS`; frontend: `BACKEND_URL`, `NEXT_PUBLIC_PREVIEW_MODE`, `NEXT_PUBLIC_SITE_URL` (public origin used for Open Graph metadata and the preview image).
 
 ### Preview build
 
@@ -161,3 +174,7 @@ To deploy the preview on Vercel, import the repository with **Root Directory** s
 - Paid endpoints (upload, retry, extraction, translation, search, ask) have per-visitor and global fixed-window caps, configurable through `TRACE_*` environment variables (see `.env.example`). Direct loopback calls without proxy headers are treated as local admin work and are not capped.
 - `POST /api/documents/{id}/retry` re-queues a failed or stuck document. Partial rows from the interrupted run are removed first; cached Sarvam responses are reused.
 - Language identification is corrected for two common cases: Latin-script pages are treated as English, and pages that share the document's dominant script follow the document language.
+
+## License
+
+MIT — see [LICENSE](LICENSE). The public documents in the corpus remain under the terms noted in `corpus/manifest.json`.

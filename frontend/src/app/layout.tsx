@@ -14,10 +14,30 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://sar-trace.vercel.app";
+const SITE_TITLE = "TRACE — India's public documents, with receipts";
+const SITE_DESCRIPTION =
+  "TRACE reads India's public documents in Indian languages with Sarvam AI, links every claim to its page and passage, and makes them searchable with page-level citations.";
+
 export const metadata: Metadata = {
-  title: "TRACE — India's public documents, with receipts",
-  description:
-    "TRACE reads India's public documents in Indian languages with Sarvam AI, links every claim to its page and passage, and makes them searchable with page-level citations.",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  applicationName: "TRACE",
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    siteName: "TRACE",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "TRACE — India's public documents, with receipts" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: ["/og.png"],
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
